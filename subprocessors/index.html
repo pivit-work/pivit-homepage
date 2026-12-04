@@ -122,7 +122,7 @@ hr{border:0;border-top:1px solid var(--border);margin:28px 0}
 </thead>
 <tbody><tr>
 <td><strong>Anthropic, PBC</strong></td>
-<td><strong>사용 가능(현재 미사용)</strong></td>
+<td><strong>현재 사용</strong> — 지금 AI 기능 전반을 처리합니다</td>
 <td><strong>사용 가능 범위</strong>: AI 기능을 실행할 때 그 기능이 쓰는 입력 — 데일리 스니핏, 1on1 기록, OKR, 피드백, 평가 근거 자료 등 중 해당 기능에 필요한 부분과 사람의 표시명(퇴사자 등은 가려진 상태). <strong>회의록은 회의 종료 시 자동으로</strong> 전사문과 회의 제목·참석자·시간을 보냅니다</td>
 <td>AI 요약·초안·분석·질의응답 생성</td>
 <td>미국</td>
@@ -131,8 +131,8 @@ hr{border:0;border-top:1px solid var(--border);margin:28px 0}
 </tr>
 <tr>
 <td><strong>Google LLC</strong> (Gemini API · Imagen)</td>
-<td>Gemini: 현재 사용 · 이미지 생성(Imagen): <strong>사용 가능(현재 미사용)</strong></td>
-<td><strong>사용 가능 범위</strong>: AI 기능을 실행할 때 그 기능이 쓰는 입력 전체(Anthropic 행과 같은 범위). 지금 쓰는 범위 — Gemini: AI 기능 전반 — Anthropic 행에 적은 기능을 지금은 Gemini 가 처리합니다(서비스는 AI 기능을 한 제공사로 처리하며, 목록 안에서 바뀔 수 있습니다) / 이미지 생성(Imagen)을 쓰게 되면: 비전 서술문(OKR 마법사의 미래 구술, 조직 정체성의 미션·비전)과 조직·팀 이름</td>
+<td>Gemini · 이미지 생성(Imagen): <strong>사용 가능(현재 미사용)</strong></td>
+<td><strong>사용 가능 범위</strong>: AI 기능을 실행할 때 그 기능이 쓰는 입력 전체(Anthropic 행과 같은 범위). Gemini 는 Anthropic 을 쓸 수 없을 때 대신 쓸 수 있습니다(서비스는 AI 기능을 한 제공사로 처리합니다) / 이미지 생성(Imagen)을 쓰게 되면: 비전 서술문(OKR 마법사의 미래 구술, 조직 정체성의 미션·비전)과 조직·팀 이름</td>
 <td>AI 요약·초안·분석·질의응답 생성 / 1on1: <strong>STT 완료 후 자동으로</strong> 요약·의사결정·액션아이템 추출과 감정·뉘앙스 분석 / 회의: 발언별 감정·뉘앙스 분석, 키워드·톤 추출 / 이미지 생성(Imagen): 비전 이미지 생성</td>
 <td>미국 등</td>
 <td>AI 기능 전반(Anthropic 행에 적은 기능 포함), 1on1 DONE 요약, 회의록 녹음 분석 / Imagen: OKR 마법사 비전 이미지, 조직 정체성 비전 이미지</td>
@@ -207,37 +207,37 @@ hr{border:0;border-top:1px solid var(--border);margin:28px 0}
 <td>1on1 요약·의사결정·액션아이템 추출</td>
 <td>녹음 전사(STT)가 끝나면 자동</td>
 <td>전사문, 참여자(이름·역할), 아젠다, 진행 시간</td>
-<td>Google LLC (Gemini)</td>
+<td>Anthropic, PBC</td>
 </tr>
 <tr>
 <td>회의록 요약</td>
 <td>회의 종료 버튼을 누르면 자동</td>
 <td>전사문, 회의 제목·참석자·시간</td>
-<td>Google LLC (Gemini)</td>
+<td>Anthropic, PBC</td>
 </tr>
 <tr>
 <td>1on1 발언별 감정·뉘앙스 분석</td>
 <td>1on1 종료 후 전사에 이어 자동</td>
 <td>발언별 전사 결과</td>
-<td>Google LLC (Gemini)</td>
+<td>Anthropic, PBC</td>
 </tr>
 <tr>
 <td>SBI 형식 판정 (피드백 품질 분류)</td>
 <td>피드백을 발송할 때 1회 · 사람 확인 없음</td>
 <td>피드백 본문</td>
-<td>Google LLC (Gemini)</td>
+<td>Anthropic, PBC</td>
 </tr>
 <tr>
 <td>Weekly Digest (주간 요약)</td>
 <td>매주 금요일 오후 6시 자동 생성</td>
 <td>한 주의 스니핏(아쉬웠던 점 포함)</td>
-<td>Google LLC (Gemini)</td>
+<td>Anthropic, PBC</td>
 </tr>
 <tr>
 <td>스니핏 자동 초안 (<strong>후속 단계</strong>)</td>
 <td>구성원 <strong>본인이 켠 경우에만</strong>, 본인이 고른 시각</td>
 <td>그날 Jira·GitHub 활동(이슈 제목·상태, 커밋 메시지 첫 줄, PR 제목)</td>
-<td>Google LLC (Gemini)</td>
+<td>Anthropic, PBC</td>
 </tr>
 </tbody></table></div>
 <blockquote>
@@ -258,14 +258,14 @@ hr{border:0;border-top:1px solid var(--border);margin:28px 0}
 </thead>
 <tbody><tr>
 <td>Anthropic, PBC</td>
-<td>AI 기능 실행 시 네트워크 전송</td>
+<td>AI 기능 실행 시 네트워크 전송(녹음 분석과 주 1 의 처리는 자동)</td>
 <td><a href="mailto:privacy@anthropic.com">privacy@anthropic.com</a></td>
 <td>받은 뒤 30일 안에 삭제(이용정책 위반 건은 최대 2년)</td>
-<td>AI 기능을 실행하지 않습니다. 해당 AI 결과를 받을 수 없습니다</td>
+<td>AI 기능과 녹음을 사용하지 않습니다. 해당 AI 결과와 녹음 기반 분석·요약을 받을 수 없습니다</td>
 </tr>
 <tr>
-<td>Google LLC</td>
-<td>AI 기능 실행 시 네트워크 전송(녹음 분석과 주 1 의 처리는 자동) · 이미지 생성(Imagen — 현재 미사용)은 버튼 실행 시 네트워크 전송</td>
+<td>Google LLC — 사용 가능(현재 미사용)</td>
+<td>사용하게 되면 AI 기능 실행 시 네트워크 전송(녹음 분석과 주 1 의 처리는 자동) · 이미지 생성(Imagen — 현재 미사용)은 버튼 실행 시 네트워크 전송</td>
 <td><a href="mailto:googlekrsupport@google.com">googlekrsupport@google.com</a></td>
 <td>남용 감시용 55일</td>
 <td>AI 기능과 녹음을 사용하지 않습니다. 해당 AI 결과와 녹음 기반 분석·요약을 받을 수 없습니다. 이미지 생성은 버튼을 누르지 않으면 전송하지 않으며, 그 경우 비전 이미지를 받을 수 없습니다</td>
@@ -442,7 +442,7 @@ ReturnZero 를 「사용 가능(현재 미사용)」으로 적습니다. 음성 
 </tr>
 </tbody></table></div>
 <blockquote>
-<p>가져온 회의록의 요약도 제2절의 AI 제공사(지금은 Google LLC 의 Gemini)로 처리되며, 이때는 사용자가 [요약 생성]을 눌러야 시작합니다.</p>
+<p>가져온 회의록의 요약도 제2절의 AI 제공사(지금은 Anthropic, PBC)로 처리되며, 이때는 사용자가 [요약 생성]을 눌러야 시작합니다.</p>
 </blockquote>
 <hr>
 <h2>5. 목록이 바뀔 때</h2>
@@ -525,6 +525,13 @@ ReturnZero 를 「사용 가능(현재 미사용)」으로 적습니다. 음성 
 <td>Amplitude · Discord</td>
 <td>제3절에 Amplitude, Inc.(서비스 이용 분석)와 Discord Inc.(고객 문의·장애 알림 전달)를 더했습니다. 고객사 데이터의 재위탁이 아니므로 이의 제기 대상이 아니며, 회사 개인정보처리방침 개정으로 알렸습니다</td>
 <td>2026-12-04 (개인정보처리방침 개정 공고)</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>목록 안 전환(제5절) — 사용 상태 정정</td>
+<td>Anthropic · Google(Gemini)</td>
+<td>운영에서 AI 기능 전반을 처리하는 제공사가 Anthropic, PBC 임을 확인해 Anthropic 을 「현재 사용」으로, Google LLC 의 Gemini 를 「사용 가능(현재 미사용)」으로 고쳤습니다. 제2절 주 1 의 자동 처리도 Anthropic 이 맡습니다. 두 제공사 모두 계약 때 동의받은 「사용 가능한 AI 제공사」 목록 안입니다</td>
+<td>2026-12-04</td>
 </tr>
 </tbody></table></div>
 </main>
