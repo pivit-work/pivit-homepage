@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.remove("no-js");</script>
+  <title>Claude 에서 PIVIT 쓰기 — Pivit</title>
+  <meta name="description" content="Claude 에 PIVIT 을 연결하는 방법, Claude 가 할 수 있는 여섯 가지 일, AI 가 쓴 스니핏을 받는 방식, 권한 범위, 연결 해제와 데이터 처리를 안내합니다. English version included.">
+  <link rel="canonical" href="https://pivit.work/claude/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pivit">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://pivit.work/claude/">
+  <meta property="og:title" content="Claude 에서 PIVIT 쓰기 — Pivit">
+  <meta property="og:description" content="Claude 에 PIVIT 을 연결하는 방법과 할 수 있는 일, 권한과 데이터 처리를 안내합니다.">
+  <meta property="og:image" content="https://pivit.work/assets/og-image.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="푸른 하늘과 초록 언덕을 배경으로 가운데에 Pivit 로고가 있고, 언덕 위 책상에서 한 사람이 컴퓨터로 일하는 그림입니다.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude 에서 PIVIT 쓰기 — Pivit">
+  <meta name="twitter:description" content="Claude 에 PIVIT 을 연결하는 방법과 할 수 있는 일, 권한과 데이터 처리를 안내합니다.">
+  <meta name="twitter:image" content="https://pivit.work/assets/og-image.jpg?v=2">
+  <meta name="theme-color" content="#2dbd82">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Pivit">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../tokens.css?v=20261114n" />
+  <link rel="stylesheet" href="../tokens-dark.css?v=20261114n" />
+  <link rel="stylesheet" href="../style.css?v=20261126a" />
+  <link rel="stylesheet" href="../legal.css?v=20261114n" />
+</head>
+<body class="legal">
+
+<!-- ===== GNB (Figma 71:3449 — 로고만 보이는 접힌 알약, 마우스를 올리면 메뉴 펼침 / 모바일은 항상 펼침) ===== -->
+<header class="gnb is-dark" id="gnb">
+  <a class="gnb__logo" href="../" aria-label="pivit 홈">
+    <img class="gnb__symbol" src="../assets/logo-symbol.svg" alt="" />
+    <img class="gnb__lettermark" src="../assets/logo-lettermark.svg" alt="pivit" />
+    <img class="gnb__symbol gnb__symbol--light" src="../assets/logo-symbol-white.svg" alt="" />
+    <img class="gnb__lettermark gnb__lettermark--light" src="../assets/logo-lettermark-white.svg" alt="" />
+  </a>
+  <nav class="gnb__nav" aria-label="주요 메뉴">
+    <a href="../#how">작동방식</a>
+    <a href="../#features">기능</a>
+    <a href="../#faq">FAQ</a>
+  </nav>
+</header>
+
+<main class="legal__main">
+  <h1 class="h1 legal__title">Claude 에서 PIVIT 쓰기</h1>
+  <article class="legal__body">
+
+<p class="meta">2026년 12월 9일 기준 · <a href="#en" lang="en">English</a></p>
+
+<p>PIVIT 을 Claude 에 연결하면, Claude 에게 말로 시켜 내 스니핏을 보고 쓰고, 내 OKR · 1on1 · 미완료 액션아이템을 확인할 수 있습니다.
+Claude 는 PIVIT 앱에서 내가 가진 권한 그대로만 움직입니다.</p>
+
+<h2>1. 연결하는 법</h2>
+<ol>
+<li>Claude 의 커넥터 목록에서 <strong>PIVIT</strong> 을 고르고 [연결]을 누릅니다.</li>
+<li>PIVIT 로그인 화면이 열리면 평소처럼 로그인합니다(2단계 확인을 쓰고 있으면 그것까지).</li>
+<li><strong>«Claude 를 PIVIT 에 연결할까요?»</strong> 화면에서 연결할 내 계정과 Claude 가 하게 될 일(읽기: 내 스니핏 · 내 OKR · 내 1on1 · 내 액션아이템 / 쓰기: 내 스니핏)을 확인하고 [연결]을 누릅니다.</li>
+</ol>
+<p>로그인만으로는 연결되지 않습니다. [연결]을 눌러야 연결되고, [연결하지 않음]을 누르면 아무것도 연결되지 않습니다.
+내가 시작하지 않은 연결 요청이면 그 창을 닫으면 됩니다.</p>
+<p>커넥터 목록에 PIVIT 이 아직 보이지 않으면 Claude 의 «사용자 지정 커넥터 추가»에 <code>https://app.pivit.work/api/mcp</code> 를 넣어 같은 방법으로 연결할 수 있습니다.
+Claude 팀 · 엔터프라이즈 요금제는 조직의 Owner 가 조직 설정에서 추가합니다.</p>
+
+<h2>2. Claude 가 할 수 있는 일</h2>
+<div class="tbl"><table>
+<thead><tr><th>할 수 있는 일</th><th>종류</th><th>이렇게 시켜 보십시오</th></tr></thead>
+<tbody>
+<tr><td>내 스니핏 보기 — 날짜를 골라 그날의 스니핏(확인하지 않은 AI 초안 포함)</td><td>읽기</td><td>어제 내 스니핏 보여 줘</td></tr>
+<tr><td>내 스니핏 쓰기 — Claude 에게 알려 준 내용으로 그날의 스니핏</td><td>쓰기</td><td>오늘 한 일 세 가지로 오늘 스니핏 써 줘: …</td></tr>
+<tr><td>내 OKR 보기 — 내 목표와 핵심결과의 진척</td><td>읽기</td><td>이번 분기 내 OKR 진척 알려 줘</td></tr>
+<tr><td>KR 진척 이력 보기 — 핵심결과 하나의 진척이 바뀌어 온 기록</td><td>읽기</td><td>이 KR 진척이 어떻게 바뀌어 왔는지 보여 줘</td></tr>
+<tr><td>내 1on1 보기 — 다가올 · 지난 1on1 과, 내가 참여한 1on1 의 내용</td><td>읽기</td><td>다음 1on1 언제고 뭘 준비해야 해?</td></tr>
+<tr><td>내 미완료 액션아이템 보기</td><td>읽기</td><td>내가 아직 안 끝낸 액션아이템 뭐 있어?</td></tr>
+</tbody>
+</table></div>
+
+<h2>3. AI 가 쓴 스니핏을 받는 방식</h2>
+<p>Claude 가 쓴 스니핏을 어떻게 받을지는 PIVIT 의 <strong>내 설정 › 개인 연동 › «AI 가 쓴 글 반영 방식»</strong>에서 고릅니다.</p>
+<ul>
+<li><strong>검토 후 반영</strong>(기본): AI 가 쓴 글은 노란 «AI 초안»으로 들어갑니다. 스니핏 화면에서 칸마다 «확인»해야 제출되고, 그 전에는 나만 봅니다.</li>
+<li><strong>바로 반영</strong>: AI 가 쓴 글을 내가 직접 쓴 것처럼 바로 저장합니다. 팀에게도 바로 보입니다. 이미 쓴 날짜면 덮어쓰고, 수정 이력에 남습니다.</li>
+</ul>
+<p>바꾸면 다음에 AI 가 쓰는 글부터 적용되고, 이미 받은 노란 AI 초안은 그대로 남습니다. 이 설정은 내가 속한 모든 회사에 함께 적용됩니다.</p>
+
+<h2>4. 권한과 범위</h2>
+<ul>
+<li>Claude 는 PIVIT 앱에서 내 계정이 가진 권한 그대로 움직입니다. 내가 앱에서 볼 수 없는 것은 Claude 도 볼 수 없습니다.</li>
+<li>평가 · 피드백 · 녹음 · 관리자 기능에는 닿지 않습니다. 쓸 수 있는 것은 내 스니핏 하나뿐입니다.</li>
+<li>내 계정이 비활성화되거나 회사의 이용이 정지되면 연결도 더 이상 작동하지 않습니다.</li>
+</ul>
+
+<h2>5. 연결 해제</h2>
+<p>연결 해제는 Claude 앱의 커넥터 설정에서 합니다. 해제하면 Claude 는 더 이상 PIVIT 에 접근하지 못합니다.
+해제한 뒤에도 Claude 가 이미 써 둔 스니핏과 AI 초안은 PIVIT 에 남습니다.</p>
+
+<h2>6. 데이터 처리</h2>
+<ul>
+<li>Claude 가 위 일을 할 때마다, 그 일에 필요한 내 PIVIT 데이터(예: 고른 날짜의 스니핏, 내 OKR)가 PIVIT 에서 내 Claude 로 전달됩니다.
+이 전송은 회사가 맡기는 것이 아니라 <strong>내가 연결한 Claude 에 내가 시켜서</strong> 보내는 것입니다.
+Claude 에 전달된 데이터는 Anthropic 이 내 Claude 계정 설정과 <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 개인정보처리방침</a>에 따라 처리합니다.</li>
+<li>PIVIT 은 Claude 의 대화 내용 · 메모리 · 업로드한 파일을 받지 않습니다. 받는 것은 Claude 가 일을 시킬 때 넘기는 값(날짜 · 기간 · 항목 식별값 · 스니핏에 쓸 글)뿐입니다.</li>
+<li>PIVIT 은 연결 기록(어느 Claude 앱인지 · 연결한 때)과 연결 유지에 쓰는 토큰의 해시값을 보관합니다. Claude 가 쓴 스니핏은 앱에서 쓴 스니핏과 같이 저장됩니다.</li>
+<li>업무 데이터는 소속 회사가 관리하는 정보입니다. 회사가 외부 AI 서비스 사용에 대해 정한 규칙이 있으면 그 규칙을 따라 주십시오.</li>
+</ul>
+<p>자세한 내용은 <a href="/privacy/">개인정보처리방침</a>에 있습니다.</p>
+
+<h2>7. 문의</h2>
+<p>연결이 되지 않거나 궁금한 점이 있으면 <a href="mailto:support@pivit.work">support@pivit.work</a> 로 알려 주십시오.</p>
+
+<section id="en" lang="en">
+<h2 style="margin-top:64px">Using PIVIT in Claude (English)</h2>
+<p class="meta">As of December 9, 2026</p>
+
+<p>PIVIT (pivit.work) is a work operating system for teams: daily work snippets, OKRs, 1on1 meetings and action items in one place.
+With the PIVIT connector, Claude can read your own PIVIT data and draft your daily snippet — with exactly the permissions you have in PIVIT.
+The PIVIT app is available in Korean, so screen names below are given in Korean with an English translation.</p>
+
+<h2>1. Connect</h2>
+<ol>
+<li>In Claude's connector list, choose <strong>PIVIT</strong> and click Connect.</li>
+<li>Sign in to PIVIT as usual (including two-step verification if you use it).</li>
+<li>On the <strong>«Claude 를 PIVIT 에 연결할까요?»</strong> ("Connect Claude to PIVIT?") screen, check the account and what Claude will be able to do (read: my snippets, OKRs, 1on1s and action items / write: my snippets), then click <strong>[연결]</strong> (Connect).</li>
+</ol>
+<p>Signing in alone does not connect anything. Nothing is connected until you click Connect; <strong>[연결하지 않음]</strong> (Don't connect) cancels the request.
+If you did not start the request, just close the window.</p>
+<p>If PIVIT is not yet in the connector list, add a custom connector in Claude with <code>https://app.pivit.work/api/mcp</code> and follow the same steps.
+On Claude Team and Enterprise plans, an organization Owner adds it in the organization settings.</p>
+
+<h2>2. What Claude can do</h2>
+<div class="tbl"><table>
+<thead><tr><th>Action</th><th>Type</th><th>Example prompt</th></tr></thead>
+<tbody>
+<tr><td>Read my snippet — the daily snippet for any date, including AI drafts not yet confirmed</td><td>Read</td><td>Show me my PIVIT snippet from yesterday.</td></tr>
+<tr><td>Write my snippet — the daily snippet for a date, from what you tell Claude</td><td>Write</td><td>Write today's PIVIT snippet from these three things I did: …</td></tr>
+<tr><td>Read my OKRs — my objectives and key-result progress</td><td>Read</td><td>How is my OKR progress this quarter?</td></tr>
+<tr><td>Read KR progress history — how one key result's progress has changed</td><td>Read</td><td>Show me how this key result's progress has changed.</td></tr>
+<tr><td>Read my 1on1s — upcoming and past sessions, and the details of a session I take part in</td><td>Read</td><td>When is my next 1on1, and what should I prepare?</td></tr>
+<tr><td>Read my open action items</td><td>Read</td><td>Which action items haven't I finished yet?</td></tr>
+</tbody>
+</table></div>
+
+<h2>3. How AI-written snippets arrive</h2>
+<p>Choose this in PIVIT under <strong>내 설정 › 개인 연동 › «AI 가 쓴 글 반영 방식»</strong> (My settings › Personal integrations › How AI-written posts are applied).</p>
+<ul>
+<li><strong>검토 후 반영 — Review first</strong> (default): the snippet arrives as a yellow AI draft that only you can see. It is submitted only after you confirm each field on the snippet screen.</li>
+<li><strong>바로 반영 — Apply directly</strong>: the snippet is saved as if you wrote it yourself and your team sees it right away. An existing snippet for that date is overwritten, and the change is kept in the edit history.</li>
+</ul>
+<p>A change applies from the next snippet Claude writes; yellow AI drafts you already received stay as they are. The setting applies to every company you belong to.</p>
+
+<h2>4. Permissions and scope</h2>
+<ul>
+<li>Claude acts with exactly the permissions your PIVIT account has. It cannot see anything you cannot see in the app.</li>
+<li>It cannot reach evaluations, feedback, recordings or admin features. The only thing it can write is your own snippet.</li>
+<li>If your account is deactivated or your company's use is suspended, the connection stops working.</li>
+</ul>
+
+<h2>5. Disconnect</h2>
+<p>Disconnect from Claude's connector settings. After that, Claude can no longer access PIVIT.
+Snippets and AI drafts Claude already wrote stay in PIVIT.</p>
+
+<h2>6. How your data is handled</h2>
+<ul>
+<li>Each time Claude performs one of the actions above, the PIVIT data that action needs (for example, the snippet for the date you asked about, or your OKRs) is sent from PIVIT to your Claude.
+This transfer is made at your direction, to the Claude account you connected — it is not processing PIVIT outsources.
+Data sent to Claude is handled by Anthropic under your Claude account settings and the <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic Privacy Policy</a>.</li>
+<li>PIVIT does not receive your Claude conversations, memory or uploaded files. It receives only the values Claude passes with a request (dates, periods, item IDs and the text for your snippet).</li>
+<li>PIVIT keeps a record of the connection (which Claude app and when it was connected) and a hash of the token that keeps the connection alive. Snippets Claude writes are stored like snippets written in the app.</li>
+<li>Your work data is managed by the company you belong to. If your company has rules on using external AI services, please follow them.</li>
+</ul>
+<p>See the <a href="/privacy/">PIVIT Privacy Policy</a> (Korean) for details.</p>
+
+<h2>7. Support</h2>
+<p>If you cannot connect or have a question, contact <a href="mailto:support@pivit.work">support@pivit.work</a>.</p>
+</section>
+  </article>
+</main>
+
+<!-- ===== Footer (Figma 71:3518 / 71:3527) ===== -->
+<footer class="legal__footer">
+  <div class="wrap">
+    <a class="legal__footer-logo" href="../" aria-label="pivit 홈">
+      <img class="gnb__symbol" src="../assets/logo-symbol.svg" alt="" />
+      <img class="gnb__lettermark" src="../assets/logo-lettermark.svg" alt="pivit" />
+    </a>
+    <div class="footer__legal caption legal__legal">
+      <div class="footer__company">
+        <p>주식회사 피빗 (PIVIT Inc.)&nbsp;&nbsp;대표자 민현식&nbsp;&nbsp;사업자등록번호 230-88-03789&nbsp;&nbsp;통신판매업 신고번호 제2026-고양덕양구-2717호<br />주소 경기도 고양시 덕양구 화정로 53-1, 709-라3호(화정동, 글로리아빌딩)<br />전화 070-4571-4844&nbsp;&nbsp;이메일 cs@pivit.work<br />호스팅 서비스 제공 Amazon Web Services Korea LLC(AWS)<br />개인정보 보호책임자 민현식 (privacy@pivit.work)</p>
+        <p>© 2026 주식회사 피빗 (PIVIT Inc.) · pivit.work</p>
+      </div>
+      <nav class="footer__links" aria-label="정책 링크">
+        <a href="/privacy/">개인정보 처리방침</a>
+        <a href="/terms/">이용약관</a>
+        <a href="/policy/">운영정책</a>
+        <a href="/google-user-data/">Google 사용자 데이터 이용</a>
+        <a href="/brand/">브랜드 스토리</a>
+        <a href="/notice/">공고</a>
+        <a href="mailto:cs@pivit.work">문의하기</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../glass.js?v=20261114n"></script>
+<script src="../legal.js?v=20261114n"></script>
+</body>
+</html>
