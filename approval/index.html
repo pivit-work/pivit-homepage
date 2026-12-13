@@ -146,8 +146,8 @@
   --focus:0 0 0 4px rgba(45,189,130,.24);
   --font:'Pretendard','Noto Sans KR',system-ui,sans-serif;
   --mono:'DM Mono',ui-monospace,Menlo,monospace;
-  /* 확정 로고(가로형 · 검정 · 1048×368) — 디자인 시스템 문서 brand/logo-black.png 원본 그대로 인라인. 출처는 머리 주석 결정 6 */
-  --logo:url("/assets/8146e8cda8cb.png");
+  /* PALBIT 확정 로고(가로형 · 검정 · 1048×324 · 2026-12-14 David 확정) — 디자인 시스템 문서 brand/logo-black.png */
+  --logo:url("/assets/palbit-logo-black.png");
   /* 컨테이너 — §3 데스크톱 max 1280 / padding 32, 모바일 padding 16 */
   --container:1280px; --gutter:32px;
 }
@@ -178,7 +178,7 @@ img,svg{display:block}
 .gnb{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border-light)}
 .gnb .wrap{display:flex;align-items:center;height:64px;gap:32px}
 .logo{display:inline-flex;align-items:center}
-.logo-img{display:block;width:80px;height:28px;background:var(--logo) left center/contain no-repeat}
+.logo-img{display:block;width:91px;height:28px;background:var(--logo) left center/contain no-repeat}
 .gnb-links{display:flex;gap:4px;margin-left:8px}
 .gnb-links a{padding:8px 12px;border-radius:var(--r-md);font-size:14px;line-height:20px;font-weight:600;color:var(--sub);transition:all .2s}
 .gnb-links a:hover{background:var(--hover);color:var(--strong)}
@@ -214,7 +214,7 @@ section{padding:96px 0}
 .pv-side{padding:8px 20px 20px}
 .pv-side-inner{width:200px;padding:12px;border-radius:var(--r-xxl);background:rgba(243,244,246,.5);display:flex;flex-direction:column;gap:2px;min-height:100%}
 .pv-side-logo{display:flex;align-items:center;padding:4px 4px 14px}
-.pv-side-logo .logo-img{width:76px;height:27px} /* §9-K 셸 로고 이미지 76×27 */
+.pv-side-logo .logo-img{width:87px;height:27px} /* 로고 높이 27 · 너비 87 — arch-nav-routing-policy.md §1-로고 */
 .pv-mi{display:flex;align-items:center;gap:12px;height:34px;padding:9px 8px;border-radius:var(--r-md);font-size:14px;line-height:16px;font-weight:700;color:var(--sub)}
 .pv-mi span:first-child{width:16px;text-align:center;font-size:13px}
 .pv-mi.on{background:var(--border-light);color:var(--text)}
@@ -562,7 +562,7 @@ footer{background:var(--bg);padding:48px 0 40px;border-top:1px solid var(--borde
 
 <header class="gnb">
   <div class="wrap">
-    <a href="/" class="logo" aria-label="pivit 홈"><span class="logo-img" role="img" aria-label="pivit"></span></a>
+    <a href="/" class="logo" aria-label="palbit 홈"><span class="logo-img" role="img" aria-label="palbit"></span></a>
     <nav class="gnb-links" aria-label="주요 메뉴">
       <a href="/#features">기능</a>
       <a href="/#how">작동 방식</a>
@@ -660,7 +660,7 @@ footer{background:var(--bg);padding:48px 0 40px;border-top:1px solid var(--borde
 <footer>
   <div class="wrap">
     <div class="ft-top">
-      <a href="/" class="logo" aria-label="pivit 홈"><span class="logo-img" role="img" aria-label="pivit"></span></a>
+      <a href="/" class="logo" aria-label="palbit 홈"><span class="logo-img" role="img" aria-label="palbit"></span></a>
       <nav class="ft-links" aria-label="정책 및 문의">
         <a href="/privacy" class="privacy">개인정보 처리방침</a>
         <a href="/terms">이용약관</a>

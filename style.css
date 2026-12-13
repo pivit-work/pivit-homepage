@@ -173,9 +173,9 @@ details summary::-webkit-details-marker { display: none; }
 }
 .gnb.is-dark::after { opacity: 0; }
 
-.gnb__logo { position: relative; width: 85px; height: 30px; display: block; flex: none; }
-.gnb__symbol { position: absolute; left: 0; top: 0; height: 100%; width: 32.49%; }
-.gnb__lettermark { position: absolute; left: 43.08%; top: 7.65%; width: 56.9%; height: 84.7%; }
+.gnb__logo { position: relative; width: 97px; height: 30px; display: block; flex: none; }
+.gnb__symbol { position: absolute; left: 0; top: 0; height: 100%; width: 28.12%; }
+.gnb__lettermark { position: absolute; left: 37.19%; top: 9.61%; width: 62.81%; height: 80.77%; } /* palbit 로고 97×30 (Figma 100:12151) */
 .gnb__symbol, .gnb__lettermark { transition: opacity .6s var(--ease); }
 .gnb__symbol--light, .gnb__lettermark--light { opacity: 0; }
 .gnb.is-dark .gnb__symbol:not(.gnb__symbol--light), .gnb.is-dark .gnb__lettermark:not(.gnb__lettermark--light) { opacity: 0; }
@@ -306,8 +306,8 @@ html:not(.no-js) .bg-defer:not(.is-near) { background-image: none !important; }
 .s3__pane--4 { background-image: url("assets/s3-pane-bg-4@2x.webp"); }
 /* 패널 안 이미지: export 는 스테이지(954×626)에 클립된 상태 + 그림자 포함. 위치 = 렌더 바운드 (1440 기준 px, --u 스케일) */
 .s3__img { position: absolute; height: auto; }
-.s3__img--p1a { left: calc(57 * var(--su));  top: calc(81 * var(--su));  width: calc(897 * var(--su)); }
-.s3__img--p1b { left: calc(151 * var(--su)); top: calc(39 * var(--su));  width: calc(804 * var(--su)); }
+.s3__img--p1a { left: calc(56.3 * var(--su)); top: calc(80.8 * var(--su)); width: calc(897 * var(--su)); }
+.s3__img--p1b { left: calc(148.5 * var(--su)); top: calc(-1 * var(--su)); width: calc(804 * var(--su)); }
 .s3__img--p2a { left: calc(124 * var(--su)); top: calc(35 * var(--su));  width: calc(704 * var(--su)); }
 .s3__img--p2b { left: calc(362 * var(--su)); top: calc(130 * var(--su)); width: calc(591 * var(--su)); }
 .s3__img--p3a { left: calc(111 * var(--su)); top: 0;                     width: calc(842 * var(--su)); }
@@ -538,9 +538,9 @@ html.is-locked { overflow: hidden; }
 .footer__bg-top { top: 0; height: 58.105%; object-fit: cover; }
 .footer__bg::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; z-index: 1; background: linear-gradient(180deg, var(--colors-base-white) 0%, var(--colors-base-transparent) 100%); }
 .footer__bg-bottom { top: calc(58.105% - 1px); height: calc(41.895% + 2px); object-fit: cover; } /* 위 이미지와 1px 겹치고 아래로 1px 넘치게 — 서브픽셀 반올림으로 바닥·이음새에 흰 선이 비치지 않게 (footer overflow hidden 이 잘라 줌) */
-/* 푸터 내부: 아래부터 쌓는다 — 로고(바닥 54*u) ↑ 140px 고정 ↑ 법적 고지 ↑ 296px 고정 ↑ 메시지/버튼 그룹.
+/* 푸터 내부: 아래부터 쌓는다 — 로고(바닥 76*u) ↑ 174px 고정 ↑ 법적 고지 ↑ 296px 고정 ↑ 메시지/버튼 그룹.
    본문 글자 크기는 고정이라 폭이 줄면 텍스트 줄 수가 늘어나는데, 간격을 고정하고 위로 밀어 올려 겹치지 않게 한다 (1440 기준 Figma 위치와 동일) */
-.footer__inner { position: relative; z-index: 1; min-height: calc(1931 * var(--u)); display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(300 * var(--u)); /* FAQ 와 겹치는 상단(182*u) + 여유 */ padding-bottom: calc(54 * var(--u)); /* 로고 하단 여백 98 → 54 (사용자 요청) */ }
+.footer__inner { position: relative; z-index: 1; min-height: calc(1931 * var(--u)); display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(300 * var(--u)); /* FAQ 와 겹치는 상단(182*u) + 여유 */ padding-bottom: calc(76 * var(--u)); /* 로고 하단 여백 — palbit 로고(390) 기준 Figma 1931 − 1855 = 76 */ }
 .footer__msg { width: max(calc(379 * var(--u)), 379px); display: flex; flex-direction: column; gap: 31px; }
 .footer__msg .body { color: var(--colors-text-textPrimaryOnBrand); }
 .footer__msg .h3 { color: var(--colors-text-textPrimaryOnBrand); }
@@ -553,8 +553,10 @@ html.is-locked { overflow: hidden; }
 .footer__nav .footer__links { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; } /* 좁은 폭에서 글자 중간이 아니라 항목 단위로 줄바꿈 */
 .footer__nav a { white-space: nowrap; }
 .footer__links { display: flex; gap: 20px; }
-.footer__logo { margin-top: 140px; width: 100%; height: calc(446 * var(--u)); } /* 하단 패딩을 98→54 로 줄인 만큼(44) 늘려 메시지·법적 고지는 Figma 위치(푸터 상단 554 / 1159) 유지, 로고만 아래로 */
-.footer__logo img { width: 100%; height: 100%; }
+.footer__logo { position: relative; margin-top: 174px; width: 100%; height: calc(390 * var(--u)); } /* palbit 로고 1258×390 (Figma 100:12167). 이전 로고(446)보다 34 아래에서 시작 — 법적 고지와의 간격 140 → 174 */
+.footer__logo img { position: absolute; }
+.footer__logo-symbol { left: 0; top: 0; width: 28.38%; height: 100%; }
+.footer__logo-lettermark { left: 36.63%; top: 5.76%; width: 63.37%; height: 80.76%; }
 
 /* 모바일 전용 요소 (≤834px 에서만 표시) */
 .s3__tabs, .s3__current, .s4__mock-m, .s6__navigator-m, .s7__screen-m, .s9__modal-m, .feat__visual-m, .s10__badge-m, .faq__title-m, .br-m { display: none; }
@@ -602,7 +604,7 @@ html.is-locked { overflow: hidden; }
 
   /* GNB 0.8955배 (Figma 30:1854: 335×70, 패딩 21.5/35.8, 로고 76×27, 메뉴 14.33), 우상단 고정 CTA 없음 */
   .gnb { top: 14px; padding: 21.5px 35.8px; gap: 43px; transform-origin: 50% 0; } /* 스크롤 다운 축소(main.js, 70%)는 상단 중앙 기준 */
-  .gnb__logo { width: 76.1px; height: 27px; }
+  .gnb__logo { width: 86.9px; height: 27px; }
   .gnb__nav { gap: 21.5px; }
   .gnb { white-space: nowrap; }
   .gnb__nav a { font-size: 14.33px; letter-spacing: -0.43px; }
@@ -764,6 +766,5 @@ html.is-locked { overflow: hidden; }
   .footer__nav .footer__links { justify-content: flex-start; }
   .footer__links { flex-wrap: wrap; row-gap: 8px; }  /* 링크 6개 — 한 줄에 안 들어가면 항목 단위로 줄바꿈 */
   .footer__links a { white-space: nowrap; }
-  .footer__logo { margin-top: 76px; height: auto; }
-  .footer__logo img { height: auto; }
+  .footer__logo { margin-top: 76px; height: auto; aspect-ratio: 1258 / 390; }
 }

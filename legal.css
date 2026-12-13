@@ -37,7 +37,7 @@
 
 /* 푸터 : 본문 → 로고 154, 로고 → 법적 고지 44, 하단 96 (Figma y 1976 / 2050 / 2261) */
 .legal__footer { flex: none; padding: 154px 0 96px; }
-.legal__footer-logo { position: relative; display: block; width: 85px; height: 30px; margin-bottom: 44px; }
+.legal__footer-logo { position: relative; display: block; width: 97px; height: 30px; margin-bottom: 44px; }
 .legal__legal { margin-top: 0; color: var(--colors-text-textPrimary); }
 .legal__legal .footer__links a { white-space: nowrap; }
 .legal__legal .footer__links a[aria-current="page"] { font-weight: 700; }
