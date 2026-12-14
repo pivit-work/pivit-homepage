@@ -67,6 +67,8 @@ export function noticeTitleTag(n) {
 export function noticePageHtml(template, n) {
   const desc = `주식회사 피빗 제${n.no}호 공고(${CATEGORY[n.category] ?? '공고'}) — ${escHtml(n.title)}`;
   const title = noticeTitleTag(n).replace(/^<title>|<\/title>$/g, '');
+  // 링크 미리보기 제목은 서비스명 PALBIT 으로 쓴다(2026-12-14 David «오픈그래프도 palbit으로») — 페이지 <title> 은 그대로.
+  const ogTitle = title.replace(/ — Pivit$/, ' — PALBIT');
   const url = `https://pivit.work/notice/${n.no}/`;
   // 셸이 <meta … /> 로 닫혀도(미리보기 저장소 셸) 같은 태그로 본다.
   const meta = (attr, key, value) => [new RegExp(`<meta ${attr}="${key}" content="[^"]*"\\s*/?>`), () => `<meta ${attr}="${key}" content="${value}">`];
@@ -76,9 +78,9 @@ export function noticePageHtml(template, n) {
     meta('name', 'description', desc),
     [/<link rel="canonical" href="[^"]*"\s*\/?>/, () => `<link rel="canonical" href="${url}">`],
     meta('property', 'og:url', url),
-    meta('property', 'og:title', title),
+    meta('property', 'og:title', ogTitle),
     meta('property', 'og:description', desc),
-    meta('name', 'twitter:title', title),
+    meta('name', 'twitter:title', ogTitle),
     meta('name', 'twitter:description', desc),
   ].reduce((html, [re, to]) => html.replace(re, to), template);
 }

@@ -153,9 +153,9 @@ test('공고별 주소 파일의 링크 미리보기 제목 · 설명 · 주소�
   const h = String(files.get('notice/1/index.html'));
   const tag = (attr, key) => (h.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)">`)) ?? [])[1];
   assert.equal(tag('property', 'og:url'), 'https://pivit.work/notice/1/');
-  assert.equal(tag('property', 'og:title'), '제1호 주주명부 기준일 설정 공고 — 공고 — Pivit');
+  assert.equal(tag('property', 'og:title'), '제1호 주주명부 기준일 설정 공고 — 공고 — PALBIT');
   assert.equal(tag('property', 'og:description'), '주식회사 피빗 제1호 공고(일반 공고) — 주주명부 기준일 설정 공고');
-  assert.equal(tag('name', 'twitter:title'), '제1호 주주명부 기준일 설정 공고 — 공고 — Pivit');
+  assert.equal(tag('name', 'twitter:title'), '제1호 주주명부 기준일 설정 공고 — 공고 — PALBIT');
   assert.equal(tag('name', 'twitter:description'), '주식회사 피빗 제1호 공고(일반 공고) — 주주명부 기준일 설정 공고');
   // 이미지 · 이미지 설명 · 띠 색은 셸 값을 그대로 이어받는다 — 값 자체는 _tools/check-seo-meta.py 가 기획서와 대 본다.
   // (여기 고정값을 적으면 이미지를 ?v=2 로 바꿀 때 5분마다 도는 공고 동기화가 테스트에서 멈춘다.)
@@ -173,7 +173,7 @@ test('공고 제목에 따옴표 · $ 가 있어도 미리보기 태그가 깨�
   fs.copyFileSync(new URL('../notice/index.html', import.meta.url), path.join(root, 'notice/index.html'));
   const files = await plan({ api: API, root, fetchImpl: fakeApi([{ ...one, title: '가"나$&다' }]).fetchImpl });
   const h = String(files.get('notice/1/index.html'));
-  assert.match(h, /<meta property="og:title" content="제1호 가&quot;나\$&amp;다 — 공고 — Pivit">/);
+  assert.match(h, /<meta property="og:title" content="제1호 가&quot;나\$&amp;다 — 공고 — PALBIT">/);
   assert.match(h, /<meta name="twitter:description" content="주식회사 피빗 제1호 공고\(일반 공고\) — 가&quot;나\$&amp;다">/);
 });
 
