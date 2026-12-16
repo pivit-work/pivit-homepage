@@ -668,6 +668,15 @@
     }
   }
 
+  /* ---------- Early Access 버튼 : 첫 화면에 붙어 온 utm_* 를 앱 신청서 주소로 옮긴다 (PW-3962 · 정책 v1.6 §5) ---------- */
+  {
+    const utm = new URLSearchParams(location.search);
+    const keep = ['utm_source', 'utm_medium', 'utm_campaign'].filter((k) => utm.get(k));
+    if (keep.length) document.querySelectorAll('a[href^="https://app.pivit.work/early-access"]').forEach((a) => {
+      const u = new URL(a.href); keep.forEach((k) => u.searchParams.set(k, utm.get(k))); a.href = u.toString();
+    });
+  }
+
   /* ---------- Early Access 풀 모달 (Figma 72:4525) : 버튼 3개가 열고, X·ESC·바깥(16px 여백) 클릭으로 닫힘. 페이지 스크롤은 잠그고 모달 안에서만 스크롤 ---------- */
   const eaModal = document.getElementById('ea-modal');
   if (eaModal) {
