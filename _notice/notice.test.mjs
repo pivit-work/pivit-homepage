@@ -104,13 +104,14 @@ test('없는 쪽으로 들어오면 주소창이 /notice/?page=1 로 바뀌고 1
 });
 
 /** 404.html 안에 적힌 스크립트를 그 주소에서 연 것처럼 돌린다 → 넘긴 주소 · 상자 내용(안 바꿨으면 null) */
-function open404(pathname) {
+function open404(pathname, listPage = null) {
   const html = fs.readFileSync(new URL('../404.html', import.meta.url), 'utf8');
   const out = { to: null, box: null };
   const parts = { '.legal__title': {}, '.notice__desc': {}, '.notice__body': { set innerHTML(v) { out.box = v; } } };
-  const document = { documentElement: { classList: { remove() {} } }, getElementById: () => ({ querySelector: (s) => parts[s] }) };
+  const document = { documentElement: { classList: { remove() {} } }, getElementById: () => ({ querySelector: (s) => parts[s] }), addEventListener() {} };
+  const sessionStorage = { getItem: () => listPage };
   const location = { pathname, replace: (to) => { out.to = to; } };
-  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInNewContext(js, { document, location });
+  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInNewContext(js, { document, location, sessionStorage });
   return { ...out, hidden: parts['.legal__title'].hidden === true && parts['.notice__desc'].hidden === true };
 }
 
@@ -121,6 +122,11 @@ test('없는 주소 — /notice/ 밑의 숫자 아닌 주소는 «찾는 공고�
     assert.equal(r.hidden, true, p);
     assert.equal(r.to, null, p);
   }
+});
+
+test('없는 공고 화면의 [공고 목록으로]는 목록에서 보던 쪽으로 돌아간다(정책 §5) · 모르면 /notice/', () => {
+  assert.match(open404('/notice/abc', '2').box, /href="\/notice\/\?page=2">공고 목록으로/);
+  for (const p of [null, '1', '"><b>']) assert.match(open404('/notice/abc', p).box, /href="\/notice\/">공고 목록으로/);
 });
 
 test('없는 주소 — 번호 주소는 공고 화면으로 넘기고, 공고 밖 주소는 사이트 404 그대로', () => {

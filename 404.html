@@ -54,7 +54,15 @@
     document.title = '공고 — Pivit';
     view.querySelector('.legal__title').hidden = true;
     view.querySelector('.notice__desc').hidden = true;
-    view.querySelector('.notice__body').innerHTML = '<div class="notice__empty"><b>찾는 공고가 없습니다.</b><a class="notice__back" href="/notice/">공고 목록으로</a></div>';
+    /* 목록에서 보던 쪽을 알면 그 쪽으로 돌아간다 (정책 §5 · 공고 본문의 [목록]과 같다) */
+    var page = null;
+    try { page = sessionStorage.getItem('notice.listPage'); } catch (e) { /* 저장 불가 */ }
+    var back = /^[1-9]\d*$/.test(page || '') && page !== '1' ? '/notice/?page=' + page : '/notice/';
+    view.querySelector('.notice__body').innerHTML = '<div class="notice__empty"><b>찾는 공고가 없습니다.</b><a class="notice__back" href="' + back + '">공고 목록으로</a></div>';
+    document.addEventListener('DOMContentLoaded', function () {
+      var link = document.querySelector('.footer__links a[href="/notice/"]');
+      if (link) link.setAttribute('aria-current', 'page');
+    });
   })();
 </script>
 
