@@ -45,7 +45,8 @@
 </main>
 <script>
   /* 공고 밑의 없는 주소(/notice/abc · /notice/12ab)는 없는 공고 — /notice/9999/ 와 같은 화면을 보인다 (정책 screen-homepage-notice.policy.md §4 «없는 번호»).
-     번호 주소는 머리의 스크립트가 공고 화면으로 넘기므로 건드리지 않는다. */
+     번호 주소는 머리의 스크립트가 공고 화면으로 넘기므로 건드리지 않는다.
+     🔴 이 파일의 스크립트를 고치면 node --test _notice/*.test.mjs 를 돌린다 — 깨지면 공고 동기화(notice-sync)가 멈춘다. */
   (function () {
     var p = location.pathname;
     if (!/^\/notice\//.test(p) || /^\/notice\/[1-9]\d{0,8}\/?$/.test(p)) return;

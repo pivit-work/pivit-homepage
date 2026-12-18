@@ -73,6 +73,36 @@ test('없는 쪽 번호(마지막보다 큼 · 0 · 숫자 아님)는 1쪽 + 주
   assert.deepEqual(N.resolvePage('2', 0), { page: 1, rewrite: true });
 });
 
+/** 공고 23건인 목록을 그 주소로 연 것처럼 notice.js 를 돌린다 → 주소창에 바꿔 적은 주소들 · 그린 목록 */
+async function openList(search) {
+  const js = fs.readFileSync(new URL('../notice/notice.js', import.meta.url), 'utf8');
+  const el = { '.legal__title': {}, '.notice__desc': {}, '.notice__body': { innerHTML: '' } };
+  const rewrites = [];
+  const items = Array.from({ length: 23 }, (_, i) => item(i + 1));
+  vm.runInNewContext(js, {
+    URL, URLSearchParams, AbortController, setTimeout, clearTimeout,
+    document: { baseURI: 'https://pivit.work/notice/', getElementById: () => ({ querySelector: (s) => el[s] }), addEventListener() {} },
+    window: { addEventListener() {} }, sessionStorage: { setItem() {}, getItem: () => null },
+    location: { pathname: '/notice/', search }, history: { replaceState: (_s, _t, to) => rewrites.push(to) },
+    fetch: async () => ({ status: 200, ok: true, json: async () => ({ items }) }),
+  });
+  for (let i = 0; i < 50 && !el['.notice__body'].innerHTML.includes('notice__row'); i++) await new Promise((r) => setTimeout(r, 5));
+  return { rewrites, html: el['.notice__body'].innerHTML };
+}
+
+test('없는 쪽으로 들어오면 주소창이 /notice/?page=1 로 바뀌고 1쪽이 보인다 · 있는 쪽은 주소를 건드리지 않는다(TC-HOME-NOTICE-009)', async () => {
+  for (const q of ['?page=99', '?page=0', '?page=abc']) {
+    const r = await openList(q);
+    assert.deepEqual(r.rewrites, ['/notice/?page=1'], q);
+    assert.match(r.html, /제23호/, q);
+  }
+  for (const [q, first] of [['', /제23호/], ['?page=2', /제13호/]]) {
+    const r = await openList(q);
+    assert.deepEqual(r.rewrites, [], q);
+    assert.match(r.html, first, q);
+  }
+});
+
 /** 404.html 안에 적힌 스크립트를 그 주소에서 연 것처럼 돌린다 → 넘긴 주소 · 상자 내용(안 바꿨으면 null) */
 function open404(pathname) {
   const html = fs.readFileSync(new URL('../404.html', import.meta.url), 'utf8');
