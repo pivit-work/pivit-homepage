@@ -80,18 +80,25 @@
     const no = q.get('no') || (m && m[1]);
     return no && /^[1-9]\d{0,8}$/.test(no) ? { view: 'detail', no: Number(no) } : { view: 'list', page: q.get('page') };
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = { PAGE_SIZE, TIMEOUT_MS, LIST_URL, detailHref, route, listHtml, detailHtml, sortItems };
+  // ?page= 값 → 보일 쪽. 없는 쪽(마지막보다 큼 · 0 · 숫자 아님)이면 1쪽이고 주소도 바꾼다(rewrite) — 정책 §4 «범위 밖 페이지».
+  const resolvePage = (raw, total) => {
+    const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (raw === null) return { page: 1, rewrite: false };
+    const n = /^\d+$/.test(raw) ? Number(raw) : 0;
+    return n >= 1 && n <= pages ? { page: n, rewrite: false } : { page: 1, rewrite: true };
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { PAGE_SIZE, TIMEOUT_MS, LIST_URL, detailHref, route, resolvePage, listHtml, detailHtml, sortItems };
   if (typeof document === 'undefined') return;
   const view = document.getElementById('view');
   const title = view.querySelector('.legal__title');
   const desc = view.querySelector('.notice__desc');
   const body = view.querySelector('.notice__body');
   let listCache = null;
-  const resolvePage = (raw, total) => { const pages = Math.max(1, Math.ceil(total / PAGE_SIZE)); const n = raw && /^\d+$/.test(raw) ? Number(raw) : 1; return { page: n >= 1 && n <= pages ? n : 1, pages }; };
   const backHref = () => { let page = null; try { page = sessionStorage.getItem('notice.listPage'); } catch (e) { /* 저장 불가 */ } return page && page !== '1' ? `${LIST_URL}?page=${page}` : LIST_URL; };
 
   const renderList = () => {
-    const { page } = resolvePage(new URLSearchParams(location.search).get('page'), listCache.length);
+    const { page, rewrite } = resolvePage(new URLSearchParams(location.search).get('page'), listCache.length);
+    if (rewrite) history.replaceState(null, '', `${LIST_URL}?page=1`);
     try { sessionStorage.setItem('notice.listPage', String(page)); } catch (e) { /* 저장 불가 */ }
     title.hidden = false; desc.hidden = false; title.textContent = '공고'; document.title = '공고 — PALBIT';
     body.innerHTML = listHtml(listCache, page);

@@ -43,6 +43,19 @@
   <p class="notice__desc">주소가 바뀌었거나 없는 페이지입니다. 첫 화면이나 공고 목록에서 다시 찾아 주십시오.</p>
   <div class="notice__body"><div class="notice__empty"><b>찾는 페이지가 없습니다.</b><span><a class="notice__back" href="/">첫 화면으로</a> <a class="notice__back" href="/notice/">공고 목록</a></span></div></div>
 </main>
+<script>
+  /* 공고 밑의 없는 주소(/notice/abc · /notice/12ab)는 없는 공고 — /notice/9999/ 와 같은 화면을 보인다 (정책 screen-homepage-notice.policy.md §4 «없는 번호»).
+     번호 주소는 머리의 스크립트가 공고 화면으로 넘기므로 건드리지 않는다. */
+  (function () {
+    var p = location.pathname;
+    if (!/^\/notice\//.test(p) || /^\/notice\/[1-9]\d{0,8}\/?$/.test(p)) return;
+    var view = document.getElementById('view');
+    document.title = '공고 — Pivit';
+    view.querySelector('.legal__title').hidden = true;
+    view.querySelector('.notice__desc').hidden = true;
+    view.querySelector('.notice__body').innerHTML = '<div class="notice__empty"><b>찾는 공고가 없습니다.</b><a class="notice__back" href="/notice/">공고 목록으로</a></div>';
+  })();
+</script>
 
 <!-- ===== Footer (Figma 71:3518 / 71:3527) ===== -->
 <footer class="legal__footer">

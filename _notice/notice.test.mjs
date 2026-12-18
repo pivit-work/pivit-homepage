@@ -2,6 +2,8 @@
 // 이 파일이 깨지면 notice-sync 예약 작업이 첫 단계에서 멈춰 운영 공고 사본이 안 올라간다(.github/workflows/notice-sync.yml).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 const N = createRequire(import.meta.url)('../notice/notice.js');
 
@@ -62,4 +64,36 @@ test('주소 → 화면 — 새 주소 /notice/<번호>/ 와 옛 링크 ?no=N �
   assert.deepEqual(N.route('/notice/', '?no=26'), { view: 'detail', no: 26 });
   assert.deepEqual(N.route('/notice/', '?no=0'), { view: 'list', page: null });
   assert.equal(N.TIMEOUT_MS, 10000);
+});
+
+test('없는 쪽 번호(마지막보다 큼 · 0 · 숫자 아님)는 1쪽 + 주소도 ?page=1 로 바꾼다(정책 §4) · 있는 쪽은 그대로', () => {
+  for (const raw of ['99', '4', '0', 'abc', '-1', '']) assert.deepEqual(N.resolvePage(raw, 23), { page: 1, rewrite: true }, `?page=${raw}`);
+  assert.deepEqual(N.resolvePage(null, 23), { page: 1, rewrite: false });
+  for (const raw of ['1', '2', '3']) assert.deepEqual(N.resolvePage(raw, 23), { page: Number(raw), rewrite: false });
+  assert.deepEqual(N.resolvePage('2', 0), { page: 1, rewrite: true });
+});
+
+/** 404.html 안에 적힌 스크립트를 그 주소에서 연 것처럼 돌린다 → 넘긴 주소 · 상자 내용(안 바꿨으면 null) */
+function open404(pathname) {
+  const html = fs.readFileSync(new URL('../404.html', import.meta.url), 'utf8');
+  const out = { to: null, box: null };
+  const parts = { '.legal__title': {}, '.notice__desc': {}, '.notice__body': { set innerHTML(v) { out.box = v; } } };
+  const document = { documentElement: { classList: { remove() {} } }, getElementById: () => ({ querySelector: (s) => parts[s] }) };
+  const location = { pathname, replace: (to) => { out.to = to; } };
+  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInNewContext(js, { document, location });
+  return { ...out, hidden: parts['.legal__title'].hidden === true && parts['.notice__desc'].hidden === true };
+}
+
+test('없는 주소 — /notice/ 밑의 숫자 아닌 주소는 «찾는 공고가 없습니다.» + [공고 목록으로](정책 §4 · TC-HOME-NOTICE-008)', () => {
+  for (const p of ['/notice/abc', '/notice/abc/', '/notice/12ab', '/notice/0', '/notice/12/x']) {
+    const r = open404(p);
+    assert.match(r.box, /<b>찾는 공고가 없습니다\.<\/b><a class="notice__back" href="\/notice\/">공고 목록으로<\/a>/, p);
+    assert.equal(r.hidden, true, p);
+    assert.equal(r.to, null, p);
+  }
+});
+
+test('없는 주소 — 번호 주소는 공고 화면으로 넘기고, 공고 밖 주소는 사이트 404 그대로', () => {
+  assert.deepEqual(open404('/notice/9999'), { to: '/notice/?no=9999', box: null, hidden: false });
+  for (const p of ['/xyz', '/noticeabc', '/okr/notice/abc']) assert.deepEqual(open404(p), { to: null, box: null, hidden: false }, p);
 });
