@@ -111,7 +111,11 @@ def validate(g, item, guides, work):
         errs.append(f"related 부적합: {g['related']}")
     text = json.dumps(g, ensure_ascii=False)
     errs += [msg for pat, msg in BANNED if re.search(pat, text)]
-    pal = g["palbit"] + " " + " ".join(x for x in re.split(r"(?<=[.?!])\s+", text) if "PALBIT" in x)
+    def strings(v):
+        return [v] if isinstance(v, str) else [x for i in v for x in strings(i)] if isinstance(v, (list, tuple)) else \
+            [x for i in v.values() for x in strings(i)] if isinstance(v, dict) else []
+    sentences = [x for t in strings(g) for x in re.split(r"(?<=[.?!])\s+", t)]   # 필드마다 따로 문장을 나눈다
+    pal = g["palbit"] + " " + " ".join(x for x in sentences if "PALBIT" in x)
     errs += [f"{msg}(PALBIT 문장)" for pat, msg in BANNED_PALBIT if re.search(pat, pal)]
     return errs
 
