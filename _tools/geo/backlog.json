@@ -1,7 +1,7 @@
 {
  "_comment": "인사 담당자 질문 대기열(PW-4054). auto_guide.py 가 매주 맨 위 todo 하나를 가이드 한 편으로 써서 geo/auto-guides PR 에 쌓는다. group 은 build_guides.py GROUPS 의 키(okr · review · feedback · org). 순서를 바꾸면 다음에 쓸 질문이 바뀐다. status: todo · done(쓴 날·slug 기록) · skip(두 번 실패해 사람이 볼 것).",
  "items": [
-  {"q": "OKR 의 KR 은 어떻게 써야 좋은가? 좋은 KR 과 나쁜 KR 의 예", "group": "okr", "slug": "how-to-write-kr", "status": "todo"},
+  {"q": "OKR 의 KR 은 어떻게 써야 좋은가? 좋은 KR 과 나쁜 KR 의 예", "group": "okr", "slug": "how-to-write-kr", "status": "todo", "attempts": 1, "last_error": "출시 날짜 언급 금지(PALBIT 문장)"},
   {"q": "1on1 미팅에서 무엇을 이야기해야 하나? 팀장을 위한 질문 목록", "group": "feedback", "slug": "one-on-one-questions", "status": "todo"},
   {"q": "성과평가 시즌 일정은 어떻게 짜나? 자가평가부터 결과 공개까지의 순서", "group": "review", "slug": "review-cycle-timeline", "status": "todo"},
   {"q": "피드백을 잘 주는 법 — SBI 모델로 구체적인 피드백 쓰기", "group": "feedback", "slug": "sbi-feedback", "status": "todo"},
