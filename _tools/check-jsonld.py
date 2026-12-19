@@ -6,7 +6,7 @@
   · FAQPage 의 질문·답이 그 페이지 화면 글자와 같다(태그를 걷고 공백만 하나로 모아 비교)
   · 첫 화면: WebSite 의 name 이 «Pivit», alternateName 에 «피빗»·«PIVIT.WORK» — 구글은 검색 결과 위 «사이트 이름»을 여기서 읽는다
   · 첫 화면: Organization 의 name·alternateName(«피빗»)·url, logo 가 이 저장소에 있는 정사각 PNG 의 절대 주소
-  · sameAs 는 회사 공식 채널이 생길 때만 넣는다 — 지금은 없어야 한다
+  · sameAs 에는 회사 공식 채널(OFFICIAL_CHANNELS)만 — 목록 밖 주소가 있으면 문제 (정본 spec-homepage-seo-geo.md §5-5)
 /staging/ · /early-access/ 는 검색에서 막은 페이지라 뺀다.
 
   python3 _tools/check-jsonld.py [폴더]   # 문제가 있으면 줄마다 적고 1 로 끝난다
@@ -16,6 +16,7 @@ import html as H, json, pathlib, re, struct, sys
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent)
 SKIP = {'staging', 'early-access'}
 SITE = 'https://pivit.work/'
+OFFICIAL_CHANNELS = {'https://www.linkedin.com/company/pivit-work'}  # 회사가 운영하는 공식 채널 — 정본 §5-5 표와 같게 둔다
 
 
 def text(s):
@@ -79,8 +80,9 @@ for page in [ROOT / 'index.html'] + pages:
         size = png_size(local) if local and local.exists() else None
         if not size or size[0] != size[1]:
             problems.append(f'/: Organization logo 가 이 저장소의 정사각 PNG 절대 주소가 아님 — {logo} {size}')
-        if 'sameAs' in org:
-            problems.append('/: Organization sameAs 가 있음 — 회사 공식 채널이 생기기 전에는 넣지 않는다')
+        for u in org.get('sameAs', []):
+            if u not in OFFICIAL_CHANNELS:
+                problems.append(f'/: Organization sameAs 에 공식 채널이 아닌 주소 — {u}')
 
 for p in problems:
     print(p)
