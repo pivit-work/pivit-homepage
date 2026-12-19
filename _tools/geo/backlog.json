@@ -1,0 +1,25 @@
+{
+ "_comment": "인사 담당자 질문 대기열(PW-4054). auto_guide.py 가 매주 맨 위 todo 하나를 가이드 한 편으로 써서 geo/auto-guides PR 에 쌓는다. group 은 build_guides.py GROUPS 의 키(okr · review · feedback · org). 순서를 바꾸면 다음에 쓸 질문이 바뀐다. status: todo · done(쓴 날·slug 기록) · skip(두 번 실패해 사람이 볼 것).",
+ "items": [
+  {"q": "OKR 의 KR 은 어떻게 써야 좋은가? 좋은 KR 과 나쁜 KR 의 예", "group": "okr", "slug": "how-to-write-kr", "status": "done", "attempts": 1, "done": "2026-12-19"},
+  {"q": "1on1 미팅에서 무엇을 이야기해야 하나? 팀장을 위한 질문 목록", "group": "feedback", "slug": "one-on-one-questions", "status": "todo"},
+  {"q": "성과평가 시즌 일정은 어떻게 짜나? 자가평가부터 결과 공개까지의 순서", "group": "review", "slug": "review-cycle-timeline", "status": "todo"},
+  {"q": "피드백을 잘 주는 법 — SBI 모델로 구체적인 피드백 쓰기", "group": "feedback", "slug": "sbi-feedback", "status": "todo"},
+  {"q": "상대평가와 절대평가 중 무엇을 골라야 하나", "group": "review", "slug": "relative-vs-absolute-review", "status": "todo"},
+  {"q": "OKR 체크인은 얼마나 자주, 어떻게 하나", "group": "okr", "slug": "okr-check-in", "status": "todo"},
+  {"q": "자가평가는 어떻게 쓰게 해야 하나? 직원에게 줄 작성 안내", "group": "review", "slug": "self-review-guide", "status": "todo"},
+  {"q": "팀원이 여러 프로젝트에 나뉘어 일할 때 업무량을 파악하는 법", "group": "org", "slug": "workload-visibility", "status": "todo"},
+  {"q": "상향 평가(팀원이 리더를 평가)는 어떻게 도입하나", "group": "review", "slug": "upward-review", "status": "todo"},
+  {"q": "수습 기간 평가는 무엇을 보고 어떻게 하나", "group": "review", "slug": "probation-review", "status": "todo"},
+  {"q": "분기 중에 OKR 을 바꿔도 되나? 목표 수정 기준", "group": "okr", "slug": "changing-okr-mid-quarter", "status": "todo"},
+  {"q": "원격 · 하이브리드 팀의 성과는 어떻게 관리하나", "group": "org", "slug": "remote-team-performance", "status": "todo"},
+  {"q": "역량 평가 항목은 어떻게 정하나? 직군별 역량 모델 만들기", "group": "review", "slug": "competency-model", "status": "todo"},
+  {"q": "성과가 낮은 팀원과는 어떻게 대화하나", "group": "feedback", "slug": "low-performer-conversation", "status": "todo"},
+  {"q": "업무 일지나 주간 보고를 평가 근거로 쓰는 법", "group": "review", "slug": "work-log-as-evidence", "status": "todo"},
+  {"q": "평가 결과에 이의 제기가 들어왔을 때 처리 절차", "group": "review", "slug": "review-appeal-process", "status": "todo"},
+  {"q": "프로젝트 단위 임시 조직(TF · 스쿼드)의 성과는 누가 평가하나", "group": "org", "slug": "squad-performance", "status": "todo"},
+  {"q": "회사 OKR 은 누가, 언제, 어떻게 정하나", "group": "okr", "slug": "company-okr-setting", "status": "todo"},
+  {"q": "동료 평가에서 평가자는 어떻게 고르나", "group": "review", "slug": "choosing-peer-reviewers", "status": "todo"},
+  {"q": "인사 평가 제도를 바꿀 때 직원에게 어떻게 알리나", "group": "org", "slug": "announcing-review-changes", "status": "todo"}
+ ]
+}
