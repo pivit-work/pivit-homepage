@@ -47,8 +47,12 @@ PALBIT 은 동료(pal)와 작은 조각(bit)을 합친 이름입니다. 한 사�
 - [피드백](https://pivit.work/feedback/): 스니핏 · OKR 진척 · 1on1 기록을 근거로 SBI 형식의 피드백 초안을 만들고, 매니저가 고쳐서 보냅니다.
 - [데일리 스니핏](https://pivit.work/snippet/): 팀원이 하루 한 번 남기는 업무 기록과 헬스체크. 이 기록이 투입 비율 추정과 AI 브리핑의 근거가 됩니다.
 - [결재 · 휴가](https://pivit.work/approval/): 노코드 결재 흐름, 회사 규칙대로 채워지는 결재선, 근로기준법에 맞춘 연차 계산(곧 출시).
+- [평가](https://pivit.work/eval/): 셀프 · 동료 · 상향 · 하향 리뷰와 캘리브레이션을 한 사이클로 진행하고, OKR · 스니핏 · 1on1 · 받은 피드백 기록을 근거로 모읍니다. 최종 등급은 리더가 정합니다.
+- [회의 · 회의록](https://pivit.work/meetings/): 녹음이나 메모로 AI 회의록 초안을 만들고, 담당자가 확인한 뒤 공유하며, 할 일은 액션 아이템으로 이어집니다.
+- [조직도](https://pivit.work/org-chart/): 조직 구조 · 구성원 · 스쿼드(프로젝트 팀)를 한 화면에서 보고, 프로필 선택 항목의 공개 여부는 본인이 정합니다.
 - [Claude 연결](https://pivit.work/claude/): Claude 에서 PALBIT 의 내 기록을 읽고 스니핏을 쓰는 방법.
 - [PALBIT 은 무엇이 다른가](https://pivit.work/compare/): 인원 · 비용이 아니라 사람이 어디에 쓰이는지, 달성률이 아니라 목표 정렬, 따로 만드는 보고서가 아니라 이미 남기는 기록.
+- [만든 생각](https://pivit.work/philosophy/): PALBIT 이라는 이름의 뜻(동료 pal + 작은 조각 bit)과, 무엇을 보고 무엇을 하지 않도록 만들었는지.
 - [요금 · 이용 방식](https://pivit.work/pricing/): 회사 단위로 신청합니다. 결재 · 휴가는 별도 패키지입니다.
 - [개인정보처리방침](https://pivit.work/privacy/) · [서비스 이용약관](https://pivit.work/terms/) · [운영정책](https://pivit.work/policy/)
 - [개인정보 처리위탁계약서](https://pivit.work/dpa/) · [재수탁자(하위 수탁자) 목록](https://pivit.work/subprocessors/)
