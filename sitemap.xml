@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pivit.work/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
-  <url><loc>https://pivit.work/resource/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pivit.work/okr/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pivit.work/one-on-one/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pivit.work/feedback/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pivit.work/snippet/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pivit.work/approval/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pivit.work/resource/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/okr/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/one-on-one/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/feedback/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/snippet/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/approval/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://pivit.work/eval/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://pivit.work/meetings/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://pivit.work/org-chart/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
@@ -20,16 +20,16 @@
   <url><loc>https://pivit.work/guides/360-review-anonymity/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
   <url><loc>https://pivit.work/guides/first-review-system/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
   <url><loc>https://pivit.work/guides/how-to-write-kr/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-  <url><loc>https://pivit.work/pricing/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pivit.work/compare/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pivit.work/privacy/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/privacy/en/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/claude/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/google-user-data/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/terms/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/policy/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/notice/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/brand/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pivit.work/dpa/</loc><lastmod>2026-11-06</lastmod><priority>0.2</priority></url>
-  <url><loc>https://pivit.work/subprocessors/</loc><lastmod>2026-12-04</lastmod><priority>0.2</priority></url>
+  <url><loc>https://pivit.work/pricing/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/compare/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pivit.work/privacy/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/privacy/en/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/claude/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/google-user-data/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/terms/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/policy/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/notice/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/brand/</loc><lastmod>2026-12-19</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pivit.work/dpa/</loc><lastmod>2026-12-19</lastmod><priority>0.2</priority></url>
+  <url><loc>https://pivit.work/subprocessors/</loc><lastmod>2026-12-19</lastmod><priority>0.2</priority></url>
 </urlset>
