@@ -185,7 +185,8 @@ def main():
     else:
         item.update(status="done", done=today, slug=g["slug"])
         item.pop("last_error", None)
-    bp.write_text(json.dumps(backlog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    items = ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in backlog["items"])
+    bp.write_text('{\n "_comment": ' + json.dumps(backlog["_comment"], ensure_ascii=False) + ',\n "items": [\n' + items + '\n ]\n}\n', encoding="utf-8")
     if NO_PUSH:
         C.log("--no-push: 작업 트리에 남김 " + str(work))
         return
