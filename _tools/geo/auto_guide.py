@@ -33,6 +33,11 @@ def checks(work):
     return out
 
 
+def kinds(lines):
+    """페이지 주소 · 개수를 지운 문제 종류 — 기존 페이지에 이미 있는 종류의 문제가 새 페이지에 붙는 것은 새 문제로 치지 않는다."""
+    return {re.sub(r"\d+", "N", re.sub(r"(https://pivit\.work)?/[a-z0-9/-]*/?", "<page>", l)) for l in lines}
+
+
 def load_guides(work):
     import importlib.util
     spec = importlib.util.spec_from_file_location("gc_now", work / "_tools/geo/guides_content.py")
@@ -166,7 +171,7 @@ def main():
         if r.returncode != 0:
             errs = [f"build_guides 실패: {(r.stderr or r.stdout)[-300:]}"]
         else:
-            new = sorted(checks(work) - before)
+            new = sorted(kinds(checks(work)) - kinds(before))
             if new:
                 errs = ["검사에 새 문제: " + " | ".join(new[:5])]
     if errs:
