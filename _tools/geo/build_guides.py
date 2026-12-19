@@ -3,6 +3,8 @@
 
 본문은 guides_content.py 에 있다. 가이드를 더하거나 고치면 그 파일만 고치고 다시 돌린다.
   python3 _tools/geo/build_guides.py
+페이지와 함께 llms.txt 의 «인사 운영 가이드» 절과 sitemap.xml 의 가이드 주소도 다시 쓴다
+(이번에 내용이 바뀐 페이지만 lastmod 를 오늘로 — GEO_TODAY 로 날짜를 줄 수 있다).
 """
 import json, sys, html, os, importlib.util
 root = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -232,8 +234,47 @@ def build_glossary():
 assert all(g.get("group") in dict(GROUPS) for g in GUIDES), "group 값이 GROUPS 에 없다"
 assert len({g["slug"] for g in GUIDES}) == len(GUIDES), "slug 중복"
 pages = [build_hub(), build_glossary()] + [build_guide(g) for g in GUIDES]
+changed = []
 for path, doc in pages:
     d = os.path.join(root, path.strip("/"))
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(doc)
-    print("wrote", path)
+    f = os.path.join(d, "index.html")
+    before = open(f, encoding="utf-8").read() if os.path.exists(f) else None
+    if before != doc:
+        open(f, "w", encoding="utf-8").write(doc)
+        changed.append(path)
+        print("wrote", path)
+
+# ── llms.txt «인사 운영 가이드» 절 — 가이드 목록에서 다시 쓴다 ─────────────────
+LLMS_HEAD = "## 인사 운영 가이드\n\n인사 담당자가 자주 묻는 질문에 답하는 중립 가이드입니다. 첫 문단에 답을 먼저 씁니다.\n\n"
+def first_sentence(s):
+    i = s.find("다. ")
+    return s[:i + 2] if i >= 0 else s
+llms_lines = [f"- [인사 운영 가이드 모음]({SITE}/guides/)"] + \
+    [f"- [{g['title']}]({SITE}/guides/{g['slug']}/): {first_sentence(g['desc'])}" for g in GUIDES] + \
+    [f"- [용어 사전]({SITE}/glossary/): " + " · ".join(name.split(" (")[0] for _, name, _, _, _ in GLOSSARY) + "의 뜻."]
+lp = os.path.join(root, "llms.txt")
+lt = open(lp, encoding="utf-8").read()
+a = lt.index("## 인사 운영 가이드\n")
+b = lt.index("\n## ", a + 1) + 1
+new_lt = lt[:a] + LLMS_HEAD + "\n".join(llms_lines) + "\n\n" + lt[b:]
+if new_lt != lt:
+    open(lp, "w", encoding="utf-8").write(new_lt)
+    print("wrote /llms.txt")
+
+# ── sitemap.xml — 가이드 주소를 등재하고, 이번에 바뀐 페이지의 lastmod 를 오늘로 ─────
+import re, datetime
+TODAY = os.environ.get("GEO_TODAY") or datetime.date.today().isoformat()
+sp = os.path.join(root, "sitemap.xml")
+sm = open(sp, encoding="utf-8").read()
+row = lambda path, day: f"  <url><loc>{SITE}{path}</loc><lastmod>{day}</lastmod><priority>0.7</priority></url>\n"
+for path, _ in pages:
+    if f"<loc>{SITE}{path}</loc>" not in sm:
+        last = list(re.finditer(r"  <url><loc>https://pivit\.work/(guides|glossary)/[^<]*</loc>.*\n", sm))
+        at = last[-1].end() if last else sm.index("</urlset>")
+        sm = sm[:at] + row(path, TODAY) + sm[at:]
+for path in changed:
+    sm = re.sub(rf"(<loc>{re.escape(SITE + path)}</loc><lastmod>)[^<]*(</lastmod>)", rf"\g<1>{TODAY}\g<2>", sm)
+if sm != open(sp, encoding="utf-8").read():
+    open(sp, "w", encoding="utf-8").write(sm)
+    print("wrote /sitemap.xml")
