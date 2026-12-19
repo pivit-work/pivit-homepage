@@ -210,6 +210,7 @@ details summary::-webkit-details-marker { display: none; }
 .hero__desc { width: 432px; display: flex; flex-direction: column; gap: 6px; } /* 본문이 px 고정이라 폭도 고정 (줄 수 유지) */
 .hero__desc p { font-size: 16px; font-weight: 500; line-height: 1.63; letter-spacing: -0.48px; }
 .hero__desc .hero__note { font-size: 12px; font-weight: 400; letter-spacing: -0.36px; color: var(--componentColors-alpha-alphaWhite60); }
+.hero__desc .hero__about { font-size: 13px; font-weight: 400; letter-spacing: -0.39px; color: var(--componentColors-alpha-alphaWhite60); } /* 회사·서비스 이름 관계 한 줄 (SEO·GEO 정본 §1-1) */
 .hero__scroll { position: absolute; left: 50%; bottom: 25px; transform: translateX(-50%); animation: bob 2.2s ease-in-out infinite; }
 @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
 

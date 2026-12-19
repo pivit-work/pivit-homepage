@@ -7,7 +7,7 @@
   <meta name="naver-site-verification" content="d0681924c03313b6471baca6052ba3953b338ea1" />
   <meta http-equiv="Cache-Control" content="no-cache" />
   <script>document.documentElement.classList.remove("no-js");</script>
-  <title>Pivit(피빗) — 회사의 사람과 시간, 한눈에 보입니다</title>
+  <title>PALBIT(팰빗) — 회사의 사람과 시간, 한눈에 보입니다</title>
   <meta name="description" content="누가 어디에 시간을 쓰는지, 새 일을 맡길 사람은 누구인지, 그 시간이 목표로 이어지는지. 팀이 남기는 기록으로 한 화면에 봅니다." />
 <!-- AI 검색·검색엔진 노출(GEO) — 주소 · 공유 미리보기 · 구조화 데이터. FAQPage 는 아래 #faq 문항을 그대로 옮긴 것이니,
      FAQ 문구를 고치면 여기 mainEntity 도 같이 고친다(페이지에 없는 답을 구조화 데이터에만 두지 않는다).
@@ -30,7 +30,8 @@
 <meta name="theme-color" content="#2dbd82">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Pivit">
+<meta name="application-name" content="PALBIT">
+<meta name="apple-mobile-web-app-title" content="PALBIT">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -38,10 +39,13 @@
   {
    "@type": "Organization",
    "@id": "https://pivit.work/#org",
-   "name": "Pivit",
-   "alternateName": ["피빗", "주식회사 피빗", "PIVIT"],
+   "name": "주식회사 피빗",
+   "alternateName": ["피빗", "Pivit", "PIVIT", "Pivit Inc."],
    "url": "https://pivit.work/",
-   "logo": "https://pivit.work/icon-512.png",
+   "logo": "https://pivit.work/assets/palbit-logo-black.png",
+   "brand": {
+    "@id": "https://pivit.work/#product"
+   },
    "legalName": "주식회사 피빗",
    "taxID": "230-88-03789",
    "address": {
@@ -57,8 +61,8 @@
   {
    "@type": "WebSite",
    "@id": "https://pivit.work/#website",
-   "name": "Pivit",
-   "alternateName": ["피빗", "PIVIT.WORK", "PIVIT"],
+   "name": "PALBIT",
+   "alternateName": ["팰빗", "Palbit"],
    "url": "https://pivit.work/",
    "inLanguage": "ko-KR",
    "publisher": {
@@ -67,14 +71,14 @@
   },
   {
    "@type": "SoftwareApplication",
-   "@id": "https://pivit.work/#app",
-   "name": "Pivit",
-   "alternateName": "피빗",
+   "@id": "https://pivit.work/#product",
+   "name": "PALBIT",
+   "alternateName": ["Palbit", "팰빗"],
    "url": "https://pivit.work/",
    "applicationCategory": "BusinessApplication",
    "operatingSystem": "Web",
    "inLanguage": "ko-KR",
-   "description": "Pivit 은 회사의 사람이 어느 프로젝트와 목표에 쓰이고 있는지, 새 일을 맡길 수 있는 사람이 누구인지, 그 시간이 회사 목표로 이어지는지를 팀이 남기는 기록으로 한눈에 보여 주는 조직 운영 체제입니다. 얼리 액세스 신청을 받고 있습니다.",
+   "description": "PALBIT(팰빗)은 주식회사 피빗이 만든 조직 운영 체제입니다. 회사의 사람이 어느 프로젝트와 목표에 쓰이고 있는지, 새 일을 맡길 수 있는 사람이 누구인지, 그 시간이 회사 목표로 이어지는지를 팀이 매일 남기는 기록(데일리 스니핏 · 1on1 · OKR · 협업 도구 활동)으로 한 화면에 보여 줍니다. 예전 서비스 이름은 Pivit(피빗)입니다.",
    "publisher": {
     "@id": "https://pivit.work/#org"
    },
@@ -84,7 +88,11 @@
     "1on1 — KR 실제 진척과 자가평가 비교, AI 진행 스크립트 7단계, 액션 아이템 정리",
     "AI 피드백 — 스니핏·OKR·1on1 기록을 근거로 SBI 형식 초안",
     "데일리 스니핏 — 하루 업무 기록과 헬스체크, 버튼을 눌러 Jira·GitHub 활동으로 AI 초안 채우기",
+    "평가 — 목표·기록을 근거로 자기평가·동료 리뷰·매니저 평가",
+    "회의 — 회의록과 액션 아이템을 남기고 담당자에게 이어 주기",
+    "조직도 — 조직·구성원·프로젝트 팀(스쿼드)을 한 화면에서 보기",
     "협업 도구 연동 — Slack·Notion·Jira·GitHub·Google Calendar",
+    "Claude 연결 — Claude 에서 내 스니핏·OKR·1on1·액션 아이템을 읽고 스니핏 쓰기",
     "전자결재·워크플로우·휴가 관리 (곧 출시)"
    ]
   },
@@ -194,6 +202,7 @@
     <h1 class="hero__title split-lines">우리 회사의 사람과 시간,<br />한눈에 보여요</h1> <!-- Figma 67:3386: 유휴 5초 후 회사→🏢 사람→🧑‍💻 시간→⏰ 보여→👀 (main.js) -->
     <div class="hero__desc">
       <p>누가 어떤 일을 하는지, 새 일을 맡길 사람이 있는지, 그 일이 목표로 이어지는지. 보고서 없이 팀이 남긴 기록만으로 알 수 있어요.</p>
+      <p class="hero__about">PALBIT(팰빗)은 주식회사 피빗이 만든 조직 운영 체제입니다. 예전 서비스 이름은 Pivit(피빗)입니다.</p>
       <p class="hero__note">얼리 액세스 동안 무료예요</p>
     </div>
     <a class="cta" href="https://app.pivit.work/early-access?from=hero">Early Access</a>
@@ -642,7 +651,7 @@
         <div class="s4__modal-body" data-modal-body="0">
           <h3 class="h3">팀원은 한 달에 한 번</h3>
           <div class="s4__modal-lead">
-            <p class="headline">자기 업무 시간이 어느 프로젝트와 목표에 쓰였는지 비율로 적습니다. Pivit 은 그 값을 사람·팀·조직 단위로 모아 보여 줍니다.</p>
+            <p class="headline">자기 업무 시간이 어느 프로젝트와 목표에 쓰였는지 비율로 적습니다. PALBIT 은 그 값을 사람·팀·조직 단위로 모아 보여 줍니다.</p>
             <p class="caption s4__modal-sub">대표는 「조직 현황」 탭에서 전사부터 본부·팀으로 내려가며 조직마다 평균 투입 %와 프로젝트별 비중을 봅니다. 프로젝트 상세의 리소스 탭에서는 참여 인원과 함께, 계획한 비율과 실제로 쓴 비율을 나란히 봅니다.</p>
           </div>
           <ul class="s4__checks">
@@ -672,7 +681,7 @@
         <div class="s4__modal-body" data-modal-body="2" hidden><!-- Figma 48:3125 -->
           <h3 class="h3">팀원은 한 달에 한 번</h3>
           <div class="s4__modal-lead">
-            <p class="headline">달성률만 보는 목표 관리에서는 목표를 낮게 잡을수록 점수가 좋아지고, 팀마다 자기 숫자만 지키게 됩니다. Pivit 은 회사의 큰 목표를 모든 조직이 함께 보고, 팀과 개인이 그 맥락에서 자기 목표를 세우는 OKR 을 기본으로 둡니다. 그래서 투입 비율에 KR 을 불러오면, 누구의 시간이 어느 회사 목표를 향하는지까지 이어서 볼 수 있습니다.</p>
+            <p class="headline">달성률만 보는 목표 관리에서는 목표를 낮게 잡을수록 점수가 좋아지고, 팀마다 자기 숫자만 지키게 됩니다. PALBIT 은 회사의 큰 목표를 모든 조직이 함께 보고, 팀과 개인이 그 맥락에서 자기 목표를 세우는 OKR 을 기본으로 둡니다. 그래서 투입 비율에 KR 을 불러오면, 누구의 시간이 어느 회사 목표를 향하는지까지 이어서 볼 수 있습니다.</p>
             <p class="caption s4__modal-sub">AI 는 버튼을 눌렀을 때만 실행됩니다. 스스로 투입값이나 담당을 바꾸지 않습니다. 조직장은 자신이 맡은 조직의 구성원만 볼 수 있고, 볼 자격이 없는 기록은 AI 입력에도 들어가지 않습니다.</p>
           </div>
           <ul class="s4__checks">
@@ -720,7 +729,7 @@
           <a href="/snippet/">데일리 스니핏</a>
           <a href="/approval/">결재 · 휴가</a>
           <a href="/pricing/">요금</a>
-          <a href="/compare/">Pivit 은 무엇이 다른가</a>
+          <a href="/compare/">PALBIT 은 무엇이 다른가</a>
         </nav>
         <nav class="footer__links" aria-label="정책 링크">
           <a href="/privacy/">개인정보 처리방침</a>
