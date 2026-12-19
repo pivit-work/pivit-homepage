@@ -276,6 +276,8 @@ html:not(.no-js) .bg-defer:not(.is-near) { background-image: none !important; }
 /* 스크롤 핀 없이 일반 흐름 — 좌측 4개 메뉴(탭)를 클릭하면 우측 화면이 바뀐다 */
 .s3__sticky { display: flex; flex-direction: column; gap: 64px; }
 .s3__body { display: flex; align-items: flex-start; }
+.s3__more { max-width: 760px; display: flex; flex-direction: column; gap: 8px; } /* 작동 방식 아래 «기록을 다시 보는 세 화면» 문단 (GEO §5-2 · PW-4054) */
+.s3__more strong { font-weight: 700; color: var(--web-gray-900); }
 .s3__steps { list-style: none; width: calc(304 * var(--u)); padding-right: calc(24 * var(--u)); display: flex; flex-direction: column; gap: 8px; flex: none; }
 .s3__step { display: flex; flex-direction: column; gap: 16px; padding-top: 12px; cursor: pointer; }
 .s3__step-head { display: flex; flex-direction: column; gap: 8px; }
