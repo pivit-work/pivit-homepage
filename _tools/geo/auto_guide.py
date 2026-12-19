@@ -17,9 +17,11 @@ import geo_common as C
 BRANCH = "geo/auto-guides"
 NO_PUSH = "--no-push" in sys.argv
 FEATURE_PAGES = {"/okr/", "/one-on-one/", "/eval/", "/snippet/", "/resource/", "/feedback/", "/org-chart/", "/meetings/"}
-BANNED = [(r"맥락", "«맥락» 금지(«컨텍스트»)"), (r"ERP", "ERP 언급 금지"), (r"가격|요금|\d[\d,]*\s*만?\s*원(?![칙리])|무료", "가격 언급 금지"),
-          (r"출시", "출시 날짜 언급 금지"), (r"(조사|연구|통계|설문|보고서)(에|결과에)\s*따르면", "외부 통계 인용 금지"),
+BANNED = [(r"맥락", "«맥락» 금지(«컨텍스트»)"), (r"(조사|연구|통계|설문|보고서)(에|결과에)\s*따르면", "외부 통계 인용 금지"),
           (r"스니펫", "«스니핏»으로 쓴다"), (r"피빗|PIVIT", "서비스명은 PALBIT")]
+# PALBIT 을 말하는 문장(palbit 문단 · PALBIT 이 든 문장)에만 거는 금지어 — 중립 본문의 «신제품 출시» 같은 예시는 허용
+BANNED_PALBIT = [(r"ERP", "ERP 언급 금지"), (r"가격|요금|\d[\d,]*\s*만?\s*원(?![칙리])|무료", "가격 언급 금지"),
+                 (r"출시|오픈 예정|곧 제공", "출시 날짜 언급 금지")]
 MAX_ATTEMPTS = 2
 
 
@@ -104,6 +106,8 @@ def validate(g, item, guides, work):
         errs.append(f"related 부적합: {g['related']}")
     text = json.dumps(g, ensure_ascii=False)
     errs += [msg for pat, msg in BANNED if re.search(pat, text)]
+    pal = g["palbit"] + " " + " ".join(x for x in re.split(r"(?<=[.?!])\s+", text) if "PALBIT" in x)
+    errs += [f"{msg}(PALBIT 문장)" for pat, msg in BANNED_PALBIT if re.search(pat, pal)]
     return errs
 
 
@@ -149,7 +153,9 @@ def main():
     C.log(f"쓰는 질문: {item['q']}")
     errs = []
     try:
-        g = parse(C.run_claude(prompt_for(item, guides, today), ["Read", "Grep", "Glob"], cwd=work))
+        raw = C.run_claude(prompt_for(item, guides, today), ["Read", "Grep", "Glob"], cwd=work)
+        (C.WORK_DIR / "last_guide_output.txt").write_text(raw, encoding="utf-8")  # 실패 원인 확인용(작업 트리 밖)
+        g = parse(raw)
         errs = validate(g, item, guides, work)
     except Exception as e:  # noqa: BLE001 — 실패 사유를 대기열 · DM 에 남긴다
         errs = [str(e)[:300]]

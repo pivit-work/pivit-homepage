@@ -75,7 +75,8 @@ def git(*args, cwd=RUNNER, check=True):
 
 def base_branch():
     """auto_guide.py 가 main 에 들어갔으면 main, 아니면 PR #1 브랜치."""
-    ok = subprocess.run(["git", "cat-file", "-e", "origin/main:_tools/geo/auto_guide.py"], cwd=str(RUNNER)).returncode == 0
+    ok = subprocess.run(["git", "cat-file", "-e", "origin/main:_tools/geo/auto_guide.py"], cwd=str(RUNNER),
+                        capture_output=True).returncode == 0
     return "main" if ok else PR1_BRANCH
 
 
