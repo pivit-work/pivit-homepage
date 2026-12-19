@@ -2,10 +2,10 @@
 """검색용 기본 메타 점검 (PW-2335).
 
 공개 페이지마다 <title>·description 이 서로 다르고, canonical 이 자기 주소(https://pivit.work/…/)이며,
-noindex 가 없고 <html lang="ko"> 인지, 첫 화면 제목에 «피빗»이 있는지 본다. /staging/ · /early-access/ 는 일부러 검색에서 막은 페이지라 뺀다.
+noindex 가 없고 <html lang="ko"> 인지, 첫 화면 제목에 한글 서비스명 «팰빗»이 있는지 본다. /staging/ · /early-access/ 는 일부러 검색에서 막은 페이지라 뺀다.
 약관 페이지(_legal/build.cjs 로 만드는 것)는 description 이 제목 되풀이가 아니게 80~120자인지도 본다.
 사이트맵(PW-2336): sitemap.xml 의 <lastmod> 가 그 페이지 파일의 마지막 커밋 날보다 이르지 않은지 본다.
-탭 아이콘(PW-2340): 검색에서 막은 두 페이지까지 모든 페이지 머리에 /favicon.ico · /apple-touch-icon.png 두 줄과 아이폰 홈 화면 이름(apple-mobile-web-app-title «Pivit», 없으면 페이지 제목이 잘려 붙는다)만 있고
+탭 아이콘(PW-2340): 검색에서 막은 두 페이지까지 모든 페이지 머리에 /favicon.ico · /apple-touch-icon.png 두 줄과 아이폰 홈 화면 이름(apple-mobile-web-app-title «PALBIT», 없으면 페이지 제목이 잘려 붙는다)만 있고
 다른 아이콘 링크(옛 512×557 파일·data URI)가 없는지, 세 아이콘 파일이 정사각인지 본다.
 링크 미리보기(PW-2344 · pivit-specs 7. Homepage/spec-homepage-link-preview.md): /staging/ 을 뺀 모든 공개 페이지에 og: · twitter: · theme-color 가
 한 번씩 있고, og:url 이 자기 주소, twitter 값이 og 값과 같고, 이미지 · 이미지 설명 · 띠 색이 기획서 값인지, 첫 화면 · 약관 등 5페이지는
@@ -25,7 +25,7 @@ def meta(html, pat):
 
 ICON_LINKS = ['<link rel="icon" href="/favicon.ico" sizes="48x48">',
               '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-              '<meta name="apple-mobile-web-app-title" content="Pivit">']
+              '<meta name="apple-mobile-web-app-title" content="PALBIT">']
 
 def png_size(path):
     b = path.read_bytes()
@@ -67,8 +67,8 @@ for f in sorted(ROOT.glob('**/index.html')):
     if 'noindex' in h: problems.append(f'{url} noindex 있음')
     # 11-11 새 셸은 <html lang="ko" class="no-js"> 라 속성이 더 붙어도 lang 만 본다.
     if not re.search(r'<html\b[^>]*\blang="ko"', h): problems.append(f'{url} html lang="ko" 아님')
-    if rel == '.' and '피빗' not in (title or ''):
-        problems.append(f'{url} 제목에 한글 이름 «피빗» 없음')
+    if rel == '.' and '팰빗' not in (title or ''):
+        problems.append(f'{url} 제목에 한글 서비스명 «팰빗» 없음')
     if title in seen_title: problems.append(f'{url} 제목이 {seen_title[title]} 와 같음')
     if desc in seen_desc: problems.append(f'{url} 설명이 {seen_desc[desc]} 와 같음')
     seen_title[title], seen_desc[desc] = url, url
