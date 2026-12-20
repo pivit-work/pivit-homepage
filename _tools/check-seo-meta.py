@@ -18,6 +18,7 @@ import pathlib, re, struct, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {'staging', 'early-access'}
 LEGAL = {'terms', 'privacy', 'policy', 'dpa', 'subprocessors'}
+EN = {'privacy/en'}  # 영어 페이지 — lang="en" · og:locale en_US (기획서 v1.3 §1)
 
 def meta(html, pat):
     m = re.search(pat, html)
@@ -65,8 +66,9 @@ for f in sorted(ROOT.glob('**/index.html')):
     if not desc: problems.append(f'{url} 설명 없음')
     if canon != url: problems.append(f'{url} canonical 이 {canon}')
     if 'noindex' in h: problems.append(f'{url} noindex 있음')
-    # 11-11 새 셸은 <html lang="ko" class="no-js"> 라 속성이 더 붙어도 lang 만 본다.
-    if not re.search(r'<html\b[^>]*\blang="ko"', h): problems.append(f'{url} html lang="ko" 아님')
+    # 11-11 새 셸은 <html lang="ko" class="no-js"> 라 속성이 더 붙어도 lang 만 본다. 영어 페이지(EN)는 lang="en"(기획서 v1.3 §1).
+    lang = 'en' if rel in EN else 'ko'
+    if not re.search(rf'<html\b[^>]*\blang="{lang}"', h): problems.append(f'{url} html lang="{lang}" 아님')
     if rel == '.' and '팰빗' not in (title or ''):
         problems.append(f'{url} 제목에 한글 서비스명 «팰빗» 없음')
     if title in seen_title: problems.append(f'{url} 제목이 {seen_title[title]} 와 같음')
@@ -85,16 +87,16 @@ OG_FIXED = {('property', 'og:type'): 'website', ('property', 'og:site_name'): 'P
 OG_TEXT = {  # 페이지 → (og:title, og:description). 없는 페이지는 미리보기 제목 · 설명이 자유(지금 값 유지 · 기획서 §1).
     '.': ('PALBIT(팰빗) — 회사의 사람과 시간, 한눈에 보입니다',
           '누가 어디에 시간을 쓰는지, 새 일을 맡길 사람은 누구인지, 그 시간이 목표로 이어지는지. 팀이 남기는 기록으로 한 화면에 봅니다.'),
-    'terms': ('PIVIT.WORK 서비스 이용약관 — PALBIT',
-              'PIVIT.WORK(피빗) 이용약관 — 이용계약, 서비스 제공과 중단, 요금·결제·환불, 이용자의 의무, AI 기능 특약을 정합니다.'),
+    'terms': ('PALBIT 서비스 이용약관 — PALBIT',
+              'PALBIT(팰빗) 이용약관 — 이용계약, 서비스 제공과 중단, 요금·결제·환불, 이용자의 의무, AI 기능 특약을 정합니다.'),
     'privacy': ('개인정보처리방침 — PALBIT',
                 '주식회사 피빗이 처리하는 개인정보의 항목·목적·보유 기간, 위탁과 국외 이전, 정보주체의 권리와 행사 방법을 알립니다.'),
-    'policy': ('PIVIT.WORK 운영정책 — PALBIT',
-               'PIVIT.WORK 운영정책 — 금지 행위의 세부 기준, 위반 때의 조치·통지·이의신청 절차, 보안 취약점 신고 방법을 정합니다.'),
-    'dpa': ('PIVIT.WORK 개인정보 처리위탁계약서 — PALBIT',
+    'policy': ('PALBIT 운영정책 — PALBIT',
+               'PALBIT 운영정책 — 금지 행위의 세부 기준, 위반 때의 조치·통지·이의신청 절차, 보안 취약점 신고 방법을 정합니다.'),
+    'dpa': ('PALBIT 개인정보 처리위탁계약서 — PALBIT',
             '고객사가 임직원 개인정보 처리를 주식회사 피빗에 맡길 때의 계약서입니다. 위탁 범위, 안전 조치, 재위탁, 유출 통지, 반환과 파기를 정합니다.'),
-    'subprocessors': ('PIVIT.WORK 재수탁자(하위 수탁자) 목록 — PALBIT',
-                      'PIVIT.WORK 가 고객사 데이터 처리를 다시 맡기는 곳(재수탁자)의 목록입니다. 맡기는 업무와 바뀔 때 알리는 절차를 싣습니다.'),
+    'subprocessors': ('PALBIT 재수탁자(하위 수탁자) 목록 — PALBIT',
+                      'PALBIT 이 고객사 데이터 처리를 다시 맡기는 곳(재수탁자)의 목록입니다. 맡기는 업무와 바뀔 때 알리는 절차를 싣습니다.'),
 }
 OG_KEYS = list(OG_FIXED) + [('property', k) for k in ('og:url', 'og:title', 'og:description')] + [('name', k) for k in ('twitter:title', 'twitter:description')]
 
@@ -109,6 +111,7 @@ def og_problems(url, h, rel):
             out.append(f'{url} 미리보기 태그 {key} 가 {len(v)}개'); continue
         got[key] = v[0]
     for (attr, key), want in OG_FIXED.items():
+        if key == 'og:locale' and rel in EN: want = 'en_US'
         if key in got and got[key] != want: out.append(f'{url} {key} 가 «{got[key]}» (기획서 값 «{want}»)')
     if got.get('og:url') not in (None, url): out.append(f'{url} og:url 이 {got["og:url"]}')
     for o, t in (('og:title', 'twitter:title'), ('og:description', 'twitter:description')):
