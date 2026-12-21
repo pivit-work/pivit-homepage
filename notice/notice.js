@@ -93,7 +93,7 @@
   const renderList = () => {
     const { page } = resolvePage(new URLSearchParams(location.search).get('page'), listCache.length);
     try { sessionStorage.setItem('notice.listPage', String(page)); } catch (e) { /* 저장 불가 */ }
-    title.hidden = false; desc.hidden = false; title.textContent = '공고'; document.title = '공고 — Pivit';
+    title.hidden = false; desc.hidden = false; title.textContent = '공고'; document.title = '공고 — PALBIT';
     body.innerHTML = listHtml(listCache, page);
   };
   const loadList = () => {
@@ -105,7 +105,7 @@
     title.hidden = true; desc.hidden = true; body.innerHTML = loadingHtml();
     getJson(`${DATA}${no}.json`).then((r) => {
       if (r.missing) { body.innerHTML = emptyBox(T.missing, `<a class="notice__back" href="${LIST_URL}">${T.toList}</a>`); return; }
-      document.title = `제${r.body.no}호 ${r.body.title} — 공고 — Pivit`;
+      document.title = `제${r.body.no}호 ${r.body.title} — 공고 — PALBIT`;
       body.innerHTML = detailHtml(r.body, backHref());
       if (r.body.attachment) fetch(r.body.attachment.url, { method: 'HEAD', cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error(String(res.status)); }).catch(() => { const err = body.querySelector('.notice__file .err'); if (err) err.hidden = false; });
     }).catch(() => { body.innerHTML = emptyBox(T.fail, `<button type="button" class="notice__back" data-retry>${T.retry}</button>`); });

@@ -173,7 +173,8 @@
 }
 </script>
   <link rel="preload" as="image" href="assets/hero-bg.webp" fetchpriority="high" /> <!-- 첫 화면 배경을 가장 먼저 -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" data-late-font> <!-- PW-2341: 글꼴은 페이지가 다 뜬 뒤 붙인다(맨 아래 스크립트) -->
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <link rel="stylesheet" href="tokens.css?v=20261114n" />
   <link rel="stylesheet" href="tokens-dark.css?v=20261114n" />
   <link rel="stylesheet" href="style.css?v=20261126b" />
@@ -217,7 +218,7 @@
 <section class="video" id="video">
   <div class="video__bg"></div>
   <div class="video__frame">
-    <video class="video__player" poster="assets/video-poster@3x.webp" playsinline muted loop preload="none" aria-label="pivit 제품 소개 영상">
+    <video class="video__player" data-poster="assets/video-poster@3x.webp" data-poster-end="assets/video-poster@3x.webp" width="3774" height="2124" playsinline muted loop preload="none" data-lazy-video aria-label="PALBIT 제품 소개 영상">
       <!-- TODO: 영상 파일 경로 연결 -->
     </video>
   </div>
@@ -350,7 +351,7 @@
           <div class="s4__head">
             <p class="s4__eyebrow">그러면 사람이 어디에 쓰이고 있는지?</p>
             <h2 class="h1 s4__title">조직과 프로젝트마다,<br />사람이 얼마나 붙어 있는지 봅니다</h2>
-          <button class="s4__more" type="button" data-modal="0">자세히</button>
+          <button class="s4__more" type="button" data-modal="0" aria-label="조직·프로젝트별 투입 인원 자세히 보기">자세히</button>
           </div>
           <img class="s4__mock s4__mock--1" src="assets/s4-mock-1.png" width="1047" height="498" alt="" loading="lazy" decoding="async" />
           <img class="s4__mock-m s4__mock-m--1" src="assets/s4-mock-1-m@3x.webp" width="309" height="233" alt="" loading="lazy" decoding="async" />
@@ -362,7 +363,7 @@
             <p class="s4__eyebrow">새 일을 맡길 사람이 있나요?</p>
             <h2 class="h1 s4__title">투입 70% 미만이면<br />「여유」로 바로 보입니다</h2>
           <p class="s4__caption">한 일에 80% 넘게 묶이면 「쏠림」, 아직 적지 않았으면 「미입력」입니다.</p>
-          <button class="s4__more s4__more--low" type="button" data-modal="1">자세히</button>
+          <button class="s4__more s4__more--low" type="button" data-modal="1" aria-label="여유 인력 기준 자세히 보기">자세히</button>
           </div>
           <img class="s4__mock s4__mock--2" src="assets/s4-mock-2@3x.webp" width="1258" height="515" alt="" loading="lazy" decoding="async" />
           <img class="s4__mock-m s4__mock-m--2" src="assets/s4-mock-2-m@3x.webp" width="300" height="233" alt="" loading="lazy" decoding="async" />
@@ -374,7 +375,7 @@
             <p class="s4__eyebrow">그 시간이 목표로 이어지고 있을까?</p>
             <h2 class="h1 s4__title">회사 목표가 개인 목표까지<br />이어졌는지 바로 보여요</h2>
           <p class="s4__caption">아무 팀도 이어받지 않은 회사 KR에는 ‘미정렬’이 붙어요. KR마다 누가 기여하고 있는지도 보여요.</p>
-          <button class="s4__more s4__more--low" type="button" data-modal="2">자세히</button>
+          <button class="s4__more s4__more--low" type="button" data-modal="2" aria-label="목표 정렬 현황 자세히 보기">자세히</button>
           </div>
           <img class="s4__mock s4__mock--3" src="assets/s4-mock-3.png" width="1047" height="430" alt="" loading="lazy" decoding="async" />
           <img class="s4__mock-m s4__mock-m--3" src="assets/s4-mock-3-m@3x.webp" width="299" height="189" alt="" loading="lazy" decoding="async" />
@@ -760,5 +761,53 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
 <script src="glass.js?v=20261114n"></script>
 <script src="main.js?v=20261114n"></script>
+<script>
+(function(){
+  // PW-2341 로딩 순서 — 11-11 새 첫 화면(b261372)으로 바뀌며 빠졌던 것을 되살린다.
+  // 글꼴 CSS(data-late-font)는 페이지가 다 뜬 뒤(load) 붙이고, load 가 안 오는 망에서는 3초 뒤 붙인다.
+  // 영상(data-lazy-video)은 화면에 들어올 때 받아 재생하고, 첫 장면 이미지(data-poster)는 화면 가까이 오면 붙인다.
+  // «움직임 줄이기»면 영상을 받지 않고 마지막 장면 이미지(data-poster-end)를 보인다. 지금 첫 화면에는 맨 위(.hero) 영상이 없다(heroVideo 는 null).
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var afterLoad = function(fn){
+    var ran = false;
+    var run = function(){ if(!ran){ ran = true; fn(); } };
+    var later = function(){ requestAnimationFrame(function(){ setTimeout(run, 100); }); };
+    if(document.readyState === 'complete') later(); else window.addEventListener('load', later, {once:true});
+    setTimeout(run, 3000);
+  };
+  var heroVideo = document.querySelector('[data-hero-video]');
+  var lazyVideos = document.querySelectorAll('[data-lazy-video]');
+  var setPoster = function(vid){
+    var poster = vid.getAttribute(reduce ? 'data-poster-end' : 'data-poster');
+    if(poster && !vid.getAttribute('poster')) vid.setAttribute('poster', poster);
+  };
+  var showVideo = function(vid){
+    setPoster(vid);
+    if(reduce || !vid.querySelector('source') && !vid.getAttribute('src')) return;
+    var played = vid.play();
+    if(played && played.catch) played.catch(function(){});
+  };
+  var videoObserver = null;
+  if('IntersectionObserver' in window){
+    videoObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) showVideo(e.target);
+        else if(!reduce) e.target.pause();
+      });
+    }, {rootMargin: '200px 0px'});
+    var posterObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ setPoster(e.target); posterObserver.unobserve(e.target); } });
+    }, {rootMargin: '1200px 0px'});
+    lazyVideos.forEach(function(vid){ videoObserver.observe(vid); posterObserver.observe(vid); });
+  } else {
+    lazyVideos.forEach(showVideo);
+  }
+  afterLoad(function(){
+    document.querySelectorAll('link[data-late-font]').forEach(function(link){ link.media = 'all'; });
+    if(!heroVideo || reduce) return;
+    if(videoObserver) videoObserver.observe(heroVideo); else showVideo(heroVideo);
+  });
+})();
+</script>
 </body>
 </html>
