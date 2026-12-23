@@ -51,7 +51,7 @@
     var p = location.pathname;
     if (!/^\/notice\//.test(p) || /^\/notice\/[1-9]\d{0,8}\/?$/.test(p)) return;
     var view = document.getElementById('view');
-    document.title = '공고 — Pivit';
+    document.title = '공고 — PALBIT';
     view.querySelector('.legal__title').hidden = true;
     view.querySelector('.notice__desc').hidden = true;
     /* 목록에서 보던 쪽을 알면 그 쪽으로 돌아간다 (정책 §5 · 공고 본문의 [목록]과 같다) */
