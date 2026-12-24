@@ -35,7 +35,7 @@ async function getJson(fetchImpl, url) {
 async function getBytes(fetchImpl, url) {
   let res;
   try {
-    res = await fetchImpl(url, { signal: AbortSignal.timeout(60_000) });
+    res = await fetchImpl(url, { signal: AbortSignal.timeout(20_000) });
   } catch (e) {
     throw new SyncError(`${url} — ${e}`);
   }
@@ -121,7 +121,8 @@ export async function plan({ api, root, fetchImpl = fetch }) {
     if (d.attachment) {
       const rel = attachmentPath(d.no, d.attachment.name);
       copy.attachment = { name: d.attachment.name, size: d.attachment.size, url: '/' + rel.split('/').map(encodeURIComponent).join('/') };
-      if (!fs.existsSync(path.join(root, rel))) {
+      // 옮겨 둔 파일이 잘려 있으면 다시 받는다 — «있다»만 보면 깨진 첨부가 계속 남는다.
+      if (fs.statSync(path.join(root, rel), { throwIfNoEntry: false })?.size !== d.attachment.size) {
         // 첨부 하나를 못 받아도 다른 공고는 올린다(정책 §8 E7 — 본문과 첨부는 따로 넘어진다). 빠진 첨부는 다음 회차에 다시 받고, 이번 회차는 실패로 끝난다.
         try {
           const bytes = await getBytes(fetchImpl, new URL(d.attachment.url, apiOrigin).href);

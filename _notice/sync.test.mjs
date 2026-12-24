@@ -107,6 +107,16 @@ test('첨부 하나를 못 받아도 다른 공고는 올라간다 · 다음 회
   assert.ok(fs.existsSync(path.join(root, attachmentPath(3, '제1기_대차대조표.pdf'))));
 });
 
+test('옮겨 둔 첨부가 잘려 있으면 다시 받는다', async () => {
+  const root = site();
+  const { fetchImpl } = fakeApi([three]);
+  write(root, await plan({ api: API, root, fetchImpl }));
+  const file = path.join(root, attachmentPath(3, three.attachment.name));
+  fs.writeFileSync(file, pdf.subarray(0, 4));
+  write(root, await plan({ api: API, root, fetchImpl }));
+  assert.ok(fs.readFileSync(file).equals(pdf));
+});
+
 /** 워크플로가 부르는 그대로 — 임시 사이트에서 sync.mjs 를 따로 띄워 돌린다. */
 async function runCli(attachmentStatus) {
   const root = fs.realpathSync(site());
