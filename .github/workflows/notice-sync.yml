@@ -3,6 +3,7 @@
 #
 # - 5분마다 돈다(GitHub 예약 작업은 붐빌 때 늦게 돈다). 게시 직후 바로 돌리려면 앱이 `notice-published`
 #   repository_dispatch 를 보낸다(콘솔 카드 PW-2284).
+# - 첨부 PDF 를 못 받으면 받은 것까지 커밋한 뒤 작업을 실패로 끝낸다 — 성공으로 두면 첨부가 빠진 것을 아무도 모른다.
 # - 동기화가 실패하면(API 오류 · 사본에 있던 공고가 빠짐/바뀜) 아무것도 커밋하지 않는다 — 이전 사본이 그대로 서비스된다.
 name: notice-sync
 on:
@@ -26,7 +27,8 @@ jobs:
         with:
           node-version: 20
       - run: node --test _notice/*.test.mjs
-      - run: node _notice/sync.mjs
+      - id: sync
+        run: node _notice/sync.mjs
       - name: 바뀐 사본만 커밋
         run: |
           # 공개 저장소의 예약 작업은 60일 동안 커밋이 없으면 GitHub 이 꺼 버린다 — 45일이 넘으면 표시 파일을 한 번 고쳐 커밋한다.
@@ -37,3 +39,8 @@ jobs:
           git config user.email 'notice-sync@pivit.work'
           git commit -m '공고 사본 동기화 (notice-sync)'
           git push
+      - name: 옮기지 못한 첨부가 있으면 실패로 끝낸다
+        if: steps.sync.outputs.missing_attachments == 'true'
+        run: |
+          echo '::error::옮기지 못한 첨부 PDF 가 있습니다 — 앞 단계 기록에서 공고 번호를 보고 이 작업을 다시 돌립니다.'
+          exit 1

@@ -122,7 +122,7 @@ export async function plan({ api, root, fetchImpl = fetch }) {
       const rel = attachmentPath(d.no, d.attachment.name);
       copy.attachment = { name: d.attachment.name, size: d.attachment.size, url: '/' + rel.split('/').map(encodeURIComponent).join('/') };
       if (!fs.existsSync(path.join(root, rel))) {
-        // 첨부 하나를 못 받아도 다른 공고는 올린다(정책 §8 E7 — 본문과 첨부는 따로 넘어진다). 빠진 첨부는 다음 회차에 다시 받는다.
+        // 첨부 하나를 못 받아도 다른 공고는 올린다(정책 §8 E7 — 본문과 첨부는 따로 넘어진다). 빠진 첨부는 다음 회차에 다시 받고, 이번 회차는 실패로 끝난다.
         try {
           const bytes = await getBytes(fetchImpl, new URL(d.attachment.url, apiOrigin).href);
           if (bytes.length !== d.attachment.size)
@@ -168,9 +168,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const api = (process.env.NOTICE_API || 'https://app.pivit.work/api/public/notices').replace(/\/+$/, '');
   try {
     const files = await plan({ api, root });
-    for (const w of files.warnings) console.log(`::warning::${w}`);
+    for (const w of files.warnings) console.log(`::error::${w}`);
     const changed = write(root, files);
     console.log(changed.length ? `바뀐 파일 ${changed.length}개:\n${changed.join('\n')}` : '바뀐 것 없음');
+    // 첨부가 빠졌어도 받은 것은 올려야 해서 여기서 실패로 끝내지 않는다 — 워크플로가 커밋한 뒤 이 값을 보고 실패로 끝낸다.
+    if (files.warnings.length && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'missing_attachments=true\n');
   } catch (e) {
     console.error(`공고 동기화 실패 — 사본은 그대로 둡니다: ${e.message}`);
     process.exit(1);

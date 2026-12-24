@@ -3,7 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import http from 'node:http';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { plan, write, attachmentPath } from './sync.mjs';
 
 const API = 'https://app.test/api/public/notices';
@@ -102,6 +105,57 @@ test('첨부 하나를 못 받아도 다른 공고는 올라간다 · 다음 회
   assert.ok(!fs.existsSync(path.join(root, attachmentPath(3, '제1기_대차대조표.pdf'))));
   write(root, await plan({ api: API, root, fetchImpl: api.fetchImpl }));
   assert.ok(fs.existsSync(path.join(root, attachmentPath(3, '제1기_대차대조표.pdf'))));
+});
+
+/** 워크플로가 부르는 그대로 — 임시 사이트에서 sync.mjs 를 따로 띄워 돌린다. */
+async function runCli(attachmentStatus) {
+  const root = fs.realpathSync(site());
+  fs.mkdirSync(path.join(root, '_notice'));
+  fs.copyFileSync(fileURLToPath(new URL('./sync.mjs', import.meta.url)), path.join(root, '_notice/sync.mjs'));
+  const api = fakeApi([three, one]);
+  const server = http.createServer(async (req, res) => {
+    const r = req.url.endsWith('/attachment') && attachmentStatus !== 200 ? new Response('', { status: attachmentStatus }) : await api.fetchImpl(`https://app.test${req.url}`);
+    res.writeHead(r.status);
+    res.end(Buffer.from(await r.arrayBuffer()));
+  });
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+  const output = path.join(root, 'github-output.txt');
+  try {
+    const child = spawn(process.execPath, [path.join(root, '_notice/sync.mjs')], {
+      env: { ...process.env, NOTICE_API: `http://127.0.0.1:${server.address().port}/api/public/notices`, GITHUB_OUTPUT: output },
+    });
+    let log = '';
+    child.stdout.on('data', (d) => (log += d));
+    child.stderr.on('data', (d) => (log += d));
+    const code = await new Promise((ok) => child.on('close', ok));
+    return { root, code, log, output: fs.existsSync(output) ? fs.readFileSync(output, 'utf8') : '' };
+  } finally {
+    server.close();
+  }
+}
+
+test('첨부를 못 받으면 본문은 옮기고, 워크플로가 실패로 끝낼 표시를 남긴다', async () => {
+  const r = await runCli(503);
+  assert.equal(r.code, 0, r.log);
+  assert.ok(fs.existsSync(path.join(r.root, 'notice/data/3.json')));
+  assert.match(r.log, /::error::제3호 첨부를 받지 못했습니다/);
+  assert.equal(r.output, 'missing_attachments=true\n');
+});
+
+test('첨부를 다 받으면 표시를 남기지 않는다', async () => {
+  const r = await runCli(200);
+  assert.equal(r.code, 0, r.log);
+  assert.ok(fs.existsSync(path.join(r.root, attachmentPath(3, three.attachment.name))));
+  assert.equal(r.output, '');
+});
+
+test('워크플로는 바뀐 사본을 커밋한 «뒤에» 그 표시를 보고 실패로 끝낸다', () => {
+  const yml = fs.readFileSync(fileURLToPath(new URL('../.github/workflows/notice-sync.yml', import.meta.url)), 'utf8');
+  const push = yml.indexOf('git push');
+  const fail = yml.indexOf("if: steps.sync.outputs.missing_attachments == 'true'");
+  assert.match(yml, /- id: sync\n\s+run: node _notice\/sync\.mjs/);
+  assert.ok(push > 0 && fail > push);
+  assert.match(yml.slice(fail), /exit 1/);
 });
 
 test('제목에 $ 글자가 있어도 title 이 깨지지 않는다', async () => {
