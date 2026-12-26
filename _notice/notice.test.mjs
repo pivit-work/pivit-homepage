@@ -177,6 +177,30 @@ test('뒤로 가기로 되살아난 2쪽 목록은 «보던 쪽»을 2로 다시
   });
   for (let i = 0; i < 50 && !store['notice.listPage']; i++) await new Promise((r) => setTimeout(r, 5));
   store['notice.listPage'] = '1';   // 푸터 「공고」로 연 1쪽이 적은 값
+  const drawn = el['.notice__body'].innerHTML = '<그대로>';
   on.pageshow({ persisted: true });
+  assert.equal(el['.notice__body'].innerHTML, drawn, '목록을 다시 그리지 않는다 — 키보드 초점이 남는다');
+  assert.equal(store['notice.listPage'], '2');
+});
+
+test('2쪽에서 연 공고로 뒤로 가기 하면, 그사이 1쪽을 봤어도 [공고 목록으로]는 2쪽이다(정책 §5)', async () => {
+  const js = fs.readFileSync(new URL('../notice/notice.js', import.meta.url), 'utf8');
+  const visit = async (store, history) => {
+    const el = { '.legal__title': {}, '.notice__desc': {}, '.notice__body': { innerHTML: '' } };
+    vm.runInNewContext(js, {
+      URL, URLSearchParams, AbortController, setTimeout, clearTimeout,
+      document: { baseURI: 'https://pivit.work/notice/', getElementById: () => ({ querySelector: (q) => el[q] }), addEventListener() {} },
+      window: { addEventListener() {} }, history,
+      sessionStorage: { setItem: (k, v) => { store[k] = v; }, getItem: (k) => store[k] ?? null },
+      location: { pathname: '/notice/', search: '?no=9999' }, fetch: async () => ({ status: 404, ok: false }),
+    });
+    for (let i = 0; i < 50 && !el['.notice__body'].innerHTML.includes('notice__back'); i++) await new Promise((r) => setTimeout(r, 5));
+    return el['.notice__body'].innerHTML;
+  };
+  const store = { 'notice.listPage': '2' };
+  const entry = { state: null, replaceState(state) { this.state = state; } };
+  assert.match(await visit(store, entry), /href="\/notice\/\?page=2"/);
+  store['notice.listPage'] = '1';
+  assert.match(await visit(store, entry), /href="\/notice\/\?page=2"/);
   assert.equal(store['notice.listPage'], '2');
 });

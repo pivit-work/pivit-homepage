@@ -95,12 +95,16 @@
   const desc = view.querySelector('.notice__desc');
   const body = view.querySelector('.notice__body');
   let listCache = null;
-  const backHref = () => { let page = null; try { page = sessionStorage.getItem('notice.listPage'); } catch (e) { /* 저장 불가 */ } return page && page !== '1' ? `${LIST_URL}?page=${page}` : LIST_URL; };
+  const readPage = () => { try { return sessionStorage.getItem('notice.listPage'); } catch (e) { return null; /* 저장 불가 */ } };
+  const savePage = (page) => { try { sessionStorage.setItem('notice.listPage', String(page)); } catch (e) { /* 저장 불가 */ } };
+  // 본문 · 없는 공고 화면은 «오기 전에 보던 쪽»을 그 방문 기록에 함께 적어 둔다 — 푸터 「공고」로 1쪽을 봤다가 뒤로 와도 그 쪽을 기억한다(정책 §5).
+  const keepPage = () => { const kept = history.state && history.state.listPage; if (kept) savePage(kept); else if (readPage()) history.replaceState({ listPage: readPage() }, ''); };
+  const backHref = () => { const page = readPage(); return page && page !== '1' ? `${LIST_URL}?page=${page}` : LIST_URL; };
 
   const renderList = () => {
     const { page, rewrite } = resolvePage(new URLSearchParams(location.search).get('page'), listCache.length);
     if (rewrite) history.replaceState(null, '', `${LIST_URL}?page=1`);
-    try { sessionStorage.setItem('notice.listPage', String(page)); } catch (e) { /* 저장 불가 */ }
+    savePage(page);
     title.hidden = false; desc.hidden = false; title.textContent = '공고'; document.title = '공고 — PALBIT';
     body.innerHTML = listHtml(listCache, page);
   };
@@ -119,7 +123,7 @@
       if (r.body.attachment) fetch(r.body.attachment.url, { method: 'HEAD', cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error(String(res.status)); }).catch(() => { const err = body.querySelector('.notice__file .err'); if (err) err.hidden = false; });
     }).catch(() => { body.innerHTML = emptyBox(T.fail, `<button type="button" class="notice__back" data-retry>${T.retry}</button>`); });
   };
-  const start = () => { const r = route(); if (r.view === 'detail') loadDetail(r.no); else if (r.view === 'missing') renderMissing(); else loadList(); };
+  const start = () => { const r = route(); if (r.view !== 'list') keepPage(); if (r.view === 'detail') loadDetail(r.no); else if (r.view === 'missing') renderMissing(); else loadList(); };
 
   document.addEventListener('click', (e) => {
     const pg = e.target.closest('[data-pg]');
@@ -127,7 +131,11 @@
     if (e.target.closest('[data-retry]')) start();
   });
   window.addEventListener('popstate', () => { const r = route(); if (r.view === 'list' && listCache) renderList(); else start(); });
-  // 뒤로 가기로 되살아난 목록(bfcache)은 스크립트가 다시 돌지 않는다 — 지금 보이는 쪽을 «보던 쪽»으로 다시 적는다(정책 §5).
-  window.addEventListener('pageshow', (e) => { if (e.persisted && listCache && route().view === 'list') renderList(); });
+  // 뒤로 가기로 되살아난 화면(bfcache)은 스크립트가 다시 돌지 않는다 — 그 화면의 «보던 쪽»만 다시 적는다. 다시 그리면 키보드 초점이 사라진다.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    const r = route();
+    if (r.view !== 'list') keepPage(); else if (listCache) savePage(resolvePage(r.page, listCache.length).page);
+  });
   start();
 })();
