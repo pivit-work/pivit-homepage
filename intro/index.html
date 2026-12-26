@@ -49,12 +49,36 @@
     .intro__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--colors-background-bgBrandSolid); }
     .intro__submit { width: 100%; margin-top: 16px; border: 0; font-family: inherit; cursor: pointer; }
     .intro__submit[disabled] { opacity: .6; cursor: default; transform: none; }
-    .intro__video { display: block; width: 100%; max-width: min(1200px, calc((100vh - 240px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; margin-top: 24px; border-radius: 16px; background: var(--colors-background-bgPrimary); box-shadow: var(--shadow-2xl); }
-    .intro__video:fullscreen { border-radius: 0; background: var(--colors-base-black); }
-    .intro__video { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-    .intro__speed { display: none; align-items: center; gap: 8px; position: fixed; inset: auto; margin: 0; padding: 10px 20px; border: 0; border-radius: 9999px; background: rgba(0, 0, 0, .88); color: var(--colors-base-white); font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.4px; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+    /* 재생기 — 브라우저마다 기본 재생기가 다르고 아이폰은 전체 화면이 페이지 밖으로 나가서, 단추와 전체 화면을 페이지가 직접 그린다 */
+    .intro__player { display: none; position: relative; width: 100%; max-width: min(1200px, calc((100vh - 240px) * 16 / 9)); aspect-ratio: 16 / 9; margin-top: 24px; border-radius: 16px; background: var(--colors-background-bgPrimary); box-shadow: var(--shadow-2xl); overflow: hidden; }
+    .intro.is-open .intro__player { display: block; }
+    .intro__stage { position: absolute; inset: 0; color: var(--colors-base-white); touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .intro__video { display: block; width: 100%; height: 100%; outline: 0; }
+    .intro__speed { display: none; align-items: center; gap: 8px; position: absolute; top: 16px; left: 50%; padding: 10px 20px; border-radius: 9999px; background: rgba(0, 0, 0, .88); font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.4px; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
     .intro__speed.is-on { display: flex; }
     .intro__speed svg { width: 20px; height: 14px; fill: currentColor; }
+    .intro__ctrl { display: flex; align-items: center; gap: 4px; position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 8px 4px; background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0)); transition: opacity .2s; }
+    .intro__stage.is-idle { cursor: none; }
+    .intro__stage.is-idle .intro__ctrl { opacity: 0; pointer-events: none; }
+    .intro__btn { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer; }
+    .intro__btn svg { width: 24px; height: 24px; fill: currentColor; }
+    .intro__btn .is-b, .intro__btn.is-alt .is-a { display: none; }
+    .intro__btn.is-alt .is-b { display: inline; }
+    .intro__btn:focus-visible, .intro__seek:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+    .intro__time { flex: none; font-size: 13px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .intro__seek { flex: 1; display: flex; align-items: center; height: 44px; margin: 0 4px; padding: 0 8px; border-radius: 12px; cursor: pointer; touch-action: none; }
+    .intro__track { position: relative; flex: 1; height: 4px; border-radius: 9999px; background: rgba(255, 255, 255, .36); pointer-events: none; }
+    .intro__track i { position: absolute; left: 0; top: 0; width: 0; height: 100%; border-radius: inherit; background: currentColor; }
+    .intro__track i::after { content: ""; position: absolute; right: -7px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+    /* 전체 화면 — is-big 은 브라우저의 전체 화면과, 그것이 없는 아이폰에서 페이지가 화면을 꽉 채운 상태 둘 다 */
+    .intro__player.is-big { position: fixed; inset: 0; z-index: 100; width: auto; max-width: none; aspect-ratio: auto; margin: 0; border-radius: 0; background: var(--colors-base-black); box-shadow: none; container-type: size; touch-action: none; }
+    .is-big .intro__stage { touch-action: none; }
+    .is-big .intro__ctrl { padding: 40px 16px 12px; }
+    html.is-filled { overflow: hidden; background: var(--colors-base-black); }
+    /* 세로로 든 휴대폰에서 화면을 가로로 돌리지 못하면 영상을 돌려 꽉 채운다 */
+    @media (orientation: portrait) {
+      .is-turn .intro__stage { inset: auto; top: 50%; left: 50%; width: 100vh; width: 100dvh; width: 100cqh; height: 100vw; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
+    }
     .intro__rate { margin-top: 12px; padding: 6px 16px; border: 1px solid var(--colors-border-borderPrimary); border-radius: 9999px; background: var(--colors-base-white); color: var(--colors-text-textPrimary); font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.28px; }
     .intro__rate.is-fast { border-color: transparent; background: var(--colors-background-bgBrandSolid); color: var(--colors-text-textPrimaryOnBrand); }
     .intro [hidden] { display: none; }
@@ -62,18 +86,24 @@
     .intro.is-open { padding-top: 128px; }
     .intro.is-open .legal__title { font-size: 24px; letter-spacing: -0.24px; }
     @media (max-width: 834px) {
-      .intro__video { max-width: 100%; border-radius: 12px; }
+      .intro__player { max-width: 100%; border-radius: 12px; }
       .intro.is-open { padding-top: 120px; }
     }
+    /* 좁은 화면에서는 재생 막대를 단추 위 한 줄로 길게 */
+    @media (max-width: 560px) {
+      .intro__player:not(.is-big) .intro__ctrl { flex-wrap: wrap; padding: 16px 4px 0; }
+      .intro__player:not(.is-big) .intro__seek { order: -1; flex: 1 0 100%; height: 32px; margin: 0; }
+      .intro__player:not(.is-big) #big { margin-left: auto; }
+    }
     @media (max-width: 834px), (max-height: 500px) {
-      .intro__speed { padding: 8px 18px; font-size: 16px; letter-spacing: -0.32px; }
+      .intro__speed { top: 10px; padding: 8px 18px; font-size: 16px; letter-spacing: -0.32px; }
       .intro__speed svg { width: 16px; height: 11px; }
     }
     /* 휴대폰을 눕혔을 때 — 제목은 화면에서만 감추고 영상이 머리글 아래 한 화면에 다 들어오게 */
     @media (orientation: landscape) and (max-height: 500px) {
       .intro.is-open { padding-top: 92px; }
       .intro.is-open .legal__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      .intro__video { margin-top: 0; max-width: min(100%, calc((100vh - 104px) * 16 / 9)); max-width: min(100%, calc((100svh - 104px) * 16 / 9)); }
+      .intro__player { margin-top: 0; max-width: min(100%, calc((100vh - 104px) * 16 / 9)); max-width: min(100%, calc((100svh - 104px) * 16 / 9)); }
     }
   </style>
 </head>
@@ -108,8 +138,18 @@
     <div class="intro__bar" id="bar" role="progressbar" aria-label="영상 불러오기" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
     <button class="cta intro__submit" id="submit" type="submit">영상 보기</button>
   </form>
-  <video class="intro__video" id="video" width="1920" height="1080" controls controlslist="nodownload" playsinline muted aria-label="PALBIT 서비스 소개 영상" hidden></video>
-  <div class="intro__speed" id="speed" popover="manual" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0l10 7-10 7zM10 0l10 7-10 7z"/></svg>2배속</div>
+  <div class="intro__player" id="player">
+    <div class="intro__stage" id="stage">
+      <video class="intro__video" id="video" width="1920" height="1080" tabindex="0" playsinline muted aria-label="PALBIT 서비스 소개 영상" hidden></video>
+      <div class="intro__speed" id="speed" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0l10 7-10 7zM10 0l10 7-10 7z"/></svg>2배속</div>
+      <div class="intro__ctrl" id="ctrl">
+        <button class="intro__btn" id="play" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-a" d="M7 4.5v15l12-7.5z"/><path class="is-b" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <span class="intro__time" id="time">0:00 / 0:00</span>
+        <div class="intro__seek" id="seek" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="intro__track"><i id="played"></i></div></div>
+        <button class="intro__btn" id="big" type="button" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-a" d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/><path class="is-b" d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
+      </div>
+    </div>
+  </div>
   <p class="intro__rate" id="rate" role="status" hidden>재생 속도 1배속</p>
 </main>
 
@@ -192,52 +232,120 @@
       video.play().catch(function () { /* 자동 재생을 막는 브라우저 — 재생 단추로 본다 */ });
     });
 
-    /* 방향키로 넘기기 — ← → 는 5초, ↓ ↑ 는 10초. 소리가 없는 영상이라 ↑ ↓ 를 음량에 쓰지 않는다.
-       브라우저 기본 이동(크롬은 전체 길이의 1%)과 겹쳐 두 번 넘어가지 않게 먼저 받아서 막는다 */
+    /* 재생기 단추 — 재생 · 재생 막대 · 전체 화면 */
+    var player = $('player'), stage = $('stage'), ctrl = $('ctrl'), playBtn = $('play'), seek = $('seek'), bigBtn = $('big');
+    var dragging = false, touch = false, idle = 0, lastTap = 0;
+    var clock = function (s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+    var draw = function () {
+      var d = video.duration || 0, t = video.currentTime;
+      $('time').textContent = clock(t) + ' / ' + clock(d);
+      $('played').style.width = (d ? t / d * 100 : 0) + '%';
+      seek.setAttribute('aria-valuemax', Math.floor(d)); seek.setAttribute('aria-valuenow', Math.floor(t)); seek.setAttribute('aria-valuetext', clock(t));
+    };
+    var skip = function (sec) { video.currentTime = Math.min(Math.max(video.currentTime + sec, 0), video.duration || 0); };
+    var playPause = function () { if (video.paused) video.play().catch(function () {}); else video.pause(); };
+    /* 재생 중에 2.5초 동안 건드리지 않으면 단추를 감춘다 */
+    var wake = function () {
+      stage.classList.remove('is-idle'); clearTimeout(idle);
+      idle = setTimeout(function () { if (!video.paused && !dragging && !ctrl.querySelector(':focus-visible')) stage.classList.add('is-idle'); }, 2500);
+    };
+    /* 가로 세로를 돌려 놓았을 때도 맞게, 누른 자리가 그 요소의 어디쯤인지 0부터 1까지로 준다 */
+    var along = function (e, el) {
+      var r = el.getBoundingClientRect(), f = getComputedStyle(stage).transform === 'none' ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height;
+      return Math.min(Math.max(f, 0), 1);
+    };
+    ['timeupdate', 'seeking', 'seeked', 'durationchange'].forEach(function (t) { video.addEventListener(t, draw); });
+    ['play', 'pause'].forEach(function (t) {
+      video.addEventListener(t, function () { playBtn.classList.toggle('is-alt', !video.paused); playBtn.setAttribute('aria-label', video.paused ? '재생' : '일시정지'); wake(); });
+    });
+    playBtn.addEventListener('click', playPause);
+    var drag = function (e) { video.currentTime = along(e, seek.firstElementChild) * (video.duration || 0); draw(); wake(); };
+    seek.addEventListener('pointerdown', function (e) { if (e.button) return; dragging = true; seek.setPointerCapture(e.pointerId); drag(e); });
+    seek.addEventListener('pointermove', function (e) { if (dragging) drag(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { seek.addEventListener(t, function () { dragging = false; }); });
+    stage.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') wake(); });
+    ctrl.addEventListener('focusin', wake);
+    /* 단추를 누른 뒤에도 스페이스 · 방향키가 영상에 먹게 초점을 돌려준다. 키보드로 누른 때(detail 0)는 그대로 둔다 */
+    ctrl.addEventListener('click', function (e) { wake(); if (e.detail) video.focus({ preventScroll: true }); });
+    /* 마우스는 누르면 재생 · 정지. 손가락은 한 번 누르면 단추를 보이거나 감추고, 양옆을 두 번 누르면 10초씩 넘긴다 */
+    video.addEventListener('click', function (e) {
+      if (!touch || video.paused) { playPause(); lastTap = 0; return; }
+      var f = along(e, stage), now = Date.now(), side = f < 0.35 ? -10 : f > 0.65 ? 10 : 0;
+      if (side && now - lastTap < 350) { skip(side); wake(); }
+      else if (stage.classList.contains('is-idle')) wake(); else stage.classList.add('is-idle');
+      lastTap = now;
+    });
+
+    /* 전체 화면 — 영상이 아니라 재생기를 통째로 키운다. 그래야 누르고 있기와 «2배속» 표시가 전체 화면에서도 살아 있다.
+       아이폰은 영상 말고는 전체 화면으로 못 키우므로 페이지 안에서 화면을 꽉 채운다 */
+    var theme = document.querySelector('meta[name="theme-color"]'), themeColor = theme.content, filled = false;
+    var small = function () { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600; };
+    var fullEl = function () { return document.fullscreenElement || document.webkitFullscreenElement; };
+    var setBig = function (on) {
+      letGo();
+      player.classList.toggle('is-big', on); player.classList.remove('is-turn');
+      bigBtn.classList.toggle('is-alt', on); bigBtn.setAttribute('aria-label', on ? '전체 화면 끝내기' : '전체 화면'); wake();
+    };
+    var fill = function (on) {
+      if (on === filled) return;
+      filled = on; setBig(on); player.classList.toggle('is-turn', on && small());
+      document.documentElement.classList.toggle('is-filled', on); theme.content = on ? '#000000' : themeColor;
+    };
+    var toggleBig = function () {
+      if (filled) { fill(false); return; }
+      if (fullEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      var ask = player.requestFullscreen || player.webkitRequestFullscreen;
+      if (!ask || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) { fill(true); return; }
+      var asked = ask.call(player);
+      if (asked && asked.catch) asked.catch(function () { fill(true); });
+    };
+    bigBtn.addEventListener('click', toggleBig);
+    video.addEventListener('dblclick', function () { if (!touch) toggleBig(); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) {
+      document.addEventListener(t, function () {
+        var on = fullEl() === player;
+        if (on === player.classList.contains('is-big') || filled) return;
+        setBig(on);
+        /* 휴대폰은 가로로 돌려 준다. 돌리지 못하는 브라우저면 영상을 돌린다 */
+        if (!on || !small()) return;
+        var turn = function () { if (fullEl() === player) player.classList.add('is-turn'); };
+        try { screen.orientation.lock('landscape').catch(turn); } catch (e) { turn(); }
+      });
+    });
+
+    /* 키보드 — ← → 는 5초, ↓ ↑ 는 10초, 스페이스는 재생 · 정지. 소리가 없는 영상이라 ↑ ↓ 를 음량에 쓰지 않는다 */
     var SKIP = { ArrowLeft: -5, ArrowRight: 5, ArrowDown: -10, ArrowUp: 10 };
     window.addEventListener('keydown', function (e) {
-      var sec = SKIP[e.key];
-      if (!sec || video.hidden || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      if (e.target !== video && e.target !== document.body) return;
-      e.preventDefault(); e.stopPropagation();
-      video.currentTime = Math.min(Math.max(video.currentTime + sec, 0), video.duration || 0);
+      if (video.hidden || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (e.key === 'Escape' && filled) { fill(false); return; }
+      var inside = player.contains(e.target);
+      if (SKIP[e.key] && (inside || e.target === document.body)) skip(SKIP[e.key]);
+      else if (e.key === ' ' && inside && e.target.tagName !== 'BUTTON') playPause();
+      else return;
+      e.preventDefault(); wake();
     }, true);
-    /* 크롬은 재생 막대 · 전체 화면 단추를 누른 뒤의 키를 그 단추 안에 가둔다 — 조작이 끝나면 초점을 영상으로 되돌린다 */
-    var refocus = function () { if (document.activeElement === video) video.focus({ preventScroll: true }); };
-    ['play', 'pause', 'seeked', 'ratechange'].forEach(function (t) { video.addEventListener(t, refocus); });
-    document.addEventListener('fullscreenchange', refocus);
 
-    /* 누르고 있는 동안 2배속 — 재생 중인 영상 위를 0.5초 누르고 있으면 2배속, 떼면 원래 속도(손가락 · 마우스 모두).
-       아래쪽 재생 막대 자리는 뺀다 — 막대를 잡고 있는 것과 구별되지 않는다 */
+    /* 누르고 있는 동안 2배속 — 재생 중인 영상 위를 0.5초 누르고 있으면 2배속, 떼면 원래 속도(손가락 · 마우스 모두) */
     var speed = $('speed'), hold = null, held = false;
-    var letGo = function () {
+    function letGo() {
       if (!hold) return;
       clearTimeout(hold.timer);
       if (hold.on) {
         video.playbackRate = hold.rate; held = true; setTimeout(function () { held = false; }, 300);
-        if (speed.hidePopover) speed.hidePopover();
         speed.classList.remove('is-on');
       }
       hold = null;
-    };
-    var speedUp = function () {
-      var r = video.getBoundingClientRect();
-      hold.on = true; hold.rate = video.playbackRate; video.playbackRate = 2;
-      speed.style.left = r.left + r.width / 2 + 'px'; speed.style.top = Math.max(r.top, 0) + (r.height < 300 ? 10 : 16) + 'px';
-      speed.classList.add('is-on');
-      if (speed.showPopover) speed.showPopover(); /* 전체 화면인 영상보다 위에 뜨게 */
-    };
+    }
+    var speedUp = function () { hold.on = true; hold.rate = video.playbackRate; video.playbackRate = 2; speed.classList.add('is-on'); };
     /* 영상 아래에 지금 속도를 늘 적어 둔다 — 누르고 있을 때도, 브라우저 메뉴에서 속도를 바꿨을 때도 실제 값을 따른다 */
     video.addEventListener('ratechange', function () {
       $('rate').textContent = '재생 속도 ' + +video.playbackRate.toFixed(2) + '배속';
       $('rate').classList.toggle('is-fast', video.playbackRate > 1);
     });
     window.addEventListener('pointerdown', function (e) {
-      held = false;
+      held = false; touch = e.pointerType !== 'mouse';
       if (hold) { letGo(); return; } /* 두 번째 손가락 */
       if (e.target !== video || e.button || e.ctrlKey || video.paused) return;
-      var r = video.getBoundingClientRect();
-      if (e.clientY > r.bottom - Math.min(80, r.height * 0.4)) return;
       hold = { x: e.clientX, y: e.clientY, on: false, timer: setTimeout(speedUp, 500) };
     }, true);
     window.addEventListener('pointermove', function (e) {
@@ -245,7 +353,7 @@
     }, true);
     ['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, letGo, true); });
     window.addEventListener('blur', letGo);
-    ['visibilitychange', 'fullscreenchange'].forEach(function (t) { document.addEventListener(t, letGo); });
+    document.addEventListener('visibilitychange', letGo);
     video.addEventListener('pause', letGo);
     /* 뗄 때 따라오는 클릭이 영상을 멈추지 않게, 길게 누를 때 뜨는 메뉴와 화면 밀림이 끼어들지 않게 */
     window.addEventListener('click', function (e) { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);
