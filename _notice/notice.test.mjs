@@ -62,7 +62,7 @@ test('주소 → 화면 — 새 주소 /notice/<번호>/ 와 옛 링크 ?no=N �
   assert.deepEqual(N.route('/notice/', '?page=2'), { view: 'list', page: '2' });
   assert.deepEqual(N.route('/notice/12/', ''), { view: 'detail', no: 12 });
   assert.deepEqual(N.route('/notice/', '?no=26'), { view: 'detail', no: 26 });
-  assert.deepEqual(N.route('/notice/', '?no=0'), { view: 'list', page: null });
+  assert.deepEqual(N.route('/notice/', '?no=0'), { view: 'missing' });
   assert.equal(N.TIMEOUT_MS, 10000);
 });
 
@@ -154,4 +154,29 @@ test('없는 번호의 공고(/notice/9999)에서도 [공고 목록으로]는 �
       assert.equal(await openMissing(at, page), `<div class="notice__empty"><b>찾는 공고가 없습니다.</b><a class="notice__back" href="${href}">공고 목록으로</a></div>`, `${at.pathname}${at.search} · ${page}`);
     }
   }
+});
+
+test('?no= 값이 공고 번호가 아니면(abc · 0 · 빈 값 · 열 자리) 목록이 아니라 «찾는 공고가 없습니다.»이고 보던 쪽으로 돌아간다(정책 §4 · §5)', async () => {
+  for (const no of ['abc', '0', '', '1234567890']) {
+    assert.deepEqual(N.route('/notice/', `?no=${no}`), { view: 'missing' }, no);
+    assert.match(await openMissing({ pathname: '/notice/', search: `?no=${no}` }, '2'), /찾는 공고가 없습니다\.<\/b><a class="notice__back" href="\/notice\/\?page=2">/, no);
+  }
+});
+
+test('뒤로 가기로 되살아난 2쪽 목록은 «보던 쪽»을 2로 다시 적는다(정책 §5)', async () => {
+  const js = fs.readFileSync(new URL('../notice/notice.js', import.meta.url), 'utf8');
+  const el = { '.legal__title': {}, '.notice__desc': {}, '.notice__body': { innerHTML: '' } };
+  const on = {}, store = {};
+  vm.runInNewContext(js, {
+    URL, URLSearchParams, AbortController, setTimeout, clearTimeout,
+    document: { baseURI: 'https://pivit.work/notice/', getElementById: () => ({ querySelector: (s) => el[s] }), addEventListener() {} },
+    window: { addEventListener: (type, f) => { on[type] = f; } },
+    sessionStorage: { setItem: (k, v) => { store[k] = v; }, getItem: (k) => store[k] ?? null },
+    location: { pathname: '/notice/', search: '?page=2' }, history: { replaceState() {} },
+    fetch: async () => ({ status: 200, ok: true, json: async () => ({ items: Array.from({ length: 23 }, (_, i) => item(i + 1)) }) }),
+  });
+  for (let i = 0; i < 50 && !store['notice.listPage']; i++) await new Promise((r) => setTimeout(r, 5));
+  store['notice.listPage'] = '1';   // 푸터 「공고」로 연 1쪽이 적은 값
+  on.pageshow({ persisted: true });
+  assert.equal(store['notice.listPage'], '2');
 });

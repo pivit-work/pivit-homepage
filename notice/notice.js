@@ -77,8 +77,9 @@
   const route = (pathname = location.pathname, search = location.search) => {
     const q = new URLSearchParams(search);
     const m = /\/notice\/([1-9]\d{0,8})\/?$/.exec(pathname);
-    const no = q.get('no') || (m && m[1]);
-    return no && /^[1-9]\d{0,8}$/.test(no) ? { view: 'detail', no: Number(no) } : { view: 'list', page: q.get('page') };
+    const no = q.has('no') ? q.get('no') : m && m[1];
+    if (no === null) return { view: 'list', page: q.get('page') };
+    return /^[1-9]\d{0,8}$/.test(no) ? { view: 'detail', no: Number(no) } : { view: 'missing' };   // ?no=abc 도 «없는 번호» — 정책 §4
   };
   // ?page= 값 → 보일 쪽. 없는 쪽(마지막보다 큼 · 0 · 숫자 아님)이면 1쪽이고 주소도 바꾼다(rewrite) — 정책 §4 «범위 밖 페이지».
   const resolvePage = (raw, total) => {
@@ -108,16 +109,17 @@
     getJson(`${DATA}list.json`).then((r) => { if (r.missing) throw new Error('404'); listCache = r.body.items || []; renderList(); })
       .catch(() => { body.innerHTML = emptyBox(T.fail, `<button type="button" class="notice__back" data-retry>${T.retry}</button>`); });
   };
+  const renderMissing = () => { title.hidden = true; desc.hidden = true; body.innerHTML = emptyBox(T.missing, `<a class="notice__back" href="${backHref()}">${T.toList}</a>`); };
   const loadDetail = (no) => {
     title.hidden = true; desc.hidden = true; body.innerHTML = loadingHtml();
     getJson(`${DATA}${no}.json`).then((r) => {
-      if (r.missing) { body.innerHTML = emptyBox(T.missing, `<a class="notice__back" href="${backHref()}">${T.toList}</a>`); return; }
+      if (r.missing) { renderMissing(); return; }
       document.title = `제${r.body.no}호 ${r.body.title} — 공고 — PALBIT`;
       body.innerHTML = detailHtml(r.body, backHref());
       if (r.body.attachment) fetch(r.body.attachment.url, { method: 'HEAD', cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error(String(res.status)); }).catch(() => { const err = body.querySelector('.notice__file .err'); if (err) err.hidden = false; });
     }).catch(() => { body.innerHTML = emptyBox(T.fail, `<button type="button" class="notice__back" data-retry>${T.retry}</button>`); });
   };
-  const start = () => { const r = route(); if (r.view === 'detail') loadDetail(r.no); else loadList(); };
+  const start = () => { const r = route(); if (r.view === 'detail') loadDetail(r.no); else if (r.view === 'missing') renderMissing(); else loadList(); };
 
   document.addEventListener('click', (e) => {
     const pg = e.target.closest('[data-pg]');
@@ -125,5 +127,7 @@
     if (e.target.closest('[data-retry]')) start();
   });
   window.addEventListener('popstate', () => { const r = route(); if (r.view === 'list' && listCache) renderList(); else start(); });
+  // 뒤로 가기로 되살아난 목록(bfcache)은 스크립트가 다시 돌지 않는다 — 지금 보이는 쪽을 «보던 쪽»으로 다시 적는다(정책 §5).
+  window.addEventListener('pageshow', (e) => { if (e.persisted && listCache && route().view === 'list') renderList(); });
   start();
 })();
