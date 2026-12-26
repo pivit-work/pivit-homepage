@@ -2,10 +2,10 @@
 """검색용 기본 메타 점검 (PW-2335).
 
 공개 페이지마다 <title>·description 이 서로 다르고, canonical 이 자기 주소(https://pivit.work/…/)이며,
-noindex 가 없고 <html lang="ko"> 인지, 첫 화면 제목에 한글 서비스명 «팰빗»이 있는지 본다. /staging/ · /early-access/ 는 일부러 검색에서 막은 페이지라 뺀다.
+noindex 가 없고 <html lang="ko"> 인지, 첫 화면 제목에 한글 서비스명 «팰빗»이 있는지 본다. /staging/ · /early-access/ · /intro/ 는 일부러 검색에서 막은 페이지라 뺀다.
 약관 페이지(_legal/build.cjs 로 만드는 것)는 description 이 제목 되풀이가 아니게 80~120자인지도 본다.
 사이트맵(PW-2336): sitemap.xml 의 <lastmod> 가 그 페이지 파일의 마지막 커밋 날보다 이르지 않은지 본다.
-탭 아이콘(PW-2340): 검색에서 막은 두 페이지까지 모든 페이지 머리에 /favicon.ico · /apple-touch-icon.png 두 줄과 아이폰 홈 화면 이름(apple-mobile-web-app-title «PALBIT», 없으면 페이지 제목이 잘려 붙는다)만 있고
+탭 아이콘(PW-2340): 검색에서 막은 세 페이지까지 모든 페이지 머리에 /favicon.ico · /apple-touch-icon.png 두 줄과 아이폰 홈 화면 이름(apple-mobile-web-app-title «PALBIT», 없으면 페이지 제목이 잘려 붙는다)만 있고
 다른 아이콘 링크(옛 512×557 파일·data URI)가 없는지, 세 아이콘 파일이 정사각인지 본다.
 링크 미리보기(PW-2344 · pivit-specs 7. Homepage/spec-homepage-link-preview.md): /staging/ 을 뺀 모든 공개 페이지에 og: · twitter: · theme-color 가
 한 번씩 있고, og:url 이 자기 주소, twitter 값이 og 값과 같고, 이미지 · 이미지 설명 · 띠 색이 기획서 값인지, 첫 화면 · 약관 등 5페이지는
@@ -16,7 +16,7 @@ noindex 가 없고 <html lang="ko"> 인지, 첫 화면 제목에 한글 서비�
 import pathlib, re, struct, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {'staging', 'early-access'}
+SKIP = {'staging', 'early-access', 'intro'}
 LEGAL = {'terms', 'privacy', 'policy', 'dpa', 'subprocessors'}
 EN = {'privacy/en'}  # 영어 페이지 — lang="en" · og:locale en_US (기획서 v1.3 §1)
 

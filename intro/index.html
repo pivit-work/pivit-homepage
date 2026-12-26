@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.remove("no-js");</script>
+  <title>서비스 소개 영상 — PALBIT</title>
+  <meta name="description" content="PALBIT 서비스 소개 영상입니다. 비밀번호를 받으신 분만 보실 수 있습니다.">
+  <!-- 비밀번호를 받은 사람만 보는 페이지 — 검색 · 메뉴 · sitemap.xml · llms.txt · robots.txt 어디에도 싣지 않는다. 영상은 _tools/encrypt-intro.mjs 로 잠근다 -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://pivit.work/intro/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PALBIT">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://pivit.work/intro/">
+  <meta property="og:title" content="서비스 소개 영상 — PALBIT">
+  <meta property="og:description" content="PALBIT 서비스 소개 영상입니다. 비밀번호를 받으신 분만 보실 수 있습니다.">
+  <meta property="og:image" content="https://pivit.work/assets/og-image.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="푸른 하늘과 초록 언덕을 배경으로 가운데에 PALBIT 로고가 있고, 언덕 위 책상에서 한 사람이 컴퓨터로 일하는 그림입니다.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="서비스 소개 영상 — PALBIT">
+  <meta name="twitter:description" content="PALBIT 서비스 소개 영상입니다. 비밀번호를 받으신 분만 보실 수 있습니다.">
+  <meta name="twitter:image" content="https://pivit.work/assets/og-image.jpg?v=3">
+  <meta name="theme-color" content="#2dbd82">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="PALBIT">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="/tokens.css?v=20261114n" />
+  <link rel="stylesheet" href="/tokens-dark.css?v=20261114n" />
+  <link rel="stylesheet" href="/style.css?v=20261126a" />
+  <link rel="stylesheet" href="/legal.css?v=20261114n" />
+  <style>
+    .intro { padding-left: 24px; padding-right: 24px; }
+    .intro__desc { margin-top: 16px; text-align: center; font-size: 16px; line-height: 1.63; letter-spacing: -0.48px; color: var(--colors-text-textPrimary); word-break: keep-all; }
+    .intro__form { width: 100%; max-width: 400px; margin-top: 40px; display: flex; flex-direction: column; }
+    .intro__label { margin-bottom: 8px; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.28px; color: var(--web-gray-900); }
+    .intro__field { position: relative; }
+    .intro__input { box-sizing: border-box; width: 100%; height: 56px; padding: 0 76px 0 20px; border: 1px solid var(--colors-border-borderPrimary); border-radius: 16px; background: var(--colors-base-white); color: var(--web-gray-900); font: inherit; font-size: 16px; }
+    .intro__input:focus { outline: 2px solid var(--colors-effects-focusRings-focusRing); outline-offset: 1px; border-color: transparent; }
+    .intro__input[aria-invalid="true"] { border-color: var(--colors-border-borderError); }
+    .intro__toggle { position: absolute; top: 6px; right: 6px; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: var(--colors-text-textPrimary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .intro__toggle:focus-visible, .intro__submit:focus-visible { outline: 2px solid var(--colors-effects-focusRings-focusRing); outline-offset: 2px; }
+    .intro__msg { min-height: 24px; margin-top: 8px; font-size: 14px; line-height: 1.6; letter-spacing: -0.28px; color: var(--colors-text-textPrimary); word-break: keep-all; }
+    .intro__msg.is-error { color: var(--colors-text-textErrorPrimary); }
+    .intro__bar { height: 6px; margin-top: 8px; border-radius: 9999px; background: var(--colors-border-borderSecondary); overflow: hidden; }
+    .intro__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--colors-background-bgBrandSolid); }
+    .intro__submit { width: 100%; margin-top: 16px; border: 0; font-family: inherit; cursor: pointer; }
+    .intro__submit[disabled] { opacity: .6; cursor: default; transform: none; }
+    .intro__video { display: block; width: 100%; max-width: min(1200px, calc((100vh - 240px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; margin-top: 24px; border-radius: 16px; background: var(--colors-background-bgPrimary); box-shadow: var(--shadow-2xl); }
+    .intro__video:fullscreen { border-radius: 0; background: var(--colors-base-black); }
+    .intro [hidden] { display: none; }
+    .no-js .intro__form { display: none; }
+    .intro.is-open { padding-top: 128px; }
+    .intro.is-open .legal__title { font-size: 24px; letter-spacing: -0.24px; }
+    @media (max-width: 834px) {
+      .intro__video { max-width: 100%; border-radius: 12px; }
+      .intro.is-open { padding-top: 120px; }
+    }
+  </style>
+</head>
+<body class="legal">
+
+<!-- ===== GNB (Figma 71:3449 — 로고만 보이는 접힌 알약, 마우스를 올리면 메뉴 펼침 / 모바일은 항상 펼침) ===== -->
+<header class="gnb is-dark" id="gnb">
+  <a class="gnb__logo" href="/" aria-label="palbit 홈">
+    <img class="gnb__symbol" src="/assets/logo-symbol.svg" alt="" />
+    <img class="gnb__lettermark" src="/assets/logo-lettermark.svg" alt="palbit" />
+    <img class="gnb__symbol gnb__symbol--light" src="/assets/logo-symbol-white.svg" alt="" />
+    <img class="gnb__lettermark gnb__lettermark--light" src="/assets/logo-lettermark-white.svg" alt="" />
+  </a>
+  <nav class="gnb__nav" aria-label="주요 메뉴">
+    <a href="/#how">작동방식</a>
+    <a href="/#features">기능</a>
+    <a href="/#faq">FAQ</a>
+  </nav>
+</header>
+
+<main class="legal__main intro" id="intro">
+  <h1 class="h1 legal__title">서비스 소개 영상</h1>
+  <p class="intro__desc" id="desc">비밀번호를 받으신 분만 보실 수 있습니다.</p>
+  <noscript><p class="intro__desc">자바스크립트를 켜야 영상을 볼 수 있습니다.</p></noscript>
+  <form class="intro__form" id="form" novalidate>
+    <label class="intro__label" for="pw">비밀번호</label>
+    <div class="intro__field">
+      <input class="intro__input" id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="msg" />
+      <button class="intro__toggle" id="toggle" type="button" aria-controls="pw" aria-label="비밀번호 보기">보기</button>
+    </div>
+    <p class="intro__msg" id="msg" role="status"></p>
+    <div class="intro__bar" id="bar" role="progressbar" aria-label="영상 불러오기" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+    <button class="cta intro__submit" id="submit" type="submit">영상 보기</button>
+  </form>
+  <video class="intro__video" id="video" width="1920" height="1080" controls controlslist="nodownload" playsinline muted aria-label="PALBIT 서비스 소개 영상" hidden></video>
+</main>
+
+<script type="application/json" id="lock">{"iterations":1000000,"salt":"U+9fSGafPafcyPC/oBTDrA==","wrapIv":"mmTd05HKvoglLaZG","wrapped":"pYl0Yve9PzbT3sTqrbG56TAxbd8S5s7VMcawzx/Wazk3hWV0CkibYxFOuK6yQw+g","iv":"/i/FWbkFRPMPRODi","file":"b6f5bc79b273.bin","size":31892693}</script>
+<script>
+  /* 잠긴 영상을 받아 이 브라우저 안에서 푼다. 비밀번호는 어디로도 보내지 않고 저장하지도 않는다.
+     잠그는 쪽은 _tools/encrypt-intro.mjs — norm 과 열쇠 만드는 법이 서로 같아야 한다 */
+  (function () {
+    var lock = JSON.parse(document.getElementById('lock').textContent);
+    var $ = function (id) { return document.getElementById(id); };
+    var main = $('intro'), form = $('form'), pw = $('pw'), toggle = $('toggle'), msg = $('msg'), bar = $('bar'), submit = $('submit'), video = $('video');
+    var contentKey = null, busy = false;
+
+    var norm = function (s) { return s.normalize('NFKC').replace(/[\s-]+/g, '').toLowerCase(); };
+    var bytes = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+    var say = function (text, error) { msg.textContent = text; msg.classList.toggle('is-error', !!error); };
+    var setBusy = function (on, label) { busy = on; submit.disabled = on; pw.readOnly = on; submit.textContent = label; };
+
+    toggle.addEventListener('click', function () {
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      toggle.textContent = show ? '숨기기' : '보기';
+      toggle.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+    });
+    pw.addEventListener('input', function () {
+      contentKey = null; pw.removeAttribute('aria-invalid'); say('');
+      if (!busy) submit.textContent = '영상 보기';
+    });
+
+    /* 비밀번호가 맞으면 영상 열쇠를, 틀리면 null 을 준다 */
+    async function openLock(password) {
+      var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(password)), 'PBKDF2', false, ['deriveKey']);
+      var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(lock.salt), iterations: lock.iterations }, base,
+        { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      var raw;
+      try { raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(lock.wrapIv) }, key, bytes(lock.wrapped)); }
+      catch (e) { return null; }
+      return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    }
+
+    async function download() {
+      var res = await fetch(lock.file);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var out = new Uint8Array(lock.size), at = 0, reader = res.body.getReader(), shown = -1;
+      for (;;) {
+        var part = await reader.read();
+        if (part.done) break;
+        out.set(part.value, at); at += part.value.length;
+        var pct = Math.floor(at / lock.size * 100);
+        if (pct !== shown) { shown = pct; bar.firstElementChild.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct); }
+      }
+      if (at !== lock.size) throw new Error('받은 크기가 다름');
+      return out;
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (busy) return;
+      if (!window.crypto || !crypto.subtle) { say('이 브라우저에서는 영상을 열 수 없습니다. 최신 크롬이나 사파리로 열어 주십시오.', true); return; }
+      if (!norm(pw.value)) { pw.setAttribute('aria-invalid', 'true'); say('비밀번호를 입력해 주십시오.', true); pw.focus({ preventScroll: true }); return; }
+      if (!contentKey) {
+        setBusy(true, '확인하는 중'); say('');
+        contentKey = await openLock(pw.value).catch(function () { return null; });
+        if (!contentKey) {
+          setBusy(false, '영상 보기'); pw.setAttribute('aria-invalid', 'true');
+          say('비밀번호가 맞지 않습니다. 받으신 비밀번호를 다시 확인해 주십시오.', true);
+          pw.focus({ preventScroll: true }); return;
+        }
+      }
+      setBusy(true, '불러오는 중'); say('영상을 불러오고 있습니다. 다 받으면 바로 재생됩니다.'); bar.hidden = false;
+      try {
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(lock.iv) }, contentKey, await download());
+        video.src = URL.createObjectURL(new Blob([plain], { type: 'video/mp4' }));
+      } catch (err) {
+        bar.hidden = true; setBusy(false, '다시 불러오기');
+        say('영상을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.', true); return;
+      }
+      pw.value = ''; form.hidden = true; $('desc').hidden = true; video.hidden = false; main.classList.add('is-open');
+      window.scrollTo(0, 0); video.focus({ preventScroll: true });
+      video.play().catch(function () { /* 자동 재생을 막는 브라우저 — 재생 단추로 본다 */ });
+    });
+  })();
+</script>
+
+<!-- ===== Footer (Figma 71:3518 / 71:3527) ===== -->
+<footer class="legal__footer">
+  <div class="wrap">
+    <a class="legal__footer-logo" href="/" aria-label="palbit 홈">
+      <img class="gnb__symbol" src="/assets/logo-symbol.svg" alt="" />
+      <img class="gnb__lettermark" src="/assets/logo-lettermark.svg" alt="palbit" />
+    </a>
+    <div class="footer__legal caption legal__legal">
+      <div class="footer__company">
+        <p>주식회사 피빗 (PIVIT Inc.)&nbsp;&nbsp;대표자 민현식&nbsp;&nbsp;사업자등록번호 230-88-03789&nbsp;&nbsp;통신판매업 신고번호 제2026-고양덕양구-2717호<br />주소 경기도 고양시 덕양구 화정로 53-1, 709-라3호(화정동, 글로리아빌딩)<br />전화 070-4571-4844&nbsp;&nbsp;이메일 cs@pivit.work<br />호스팅 서비스 제공 Amazon Web Services Korea LLC(AWS)<br />개인정보 보호책임자 민현식 (privacy@pivit.work)</p>
+        <p>© 2026 주식회사 피빗 (PIVIT Inc.) · pivit.work</p>
+      </div>
+      <nav class="footer__links" aria-label="정책 링크">
+        <a href="/privacy/">개인정보 처리방침</a>
+        <a href="/terms/">이용약관</a>
+        <a href="/policy/">운영정책</a>
+        <a href="/google-user-data/">Google 사용자 데이터 이용</a>
+        <a href="/brand/">브랜드 스토리</a>
+        <a href="/notice/">공고</a>
+        <a href="mailto:cs@pivit.work">문의하기</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/glass.js?v=20261114n"></script>
+<script src="/legal.js?v=20261114n"></script>
+</body>
+</html>
