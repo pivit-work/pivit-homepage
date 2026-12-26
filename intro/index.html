@@ -101,7 +101,7 @@
   <video class="intro__video" id="video" width="1920" height="1080" controls controlslist="nodownload" playsinline muted aria-label="PALBIT 서비스 소개 영상" hidden></video>
 </main>
 
-<script type="application/json" id="lock">{"iterations":1000000,"salt":"U+9fSGafPafcyPC/oBTDrA==","wrapIv":"mmTd05HKvoglLaZG","wrapped":"pYl0Yve9PzbT3sTqrbG56TAxbd8S5s7VMcawzx/Wazk3hWV0CkibYxFOuK6yQw+g","iv":"/i/FWbkFRPMPRODi","file":"b6f5bc79b273.bin","size":31892693}</script>
+<script type="application/json" id="lock">{"iterations":1000000,"salt":"weIFRX72Ec7aQn1gRXCrXw==","wrapIv":"BqTdCCiLXcpM8JPy","wrapped":"/0bqdPzBZuzgFP40ISHirchrCbF/XYwQZsFexq1uW4Kn+KoyBL5tXOBaehKpXYwS","iv":"90iXS1FQe7NoqIe7","file":"9ab145728692.bin","size":31892693}</script>
 <script>
   /* 잠긴 영상을 받아 이 브라우저 안에서 푼다. 비밀번호는 어디로도 보내지 않고 저장하지도 않는다.
      잠그는 쪽은 _tools/encrypt-intro.mjs — norm 과 열쇠 만드는 법이 서로 같아야 한다 */
@@ -179,6 +179,21 @@
       window.scrollTo(0, 0); video.focus({ preventScroll: true });
       video.play().catch(function () { /* 자동 재생을 막는 브라우저 — 재생 단추로 본다 */ });
     });
+
+    /* 방향키로 넘기기 — ← → 는 5초, ↓ ↑ 는 10초. 소리가 없는 영상이라 ↑ ↓ 를 음량에 쓰지 않는다.
+       브라우저 기본 이동(크롬은 전체 길이의 1%)과 겹쳐 두 번 넘어가지 않게 먼저 받아서 막는다 */
+    var SKIP = { ArrowLeft: -5, ArrowRight: 5, ArrowDown: -10, ArrowUp: 10 };
+    window.addEventListener('keydown', function (e) {
+      var sec = SKIP[e.key];
+      if (!sec || video.hidden || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (e.target !== video && e.target !== document.body) return;
+      e.preventDefault(); e.stopPropagation();
+      video.currentTime = Math.min(Math.max(video.currentTime + sec, 0), video.duration || 0);
+    }, true);
+    /* 크롬은 재생 막대 · 전체 화면 단추를 누른 뒤의 키를 그 단추 안에 가둔다 — 조작이 끝나면 초점을 영상으로 되돌린다 */
+    var refocus = function () { if (document.activeElement === video) video.focus({ preventScroll: true }); };
+    ['play', 'pause', 'seeked', 'ratechange'].forEach(function (t) { video.addEventListener(t, refocus); });
+    document.addEventListener('fullscreenchange', refocus);
   })();
 </script>
 
