@@ -52,8 +52,11 @@
     .intro__video { display: block; width: 100%; max-width: min(1200px, calc((100vh - 240px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; margin-top: 24px; border-radius: 16px; background: var(--colors-background-bgPrimary); box-shadow: var(--shadow-2xl); }
     .intro__video:fullscreen { border-radius: 0; background: var(--colors-base-black); }
     .intro__video { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-    .intro__speed { display: none; position: fixed; inset: auto; margin: 0; padding: 6px 14px; border: 0; border-radius: 9999px; background: rgba(0, 0, 0, .6); color: var(--colors-base-white); font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.28px; transform: translateX(-50%); pointer-events: none; }
-    .intro__speed.is-on { display: block; }
+    .intro__speed { display: none; align-items: center; gap: 8px; position: fixed; inset: auto; margin: 0; padding: 10px 20px; border: 0; border-radius: 9999px; background: rgba(0, 0, 0, .88); color: var(--colors-base-white); font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.4px; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+    .intro__speed.is-on { display: flex; }
+    .intro__speed svg { width: 20px; height: 14px; fill: currentColor; }
+    .intro__rate { margin-top: 12px; padding: 6px 16px; border: 1px solid var(--colors-border-borderPrimary); border-radius: 9999px; background: var(--colors-base-white); color: var(--colors-text-textPrimary); font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.28px; }
+    .intro__rate.is-fast { border-color: transparent; background: var(--colors-background-bgBrandSolid); color: var(--colors-text-textPrimaryOnBrand); }
     .intro [hidden] { display: none; }
     .no-js .intro__form { display: none; }
     .intro.is-open { padding-top: 128px; }
@@ -61,6 +64,10 @@
     @media (max-width: 834px) {
       .intro__video { max-width: 100%; border-radius: 12px; }
       .intro.is-open { padding-top: 120px; }
+    }
+    @media (max-width: 834px), (max-height: 500px) {
+      .intro__speed { padding: 8px 18px; font-size: 16px; letter-spacing: -0.32px; }
+      .intro__speed svg { width: 16px; height: 11px; }
     }
     /* 휴대폰을 눕혔을 때 — 제목은 화면에서만 감추고 영상이 머리글 아래 한 화면에 다 들어오게 */
     @media (orientation: landscape) and (max-height: 500px) {
@@ -102,7 +109,8 @@
     <button class="cta intro__submit" id="submit" type="submit">영상 보기</button>
   </form>
   <video class="intro__video" id="video" width="1920" height="1080" controls controlslist="nodownload" playsinline muted aria-label="PALBIT 서비스 소개 영상" hidden></video>
-  <div class="intro__speed" id="speed" popover="manual" aria-hidden="true">2배속</div>
+  <div class="intro__speed" id="speed" popover="manual" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0l10 7-10 7zM10 0l10 7-10 7z"/></svg>2배속</div>
+  <p class="intro__rate" id="rate" role="status" hidden>재생 속도 1배속</p>
 </main>
 
 <script type="application/json" id="lock">{"iterations":1000000,"salt":"weIFRX72Ec7aQn1gRXCrXw==","wrapIv":"BqTdCCiLXcpM8JPy","wrapped":"/0bqdPzBZuzgFP40ISHirchrCbF/XYwQZsFexq1uW4Kn+KoyBL5tXOBaehKpXYwS","iv":"90iXS1FQe7NoqIe7","file":"9ab145728692.bin","size":31892693}</script>
@@ -179,7 +187,7 @@
         bar.hidden = true; setBusy(false, '다시 불러오기');
         say('영상을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.', true); return;
       }
-      pw.value = ''; form.hidden = true; $('desc').hidden = true; video.hidden = false; main.classList.add('is-open');
+      pw.value = ''; form.hidden = true; $('desc').hidden = true; video.hidden = false; $('rate').hidden = false; main.classList.add('is-open');
       window.scrollTo(0, 0); video.focus({ preventScroll: true });
       video.play().catch(function () { /* 자동 재생을 막는 브라우저 — 재생 단추로 본다 */ });
     });
@@ -215,10 +223,15 @@
     var speedUp = function () {
       var r = video.getBoundingClientRect();
       hold.on = true; hold.rate = video.playbackRate; video.playbackRate = 2;
-      speed.style.left = r.left + r.width / 2 + 'px'; speed.style.top = Math.max(r.top, 0) + 16 + 'px';
+      speed.style.left = r.left + r.width / 2 + 'px'; speed.style.top = Math.max(r.top, 0) + (r.height < 300 ? 10 : 16) + 'px';
       speed.classList.add('is-on');
       if (speed.showPopover) speed.showPopover(); /* 전체 화면인 영상보다 위에 뜨게 */
     };
+    /* 영상 아래에 지금 속도를 늘 적어 둔다 — 누르고 있을 때도, 브라우저 메뉴에서 속도를 바꿨을 때도 실제 값을 따른다 */
+    video.addEventListener('ratechange', function () {
+      $('rate').textContent = '재생 속도 ' + +video.playbackRate.toFixed(2) + '배속';
+      $('rate').classList.toggle('is-fast', video.playbackRate > 1);
+    });
     window.addEventListener('pointerdown', function (e) {
       held = false;
       if (hold) { letGo(); return; } /* 두 번째 손가락 */
