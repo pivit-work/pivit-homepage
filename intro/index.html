@@ -51,6 +51,9 @@
     .intro__submit[disabled] { opacity: .6; cursor: default; transform: none; }
     .intro__video { display: block; width: 100%; max-width: min(1200px, calc((100vh - 240px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; margin-top: 24px; border-radius: 16px; background: var(--colors-background-bgPrimary); box-shadow: var(--shadow-2xl); }
     .intro__video:fullscreen { border-radius: 0; background: var(--colors-base-black); }
+    .intro__video { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    .intro__speed { display: none; position: fixed; inset: auto; margin: 0; padding: 6px 14px; border: 0; border-radius: 9999px; background: rgba(0, 0, 0, .6); color: var(--colors-base-white); font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.28px; transform: translateX(-50%); pointer-events: none; }
+    .intro__speed.is-on { display: block; }
     .intro [hidden] { display: none; }
     .no-js .intro__form { display: none; }
     .intro.is-open { padding-top: 128px; }
@@ -99,6 +102,7 @@
     <button class="cta intro__submit" id="submit" type="submit">영상 보기</button>
   </form>
   <video class="intro__video" id="video" width="1920" height="1080" controls controlslist="nodownload" playsinline muted aria-label="PALBIT 서비스 소개 영상" hidden></video>
+  <div class="intro__speed" id="speed" popover="manual" aria-hidden="true">2배속</div>
 </main>
 
 <script type="application/json" id="lock">{"iterations":1000000,"salt":"weIFRX72Ec7aQn1gRXCrXw==","wrapIv":"BqTdCCiLXcpM8JPy","wrapped":"/0bqdPzBZuzgFP40ISHirchrCbF/XYwQZsFexq1uW4Kn+KoyBL5tXOBaehKpXYwS","iv":"90iXS1FQe7NoqIe7","file":"9ab145728692.bin","size":31892693}</script>
@@ -194,6 +198,46 @@
     var refocus = function () { if (document.activeElement === video) video.focus({ preventScroll: true }); };
     ['play', 'pause', 'seeked', 'ratechange'].forEach(function (t) { video.addEventListener(t, refocus); });
     document.addEventListener('fullscreenchange', refocus);
+
+    /* 누르고 있는 동안 2배속 — 재생 중인 영상 위를 0.5초 누르고 있으면 2배속, 떼면 원래 속도(손가락 · 마우스 모두).
+       아래쪽 재생 막대 자리는 뺀다 — 막대를 잡고 있는 것과 구별되지 않는다 */
+    var speed = $('speed'), hold = null, held = false;
+    var letGo = function () {
+      if (!hold) return;
+      clearTimeout(hold.timer);
+      if (hold.on) {
+        video.playbackRate = hold.rate; held = true; setTimeout(function () { held = false; }, 300);
+        if (speed.hidePopover) speed.hidePopover();
+        speed.classList.remove('is-on');
+      }
+      hold = null;
+    };
+    var speedUp = function () {
+      var r = video.getBoundingClientRect();
+      hold.on = true; hold.rate = video.playbackRate; video.playbackRate = 2;
+      speed.style.left = r.left + r.width / 2 + 'px'; speed.style.top = Math.max(r.top, 0) + 16 + 'px';
+      speed.classList.add('is-on');
+      if (speed.showPopover) speed.showPopover(); /* 전체 화면인 영상보다 위에 뜨게 */
+    };
+    window.addEventListener('pointerdown', function (e) {
+      held = false;
+      if (hold) { letGo(); return; } /* 두 번째 손가락 */
+      if (e.target !== video || e.button || e.ctrlKey || video.paused) return;
+      var r = video.getBoundingClientRect();
+      if (e.clientY > r.bottom - Math.min(80, r.height * 0.4)) return;
+      hold = { x: e.clientX, y: e.clientY, on: false, timer: setTimeout(speedUp, 500) };
+    }, true);
+    window.addEventListener('pointermove', function (e) {
+      if (hold && !hold.on && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) letGo();
+    }, true);
+    ['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, letGo, true); });
+    window.addEventListener('blur', letGo);
+    ['visibilitychange', 'fullscreenchange'].forEach(function (t) { document.addEventListener(t, letGo); });
+    video.addEventListener('pause', letGo);
+    /* 뗄 때 따라오는 클릭이 영상을 멈추지 않게, 길게 누를 때 뜨는 메뉴와 화면 밀림이 끼어들지 않게 */
+    window.addEventListener('click', function (e) { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    window.addEventListener('contextmenu', function (e) { if (hold) e.preventDefault(); }, true);
+    video.addEventListener('touchmove', function (e) { if (hold && hold.on && e.cancelable) e.preventDefault(); }, { passive: false });
   })();
 </script>
 
