@@ -59,6 +59,12 @@
       .intro__video { max-width: 100%; border-radius: 12px; }
       .intro.is-open { padding-top: 120px; }
     }
+    /* 휴대폰을 눕혔을 때 — 제목은 화면에서만 감추고 영상이 머리글 아래 한 화면에 다 들어오게 */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .intro.is-open { padding-top: 92px; }
+      .intro.is-open .legal__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .intro__video { margin-top: 0; max-width: min(100%, calc((100vh - 104px) * 16 / 9)); max-width: min(100%, calc((100svh - 104px) * 16 / 9)); }
+    }
   </style>
 </head>
 <body class="legal">
