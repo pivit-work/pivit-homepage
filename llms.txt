@@ -54,6 +54,7 @@ PALBIT 은 동료(pal)와 작은 조각(bit)을 합친 이름입니다. 한 사�
 - [직원 수가 적은 회사의 첫 평가제도 설계](https://pivit.work/guides/first-review-system/): 직원 수가 적은 회사의 첫 평가제도는 단계를 줄이고, 기간 내내 기록을 남기는 습관부터 만드는 것이 좋습니다.
 - [OKR 의 KR 은 어떻게 써야 좋은가 — 좋은 KR 과 나쁜 KR 의 예](https://pivit.work/guides/how-to-write-kr/): 좋은 KR 은 할 일이 아니라 기간이 끝났을 때 달라져 있어야 할 결과를, 시작 값과 목표 값이 있는 숫자로 적은 것입니다.
 - [1on1 미팅에서 무엇을 이야기해야 하나 — 팀장을 위한 질문 목록](https://pivit.work/guides/one-on-one-questions/): 1on1 미팅은 팀장이 진척을 보고받는 자리가 아니라 팀원이 가져온 주제와 막힌 점, 성장, 서로 주고받을 피드백을 이야기하는 자리입니다.
+- [OKR 관리 도구는 무엇을 보고 고르나 — 도구 유형 네 가지와 확인할 질문](https://pivit.work/guides/how-to-choose-okr-tool/): OKR 관리 도구는 기능 개수보다 회사 목표와 팀 · 개인 목표가 이어지는지, 진척을 매주 쉽게 갱신할 수 있는지, 기록이 1on1 과 평가로 이어지는지를 보고 고릅니다.
 - [용어 사전](https://pivit.work/glossary/): OKR · KR · KPI · 1on1 · 캘리브레이션 · 다면평가 · 상향 리뷰 · SBI 피드백 · 투입 비율 · 스쿼드의 뜻.
 
 ## 페이지
