@@ -133,3 +133,25 @@ test('없는 주소 — 번호 주소는 공고 화면으로 넘기고, 공고 �
   assert.deepEqual(open404('/notice/9999'), { to: '/notice/?no=9999', box: null, hidden: false });
   for (const p of ['/xyz', '/noticeabc', '/okr/notice/abc']) assert.deepEqual(open404(p), { to: null, box: null, hidden: false }, p);
 });
+
+/** 없는 번호의 공고를 그 주소로 연 것처럼 notice.js 를 돌린다 → 그린 상자. listPage = 같은 탭이 기억하는 «보던 쪽»(새 탭이면 null) */
+async function openMissing(location, listPage) {
+  const js = fs.readFileSync(new URL('../notice/notice.js', import.meta.url), 'utf8');
+  const el = { '.legal__title': {}, '.notice__desc': {}, '.notice__body': { innerHTML: '' } };
+  vm.runInNewContext(js, {
+    URL, URLSearchParams, AbortController, setTimeout, clearTimeout,
+    document: { baseURI: 'https://pivit.work/notice/', getElementById: () => ({ querySelector: (s) => el[s] }), addEventListener() {} },
+    window: { addEventListener() {} }, sessionStorage: { setItem() {}, getItem: () => listPage },
+    location, history: { replaceState() {} }, fetch: async () => ({ status: 404, ok: false }),
+  });
+  for (let i = 0; i < 50 && !el['.notice__body'].innerHTML.includes('notice__back'); i++) await new Promise((r) => setTimeout(r, 5));
+  return el['.notice__body'].innerHTML;
+}
+
+test('없는 번호의 공고(/notice/9999)에서도 [공고 목록으로]는 보던 쪽으로 돌아간다(정책 §5) · 1쪽을 봤거나 모르면 /notice/', async () => {
+  for (const at of [{ pathname: '/notice/', search: '?no=9999' }, { pathname: '/notice/9999/', search: '' }]) {
+    for (const [page, href] of [['2', '/notice/?page=2'], ['1', '/notice/'], [null, '/notice/']]) {
+      assert.equal(await openMissing(at, page), `<div class="notice__empty"><b>찾는 공고가 없습니다.</b><a class="notice__back" href="${href}">공고 목록으로</a></div>`, `${at.pathname}${at.search} · ${page}`);
+    }
+  }
+});
