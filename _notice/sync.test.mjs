@@ -15,7 +15,7 @@ const pdf = Buffer.from('%PDF-1.4 대차대조표');
 function site() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'notice-'));
   fs.mkdirSync(path.join(root, 'notice/data'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'notice/index.html'), '<html><head><title>공고 — Pivit</title>\n<meta name="description" content="공고 목록 설명">\n<link rel="canonical" href="https://pivit.work/notice/"></head></html>');
+  fs.writeFileSync(path.join(root, 'notice/index.html'), '<html><head><title>공고 — PALBIT</title>\n<meta name="description" content="공고 목록 설명">\n<link rel="canonical" href="https://pivit.work/notice/"></head></html>');
   fs.writeFileSync(path.join(root, 'notice/data/list.json'), '{"items":[]}\n');
   return root;
 }
@@ -49,7 +49,7 @@ test('목록 · 본문 · 첨부 · 공고별 주소 파일을 만든다', async
   const d3 = JSON.parse(fs.readFileSync(path.join(root, 'notice/data/3.json'), 'utf8'));
   assert.equal(d3.attachment.url, '/notice/files/3/' + encodeURIComponent('제1기_대차대조표.pdf'));
   assert.ok(fs.readFileSync(path.join(root, attachmentPath(3, '제1기_대차대조표.pdf'))).equals(pdf));
-  assert.match(fs.readFileSync(path.join(root, 'notice/1/index.html'), 'utf8'), /<title>제1호 주주명부 기준일 설정 공고 — 공고 — Pivit<\/title>/);
+  assert.match(fs.readFileSync(path.join(root, 'notice/1/index.html'), 'utf8'), /<title>제1호 주주명부 기준일 설정 공고 — 공고 — PALBIT<\/title>/);
 });
 
 test('API 가 실패하면 아무 파일도 쓰지 않는다 — 이전 사본이 그대로 열린다', async () => {
@@ -172,7 +172,7 @@ test('제목에 $ 글자가 있어도 title 이 깨지지 않는다', async () =
   const root = site();
   const odd = { ...one, title: "가$'나$&다" };
   const files = await plan({ api: API, root, fetchImpl: fakeApi([odd]).fetchImpl });
-  assert.match(String(files.get('notice/1/index.html')), /<title>제1호 가\$'나\$&amp;다 — 공고 — Pivit<\/title>/);
+  assert.match(String(files.get('notice/1/index.html')), /<title>제1호 가\$'나\$&amp;다 — 공고 — PALBIT<\/title>/);
 });
 
 test('공고마다 주소 파일의 canonical 은 자기 주소, 설명은 그 공고 것 — 검색에 목록 한 장으로 묶이지 않는다', async () => {
@@ -243,7 +243,7 @@ test('공고 제목에 따옴표 · $ 가 있어도 미리보기 태그가 깨�
 
 test('셸 태그가 <meta … /> 로 닫혀도 공고 것으로 바뀐다(미리보기 저장소 셸)', async () => {
   const root = site();
-  const shell = '<html><head><title>공고 — Pivit</title>\n<meta name="description" content="공고 목록 설명" />\n<link rel="canonical" href="https://pivit.work/notice/" />\n<meta property="og:title" content="공고 — Pivit" /></head></html>';
+  const shell = '<html><head><title>공고 — PALBIT</title>\n<meta name="description" content="공고 목록 설명" />\n<link rel="canonical" href="https://pivit.work/notice/" />\n<meta property="og:title" content="공고 — Pivit" /></head></html>';
   fs.writeFileSync(path.join(root, 'notice/index.html'), shell);
   const h3 = String((await plan({ api: API, root, fetchImpl: fakeApi([three, one]).fetchImpl })).get('notice/3/index.html'));
   assert.match(h3, /<meta name="description" content="주식회사 피빗 제3호 공고\(결산공고\) — 제1기 대차대조표 공고">/);

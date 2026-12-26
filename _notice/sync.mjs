@@ -54,7 +54,7 @@ const escHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;',
 const CATEGORY = { settlement: '결산공고', general: '일반 공고' };
 
 export function noticeTitleTag(n) {
-  return `<title>제${n.no}호 ${escHtml(n.title)} — 공고 — Pivit</title>`;
+  return `<title>제${n.no}호 ${escHtml(n.title)} — 공고 — PALBIT</title>`;
 }
 
 /**
@@ -67,8 +67,8 @@ export function noticeTitleTag(n) {
 export function noticePageHtml(template, n) {
   const desc = `주식회사 피빗 제${n.no}호 공고(${CATEGORY[n.category] ?? '공고'}) — ${escHtml(n.title)}`;
   const title = noticeTitleTag(n).replace(/^<title>|<\/title>$/g, '');
-  // 링크 미리보기 제목은 서비스명 PALBIT 으로 쓴다(2026-12-14 David «오픈그래프도 palbit으로») — 페이지 <title> 은 그대로.
-  const ogTitle = title.replace(/ — Pivit$/, ' — PALBIT');
+  // 페이지 <title> 과 링크 미리보기 제목 모두 서비스명 PALBIT 으로 쓴다(미리보기 2026-12-14 · <title> 2026-12-26 David).
+  const ogTitle = title;
   const url = `https://pivit.work/notice/${n.no}/`;
   // 셸이 <meta … /> 로 닫혀도(미리보기 저장소 셸) 같은 태그로 본다.
   const meta = (attr, key, value) => [new RegExp(`<meta ${attr}="${key}" content="[^"]*"\\s*/?>`), () => `<meta ${attr}="${key}" content="${value}">`];
