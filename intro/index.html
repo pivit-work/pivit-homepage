@@ -100,6 +100,7 @@
     .intro__rate.is-fast { border-color: transparent; background: var(--colors-background-bgBrandSolid); color: var(--colors-text-textPrimaryOnBrand); }
     .intro__credit { margin-top: 16px; font-size: 13px; line-height: 1.6; text-align: center; color: var(--colors-text-textSecondary); }
     .intro__credit a { color: inherit; }
+    .intro__credit + .intro__credit { margin-top: 4px; }
     .intro [hidden], .intro.is-open [hidden] { display: none; }
     .no-js .intro__form { display: none; }
     .intro.is-open { padding-top: 128px; }
@@ -185,10 +186,11 @@
     </div>
   </div>
   <p class="intro__rate" id="rate" role="status" hidden>재생 속도 1배속</p>
+  <p class="intro__credit" id="sample" hidden>화면 속 인물과 데이터는 시연용 가상 데이터입니다.</p>
   <p class="intro__credit" id="credit" hidden>Music: Tape Star by Shane Ivers - <a href="https://www.silvermansound.com" target="_blank" rel="noopener">https://www.silvermansound.com</a></p>
 </main>
 
-<script type="application/json" id="lock">{"iterations":1000000,"salt":"JnmXm0maNRVbsa2kdGomMQ==","wrapIv":"bRuSw9OnrS/1Y/yI","wrapped":"E7dhzFgyynWZIcNmIBze2qUUOUqNhiu6f6apRxJsIyvFAuPJPGktOnq+fPmjXqD2","videos":{"admin":{"iv":"55ebFGpi+ETHf3p/","file":"bd9888b81a40.bin","size":24973141,"sec":344.5},"lead":{"iv":"yQAGwQ7MEf4OG/7p","file":"77a79b97a209.bin","size":16179775,"sec":232.5},"member":{"iv":"d72cBKG8jtwnpGLj","file":"32acf231ca1f.bin","size":21617356,"sec":304.2}}}</script>
+<script type="application/json" id="lock">{"iterations":1000000,"salt":"r2uTZy5/9uP0tS6qqukAVQ==","wrapIv":"c9QvJOf1qaJ5lKfE","wrapped":"XUDbMMe9rUN3dpQeC77I8O74623VghegTW07p7Ifrn0Hnr9ADsE/2Jr57SLhahUF","videos":{"admin":{"iv":"hlUfH0bpkv2o5K4Y","file":"0f0b359cc9ee.bin","size":24859058,"sec":342},"lead":{"iv":"91ywfwVcgsy3mw8B","file":"53cde03f5323.bin","size":16396105,"sec":235.7},"member":{"iv":"3NL6WPufjIMTwdbx","file":"3d1eb8d056f9.bin","size":21548063,"sec":292.6}}}</script>
 <script>
   /* 잠긴 영상을 받아 이 브라우저 안에서 푼다. 비밀번호는 어디로도 보내지 않고 저장하지도 않는다.
      영상은 역할마다 하나씩이고 잠그는 열쇠는 하나다. 잠그는 쪽은 _tools/encrypt-intro.mjs — norm 과 열쇠 만드는 법이 서로 같아야 한다 */
@@ -253,7 +255,7 @@
         say('비밀번호가 맞지 않습니다. 받으신 비밀번호를 다시 확인해 주십시오.', true);
         pw.focus({ preventScroll: true }); return;
       }
-      pw.value = ''; form.hidden = true; pick.hidden = false; $('credit').hidden = false;
+      pw.value = ''; form.hidden = true; pick.hidden = false; $('sample').hidden = $('credit').hidden = false;
       $('desc').textContent = '보실 화면을 골라 주십시오.';
       window.scrollTo(0, 0); roles[0].focus({ preventScroll: true });
     });
