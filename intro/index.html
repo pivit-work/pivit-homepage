@@ -45,15 +45,32 @@
     .intro__toggle:focus-visible, .intro__submit:focus-visible { outline: 2px solid var(--colors-effects-focusRings-focusRing); outline-offset: 2px; }
     .intro__msg { min-height: 24px; margin-top: 8px; font-size: 14px; line-height: 1.6; letter-spacing: -0.28px; color: var(--colors-text-textPrimary); word-break: keep-all; }
     .intro__msg.is-error { color: var(--colors-text-textErrorPrimary); }
-    .intro__bar { height: 6px; margin-top: 8px; border-radius: 9999px; background: var(--colors-border-borderSecondary); overflow: hidden; }
-    .intro__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--colors-background-bgBrandSolid); }
     .intro__submit { width: 100%; margin-top: 16px; border: 0; font-family: inherit; cursor: pointer; }
     .intro__submit[disabled] { opacity: .6; cursor: default; transform: none; }
+    /* 역할 고르기 — 비밀번호가 맞으면 세 칸으로 크게, 영상을 연 뒤에는 재생기 위의 한 줄로 */
+    .intro__pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; max-width: 960px; margin-top: 40px; }
+    .intro__role { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 24px; border: 1px solid var(--colors-border-borderPrimary); border-radius: 20px; background: var(--colors-base-white); color: var(--colors-text-textPrimary); font: inherit; text-align: left; word-break: keep-all; cursor: pointer; transition: border-color .2s, background .2s; }
+    .intro__role:hover, .intro__role[aria-pressed="true"] { border-color: var(--colors-border-borderBrand); background: var(--colors-background-bgBrandPrimary); }
+    .intro__role:focus-visible { outline: 2px solid var(--colors-effects-focusRings-focusRing); outline-offset: 2px; }
+    .intro__role b { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.4px; color: var(--web-gray-900); }
+    .intro__role span { margin: 8px 0 20px; font-size: 16px; line-height: 1.6; letter-spacing: -0.48px; }
+    .intro__role i { margin-top: auto; font-size: 14px; font-style: normal; font-weight: 600; line-height: 1.5; letter-spacing: -0.28px; color: var(--colors-text-textBrandSecondary); }
+    .intro.is-open .intro__pick { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .intro.is-open .intro__role { min-width: 96px; height: 44px; align-items: center; justify-content: center; padding: 0 20px; border-radius: 9999px; }
+    .intro.is-open .intro__role b { font-size: 15px; letter-spacing: -0.3px; }
+    .intro.is-open .intro__role span, .intro.is-open .intro__role i { display: none; }
+    .intro.is-open .intro__role[aria-pressed="true"] { border-color: transparent; background: var(--colors-background-bgBrandSolid); }
+    .intro.is-open .intro__role[aria-pressed="true"] b { color: var(--colors-text-textPrimaryOnBrand); }
     /* 재생기 — 브라우저마다 기본 재생기가 다르고 아이폰은 전체 화면이 페이지 밖으로 나가서, 단추와 전체 화면을 페이지가 직접 그린다 */
-    .intro__player { display: none; position: relative; width: 100%; max-width: min(1200px, calc((100vh - 240px) * 16 / 9)); aspect-ratio: 16 / 9; margin-top: 24px; border-radius: 16px; background: var(--colors-background-bgPrimary); box-shadow: var(--shadow-2xl); overflow: hidden; }
+    .intro__player { display: none; position: relative; width: 100%; max-width: min(1200px, calc((100vh - 292px) * 16 / 9)); aspect-ratio: 16 / 9; margin-top: 16px; border-radius: 16px; background: var(--colors-background-bgPrimary); box-shadow: var(--shadow-2xl); overflow: hidden; }
     .intro.is-open .intro__player { display: block; }
     .intro__stage { position: absolute; inset: 0; color: var(--colors-base-white); touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
     .intro__video { display: block; width: 100%; height: 100%; outline: 0; }
+    .intro__load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 24px; color: var(--colors-text-textPrimary); font-size: 16px; line-height: 1.6; letter-spacing: -0.48px; text-align: center; word-break: keep-all; }
+    .intro__bar { width: 100%; max-width: 280px; height: 6px; border-radius: 9999px; background: var(--colors-border-borderSecondary); overflow: hidden; }
+    .intro__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--colors-background-bgBrandSolid); }
+    .intro__again { border: 0; font-family: inherit; cursor: pointer; }
+    .is-loading .intro__ctrl { display: none; }
     .intro__speed { display: none; align-items: center; gap: 8px; position: absolute; top: 16px; left: 50%; padding: 10px 20px; border-radius: 9999px; background: rgba(0, 0, 0, .88); font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.4px; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
     .intro__speed.is-on { display: flex; }
     .intro__speed svg { width: 20px; height: 14px; fill: currentColor; }
@@ -81,13 +98,18 @@
     }
     .intro__rate { margin-top: 12px; padding: 6px 16px; border: 1px solid var(--colors-border-borderPrimary); border-radius: 9999px; background: var(--colors-base-white); color: var(--colors-text-textPrimary); font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.28px; }
     .intro__rate.is-fast { border-color: transparent; background: var(--colors-background-bgBrandSolid); color: var(--colors-text-textPrimaryOnBrand); }
-    .intro [hidden] { display: none; }
+    .intro__credit { margin-top: 16px; font-size: 13px; line-height: 1.6; text-align: center; color: var(--colors-text-textSecondary); }
+    .intro__credit a { color: inherit; }
+    .intro [hidden], .intro.is-open [hidden] { display: none; }
     .no-js .intro__form { display: none; }
     .intro.is-open { padding-top: 128px; }
     .intro.is-open .legal__title { font-size: 24px; letter-spacing: -0.24px; }
     @media (max-width: 834px) {
       .intro__player { max-width: 100%; border-radius: 12px; }
       .intro.is-open { padding-top: 120px; }
+      .intro__pick { grid-template-columns: 1fr; gap: 12px; max-width: 480px; margin-top: 32px; }
+      .intro__role { padding: 20px; border-radius: 16px; }
+      .intro__role span { margin: 4px 0 12px; }
     }
     /* 좁은 화면에서는 재생 막대를 단추 위 한 줄로 길게 */
     @media (max-width: 560px) {
@@ -103,6 +125,8 @@
     @media (orientation: landscape) and (max-height: 500px) {
       .intro.is-open { padding-top: 92px; }
       .intro.is-open .legal__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .intro.is-open .intro__pick { order: 1; }
+      .intro__rate, .intro__credit { order: 2; }
       .intro__player { margin-top: 0; max-width: min(100%, calc((100vh - 104px) * 16 / 9)); max-width: min(100%, calc((100svh - 104px) * 16 / 9)); }
     }
   </style>
@@ -135,33 +159,45 @@
       <button class="intro__toggle" id="toggle" type="button" aria-controls="pw" aria-label="비밀번호 보기">보기</button>
     </div>
     <p class="intro__msg" id="msg" role="status"></p>
-    <div class="intro__bar" id="bar" role="progressbar" aria-label="영상 불러오기" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
     <button class="cta intro__submit" id="submit" type="submit">영상 보기</button>
   </form>
+  <div class="intro__pick" id="pick" role="group" aria-label="볼 화면 고르기" hidden>
+    <button class="intro__role" type="button" data-role="admin" aria-pressed="false"><b>어드민</b><span>사람과 조직의 기준을 한곳에서 정합니다.</span><i></i></button>
+    <button class="intro__role" type="button" data-role="lead" aria-pressed="false"><b>조직장</b><span>팀의 기록을 보고 먼저 다가갑니다.</span><i></i></button>
+    <button class="intro__role" type="button" data-role="member" aria-pressed="false"><b>팀원</b><span>하루의 기록이 내 성과의 근거가 됩니다.</span><i></i></button>
+  </div>
   <div class="intro__player" id="player">
     <div class="intro__stage" id="stage">
-      <video class="intro__video" id="video" width="1920" height="1080" tabindex="0" playsinline muted aria-label="PALBIT 서비스 소개 영상" hidden></video>
+      <video class="intro__video" id="video" width="1920" height="1080" tabindex="0" playsinline aria-label="PALBIT 서비스 소개 영상" hidden></video>
+      <div class="intro__load" id="load" hidden>
+        <p id="loadmsg" role="status"></p>
+        <div class="intro__bar" id="bar" role="progressbar" aria-label="영상 불러오기" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <button class="cta intro__again" id="again" type="button" hidden>다시 불러오기</button>
+      </div>
       <div class="intro__speed" id="speed" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 0l10 7-10 7zM10 0l10 7-10 7z"/></svg>2배속</div>
       <div class="intro__ctrl" id="ctrl">
         <button class="intro__btn" id="play" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-a" d="M7 4.5v15l12-7.5z"/><path class="is-b" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
         <span class="intro__time" id="time">0:00 / 0:00</span>
         <div class="intro__seek" id="seek" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="intro__track"><i id="played"></i></div></div>
+        <button class="intro__btn" id="mute" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9z"/><path class="is-a" d="M14.5 8.2v7.6a4.2 4.2 0 0 0 0-7.6zM14.5 4v2.1a6.2 6.2 0 0 1 0 11.8V20a8.2 8.2 0 0 0 0-16z"/><path class="is-b" d="M15 9.4l1.4-1.4 2.1 2.1L20.6 8 22 9.4l-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button>
         <button class="intro__btn" id="big" type="button" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-a" d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/><path class="is-b" d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
       </div>
     </div>
   </div>
   <p class="intro__rate" id="rate" role="status" hidden>재생 속도 1배속</p>
+  <p class="intro__credit" id="credit" hidden>Music: Tape Star by Shane Ivers - <a href="https://www.silvermansound.com" target="_blank" rel="noopener">https://www.silvermansound.com</a></p>
 </main>
 
-<script type="application/json" id="lock">{"iterations":1000000,"salt":"weIFRX72Ec7aQn1gRXCrXw==","wrapIv":"BqTdCCiLXcpM8JPy","wrapped":"/0bqdPzBZuzgFP40ISHirchrCbF/XYwQZsFexq1uW4Kn+KoyBL5tXOBaehKpXYwS","iv":"90iXS1FQe7NoqIe7","file":"9ab145728692.bin","size":31892693}</script>
+<script type="application/json" id="lock">{"iterations":1000000,"salt":"JnmXm0maNRVbsa2kdGomMQ==","wrapIv":"bRuSw9OnrS/1Y/yI","wrapped":"E7dhzFgyynWZIcNmIBze2qUUOUqNhiu6f6apRxJsIyvFAuPJPGktOnq+fPmjXqD2","videos":{"admin":{"iv":"55ebFGpi+ETHf3p/","file":"bd9888b81a40.bin","size":24973141,"sec":344.5},"lead":{"iv":"yQAGwQ7MEf4OG/7p","file":"77a79b97a209.bin","size":16179775,"sec":232.5},"member":{"iv":"d72cBKG8jtwnpGLj","file":"32acf231ca1f.bin","size":21617356,"sec":304.2}}}</script>
 <script>
   /* 잠긴 영상을 받아 이 브라우저 안에서 푼다. 비밀번호는 어디로도 보내지 않고 저장하지도 않는다.
-     잠그는 쪽은 _tools/encrypt-intro.mjs — norm 과 열쇠 만드는 법이 서로 같아야 한다 */
+     영상은 역할마다 하나씩이고 잠그는 열쇠는 하나다. 잠그는 쪽은 _tools/encrypt-intro.mjs — norm 과 열쇠 만드는 법이 서로 같아야 한다 */
   (function () {
     var lock = JSON.parse(document.getElementById('lock').textContent);
     var $ = function (id) { return document.getElementById(id); };
-    var main = $('intro'), form = $('form'), pw = $('pw'), toggle = $('toggle'), msg = $('msg'), bar = $('bar'), submit = $('submit'), video = $('video');
-    var contentKey = null, busy = false;
+    var main = $('intro'), form = $('form'), pw = $('pw'), toggle = $('toggle'), msg = $('msg'), submit = $('submit'), video = $('video');
+    var pick = $('pick'), roles = pick.querySelectorAll('button'), load = $('load'), bar = $('bar'), again = $('again');
+    var contentKey = null, busy = false, role = '', urls = {}, abort = null;
 
     var norm = function (s) { return s.normalize('NFKC').replace(/[\s-]+/g, '').toLowerCase(); };
     var bytes = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
@@ -175,8 +211,7 @@
       toggle.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
     });
     pw.addEventListener('input', function () {
-      contentKey = null; pw.removeAttribute('aria-invalid'); say('');
-      if (!busy) submit.textContent = '영상 보기';
+      pw.removeAttribute('aria-invalid'); say('');
     });
 
     /* 비밀번호가 맞으면 영상 열쇠를, 틀리면 null 을 준다 */
@@ -190,18 +225,18 @@
       return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     }
 
-    async function download() {
-      var res = await fetch(lock.file);
+    async function download(item, signal) {
+      var res = await fetch(item.file, { signal: signal });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      var out = new Uint8Array(lock.size), at = 0, reader = res.body.getReader(), shown = -1;
+      var out = new Uint8Array(item.size), at = 0, reader = res.body.getReader(), shown = -1;
       for (;;) {
         var part = await reader.read();
         if (part.done) break;
         out.set(part.value, at); at += part.value.length;
-        var pct = Math.floor(at / lock.size * 100);
+        var pct = Math.floor(at / item.size * 100);
         if (pct !== shown) { shown = pct; bar.firstElementChild.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct); }
       }
-      if (at !== lock.size) throw new Error('받은 크기가 다름');
+      if (at !== item.size) throw new Error('받은 크기가 다름');
       return out;
     }
 
@@ -210,27 +245,52 @@
       if (busy) return;
       if (!window.crypto || !crypto.subtle) { say('이 브라우저에서는 영상을 열 수 없습니다. 최신 크롬이나 사파리로 열어 주십시오.', true); return; }
       if (!norm(pw.value)) { pw.setAttribute('aria-invalid', 'true'); say('비밀번호를 입력해 주십시오.', true); pw.focus({ preventScroll: true }); return; }
+      setBusy(true, '확인하는 중'); say('');
+      contentKey = await openLock(pw.value).catch(function () { return null; });
+      setBusy(false, '영상 보기');
       if (!contentKey) {
-        setBusy(true, '확인하는 중'); say('');
-        contentKey = await openLock(pw.value).catch(function () { return null; });
-        if (!contentKey) {
-          setBusy(false, '영상 보기'); pw.setAttribute('aria-invalid', 'true');
-          say('비밀번호가 맞지 않습니다. 받으신 비밀번호를 다시 확인해 주십시오.', true);
-          pw.focus({ preventScroll: true }); return;
-        }
+        pw.setAttribute('aria-invalid', 'true');
+        say('비밀번호가 맞지 않습니다. 받으신 비밀번호를 다시 확인해 주십시오.', true);
+        pw.focus({ preventScroll: true }); return;
       }
-      setBusy(true, '불러오는 중'); say('영상을 불러오고 있습니다. 다 받으면 바로 재생됩니다.'); bar.hidden = false;
-      try {
-        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(lock.iv) }, contentKey, await download());
-        video.src = URL.createObjectURL(new Blob([plain], { type: 'video/mp4' }));
-      } catch (err) {
-        bar.hidden = true; setBusy(false, '다시 불러오기');
-        say('영상을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.', true); return;
-      }
-      pw.value = ''; form.hidden = true; $('desc').hidden = true; video.hidden = false; $('rate').hidden = false; main.classList.add('is-open');
-      window.scrollTo(0, 0); video.focus({ preventScroll: true });
-      video.play().catch(function () { /* 자동 재생을 막는 브라우저 — 재생 단추로 본다 */ });
+      pw.value = ''; form.hidden = true; pick.hidden = false; $('credit').hidden = false;
+      $('desc').textContent = '보실 화면을 골라 주십시오.';
+      window.scrollTo(0, 0); roles[0].focus({ preventScroll: true });
     });
+
+    /* 고른 역할의 영상만 받는다. 한 번 받은 영상은 다시 받지 않는다 */
+    var showLoad = function (text, retry) { $('loadmsg').textContent = text; bar.hidden = retry; again.hidden = !retry; };
+    async function open(name) {
+      if (abort) abort.abort();
+      var mine = abort = new AbortController(), item = lock.videos[name];
+      role = name;
+      roles.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.role === name); });
+      if (!main.classList.contains('is-open')) { $('desc').hidden = true; main.classList.add('is-open'); window.scrollTo(0, 0); }
+      /* 누른 순간에 load 를 불러 둔다 — 사파리는 누른 때가 아니면 소리 있는 영상을 스스로 틀지 못하게 막는다 */
+      video.pause(); video.removeAttribute('src'); video.load(); video.hidden = true; $('rate').hidden = true;
+      bar.firstElementChild.style.width = '0'; bar.setAttribute('aria-valuenow', 0);
+      load.hidden = false; $('stage').classList.add('is-loading'); showLoad('영상을 불러오고 있습니다. 다 받으면 바로 재생됩니다.', false);
+      try {
+        if (!urls[name]) {
+          var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(item.iv) }, contentKey, await download(item, mine.signal));
+          urls[name] = URL.createObjectURL(new Blob([plain], { type: 'video/mp4' }));
+        }
+      } catch (err) {
+        if (mine === abort) showLoad('영상을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.', true);
+        return;
+      }
+      if (mine !== abort) return; /* 받는 사이에 다른 역할을 골랐다 */
+      video.src = urls[name]; video.setAttribute('aria-label', 'PALBIT 서비스 소개 영상 — ' + pick.querySelector('[data-role=' + name + '] b').textContent);
+      load.hidden = true; $('stage').classList.remove('is-loading'); video.hidden = false; $('rate').hidden = false;
+      video.focus({ preventScroll: true });
+      video.play().catch(function () { /* 자동 재생을 막는 브라우저 — 재생 단추로 본다 */ });
+    }
+    roles.forEach(function (b) {
+      var sec = Math.floor(lock.videos[b.dataset.role].sec);
+      b.querySelector('i').textContent = Math.floor(sec / 60) + '분 ' + sec % 60 + '초';
+      b.addEventListener('click', function () { if (role !== b.dataset.role) open(b.dataset.role); });
+    });
+    again.addEventListener('click', function () { open(role); });
 
     /* 재생기 단추 — 재생 · 재생 막대 · 전체 화면 */
     var player = $('player'), stage = $('stage'), ctrl = $('ctrl'), playBtn = $('play'), seek = $('seek'), bigBtn = $('big');
@@ -259,6 +319,9 @@
       video.addEventListener(t, function () { playBtn.classList.toggle('is-alt', !video.paused); playBtn.setAttribute('aria-label', video.paused ? '재생' : '일시정지'); wake(); });
     });
     playBtn.addEventListener('click', playPause);
+    var muteBtn = $('mute');
+    muteBtn.addEventListener('click', function () { video.muted = !video.muted; });
+    video.addEventListener('volumechange', function () { muteBtn.classList.toggle('is-alt', video.muted); muteBtn.setAttribute('aria-label', video.muted ? '소리 켜기' : '소리 끄기'); });
     var drag = function (e) { video.currentTime = along(e, seek.firstElementChild) * (video.duration || 0); draw(); wake(); };
     seek.addEventListener('pointerdown', function (e) { if (e.button) return; dragging = true; seek.setPointerCapture(e.pointerId); drag(e); });
     seek.addEventListener('pointermove', function (e) { if (dragging) drag(e); });
@@ -313,7 +376,7 @@
       });
     });
 
-    /* 키보드 — ← → 는 5초, ↓ ↑ 는 10초, 스페이스는 재생 · 정지. 소리가 없는 영상이라 ↑ ↓ 를 음량에 쓰지 않는다 */
+    /* 키보드 — ← → 는 5초, ↓ ↑ 는 10초, 스페이스는 재생 · 정지. ↑ ↓ 를 넘기기에 쓰므로 음량은 소리 단추와 기기에서 맞춘다 */
     var SKIP = { ArrowLeft: -5, ArrowRight: 5, ArrowDown: -10, ArrowUp: 10 };
     window.addEventListener('keydown', function (e) {
       if (video.hidden || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
