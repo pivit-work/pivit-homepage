@@ -124,7 +124,7 @@
      "name": "전자결재와 휴가 관리도 쓸 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "곧 출시합니다. 전자결재·워크플로우·휴가는 기본 요금제와 별도인 «전자결재 · 휴가 패키지»로 제공하고, 출시 시점은 따로 안내해 드립니다."
+      "text": "곧 출시합니다. 전자결재·워크플로우·휴가는 «워크 패키지»로 제공하고, 출시 시점은 따로 안내해 드립니다."
      }
     },
     {
@@ -177,7 +177,7 @@
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
   <link rel="stylesheet" href="tokens.css?v=20261114n" />
   <link rel="stylesheet" href="tokens-dark.css?v=20261114n" />
-  <link rel="stylesheet" href="style.css?v=20261126b" />
+  <link rel="stylesheet" href="style.css?v=20261230a" />
 </head>
 <body>
 
@@ -218,9 +218,11 @@
 <section class="video" id="video">
   <div class="video__bg"></div>
   <div class="video__frame">
-    <video class="video__player" data-poster="assets/video-poster@3x.webp" data-poster-end="assets/video-poster@3x.webp" width="3774" height="2124" playsinline muted loop preload="none" data-lazy-video aria-label="PALBIT 제품 소개 영상">
-      <!-- TODO: 영상 파일 경로 연결 -->
-    </video>
+    <video class="video__player" src="assets/palbit-home-1080p.mp4" data-poster="assets/video-poster-2s.webp" data-poster-end="assets/video-poster-2s.webp" width="1920" height="1080" playsinline muted loop preload="none" data-lazy-video aria-label="PALBIT 제품 소개 영상"></video>
+    <button class="video__mute" type="button" aria-pressed="true" aria-label="소리 켜기">
+      <svg class="video__mute-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+      <svg class="video__mute-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg>
+    </button>
   </div>
 </section>
 
@@ -628,7 +630,7 @@
     </details>
     <details class="faq__item">
       <summary class="faq__q"><span>전자결재와 휴가 관리도 쓸 수 있나요?</span><img src="assets/icon-chevron-down.svg" width="24" height="24" alt="" loading="lazy" decoding="async" /></summary>
-      <p class="faq__a body">곧 출시합니다. 전자결재·워크플로우·휴가는 기본 요금제와 별도인 «전자결재 · 휴가 패키지»로 제공하고, 출시 시점은 따로 안내해 드립니다.</p>
+      <p class="faq__a body">곧 출시합니다. 전자결재·워크플로우·휴가는 «워크 패키지»로 제공하고, 출시 시점은 따로 안내해 드립니다.</p>
     </details>
     <details class="faq__item">
       <summary class="faq__q"><span>투입 비율은 누가 정하고, 어디에 쓰이나요?</span><img src="assets/icon-chevron-down.svg" width="24" height="24" alt="" loading="lazy" decoding="async" /></summary>
@@ -767,7 +769,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
 <script src="glass.js?v=20261114n"></script>
-<script src="main.js?v=20261114n"></script>
+<script src="main.js?v=20261230a"></script>
 <script>
 (function(){
   // PW-2341 로딩 순서 — 11-11 새 첫 화면(b261372)으로 바뀌며 빠졌던 것을 되살린다.

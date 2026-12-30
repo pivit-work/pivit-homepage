@@ -237,6 +237,18 @@ details summary::-webkit-details-marker { display: none; }
   background: var(--colors-background-bgPrimary);
 }
 .video__player { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 음소거 토글: 브라우저 기본 컨트롤(진행 바·검은 그라디언트) 대신 이 버튼만 둔다 */
+.video__mute {
+  position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--componentColors-alpha-alphaBlack50); color: var(--colors-base-white);
+  transition: background-color 0.2s ease;
+}
+.video__mute:hover { background: var(--componentColors-alpha-alphaBlack70); }
+.video__mute:focus-visible { outline: 2px solid var(--colors-border-borderBrand); outline-offset: 2px; }
+.video__mute svg { display: block; }
+.video__mute[aria-pressed="true"] .video__mute-on, .video__mute[aria-pressed="false"] .video__mute-off { display: none; }
+@media (prefers-reduced-motion: reduce) { .video__mute { display: none; } } /* «움직임 줄이기»면 영상을 받지 않고 그림만 보이므로 소리 버튼도 숨긴다 */
 
 /* ---------- Section 1 ---------- */
 /* 핀 중에는 GSAP 이 측정 시점의 width/height 를 인라인으로 고정한다. 리프레시가 늦어도 가운데 정렬이 어긋나지 않게
@@ -611,8 +623,9 @@ html.is-locked { overflow: hidden; }
   .gnb__nav { gap: 21.5px; }
   .gnb { white-space: nowrap; }
   .gnb__nav a { font-size: 14.33px; letter-spacing: -0.43px; }
-  /* 모바일 고정 Early Access : 화면 하단 중앙에서 올라온다. 크기는 데스크톱(24/40 · 16px)의 80% */
+  /* 모바일 고정 Early Access : 화면 하단 중앙에서 올라온다. 크기는 데스크톱(24/40 · 16px)의 80%. 당분간 숨김(사용자 지시 2026-11-10) — 다시 켜려면 display 한 줄만 제거 */
   .cta--fixed {
+    display: none;
     top: auto; right: auto; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; translate: -50% 0;
     padding: calc(24px * 0.8) calc(40px * 0.8); font-size: calc(16px * 0.8); letter-spacing: calc(-0.48px * 0.8);
   }
@@ -633,6 +646,8 @@ html.is-locked { overflow: hidden; }
   /* 배경 높이 = 히어로(100svh, 2008:1024 cover)와 같은 배율의 760 → 이미지가 컨테이너를 꽉 채우고, 흰색 페이드(::after)가 이미지 끝에서 정확히 100% 가 되어 경계선이 생기지 않음 */
   .video__bg { height: max(calc(100vw * 760 / 2008), calc(100svh * 760 / 1024)); background-size: auto 100%; background-position: center top; }
   .video__frame { top: 88px; width: calc(100vw - 91px); height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
+  .video__mute { right: 8px; bottom: 8px; width: 32px; height: 32px; }
+  .video__mute svg { width: 16px; height: 16px; }
 
   /* Section 1 */
   .s1 { margin-top: 0; height: 100svh; min-height: 560px; }
