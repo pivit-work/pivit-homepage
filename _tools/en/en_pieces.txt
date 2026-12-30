@@ -1,0 +1,59 @@
+작동방식|How it works
+작동 방식|How it works
+기능|Features
+워크플로우|Workflows
+전자결재|Approvals
+휴가 · 연차|Time off
+결재형|Approval type
+자동화형|Automation type
+미리실행|Test run
+얼리 액세스는 어떻게 신청하나요?|How do we apply for early access?
+비용이 드나요?|Does it cost anything?
+전자결재와 휴가 관리도 쓸 수 있나요?|Can we use approvals and time off too?
+투입 비율은 누가 정하고, 어디에 쓰이나요?|Who sets time allocation, and what is it used for?
+인사 부서만 쓰는 도구인가요?|Is this only for HR?
+AI 가 알아서 업무를 재배분하나요?|Does AI reassign work by itself?
+대표와 조직장은 누구의 정보를 볼 수 있나요?|Whose information can CEOs and team leads see?
+연동한 도구의 데이터는 어떻게 다루나요?|How do you handle data from connected tools?
+이도윤|Daniel Lee
+김테오|Theo Kim
+박서연|Sophie Park
+계획|Planned
+실제|Actual
+리소스 투입 현황|Resource allocation
+OKR · 목표 관리|OKRs · Goals
+1on1|1:1s
+AI 피드백|AI feedback
+데일리 스니핏|Daily snippets
+결재 · 휴가|Approvals · Time off
+평가|Performance reviews
+회의 · 회의록|Meetings · Meeting notes
+조직도|Org chart
+요금|Pricing
+PALBIT 은 무엇이 다른가|What makes PALBIT different
+만든 생각|Our philosophy
+개인정보 처리방침|Privacy
+이용약관|Terms (Korean)
+운영정책|Operating policy (Korean)
+Google 사용자 데이터 이용|Google user data
+브랜드 스토리|Brand story (Korean)
+공고|Notices (Korean)
+문의하기|Contact us
+얼리 액세스 신청하기|Apply for early access
+함께 보기|See also
+곧 출시|Coming soon
+기록|Record
+합산|Add up
+확인|See
+대화|Talk
+회사·팀·개인 목표 정렬과 KR 드릴다운|Company, team and individual alignment, and KR drilldown
+회사 · 팀 · 개인 목표 정렬과 KR 드릴다운|Company, team and individual alignment, and KR drilldown
+하루 업무 기록 · 헬스체크 · 활동 초안|Daily work log, health check and activity drafts
+OKR 근거 · AI 진행 스크립트 · 액션 아이템|OKR data, AI script and action items
+사람이 어느 프로젝트와 목표에 쓰이는지|Which projects and goals people's time goes to
+기록을 근거로 한 SBI 피드백 초안|SBI feedback drafts based on records
+얼리 액세스 기간 무료|Free during early access
+팀원이 하루 한 번 남기는 기록|A record each member leaves once a day
+조직 데이터로 이어지는 결재선 · 연차|Approval lines and leave built on your org data
+기존 HR · OKR 도구와 다른 점|How it differs from other HR and OKR tools
+노코드 워크플로우 · 전자결재 · 연차 (곧 출시)|No-code workflows, approvals and leave (coming soon)
