@@ -65,7 +65,7 @@ hr{border:0;border-top:1px solid var(--border);margin:28px 0}
 <main>
 <h1>PALBIT 재수탁자(하위 수탁자) 목록</h1>
 <blockquote>
-<p>시행일자: 2026-10-23 · 최종 변경: 2026-12-26</p>
+<p>시행일자: 2026-10-23 · 최종 변경: 2026-12-30</p>
 <p>이 목록에는 실제로 고객사 데이터를 처리하는 곳과, 회사가 바꿔 쓸 수 있도록 미리 동의를 받는 「사용 가능한 AI 제공사」·「사용 가능한 음성 인식(STT) 제공사」를 함께 싣고, 각 행에 지금 쓰는지를 「사용 상태」로 구분해 적습니다(제2절).</p>
 </blockquote>
 <hr>
@@ -181,7 +181,7 @@ hr{border:0;border-top:1px solid var(--border);margin:28px 0}
 <td>음성 인식(STT) · 답 문장을 소리로 바꾸기(음성 합성)</td>
 <td>미국 등 (Google 이 데이터센터를 운영하는 국가)</td>
 <td>대표용 음성 비서 Hey, PV</td>
-<td><strong>멈춥니다.</strong> 대표가 Hey, PV 를 쓰지 않으면 전송하지 않습니다. 말하지 않고 글자로 물으면 말소리와 이름 목록은 전송하지 않지만, 답 문장은 소리로 읽어 주기 위해 전송합니다</td>
+<td><strong>멈춥니다.</strong> 대표가 Hey, PV 를 쓰지 않으면 전송하지 않습니다. 말하지 않고 글자로 물으면 말소리와 이름 목록은 전송하지 않습니다. 대답 방식을 «무음»으로 고르면 답 문장도 전송하지 않습니다</td>
 </tr>
 <tr>
 <td><strong>Google LLC (Google Workspace · Gmail API)</strong> — 이메일 발송</td>
@@ -299,7 +299,7 @@ hr{border:0;border-top:1px solid var(--border);margin:28px 0}
 <td>대표가 Hey, PV 에 말로 물을 때 말소리와 이름 목록을, Hey, PV 가 답을 소리로 읽을 때 답 문장을 네트워크 전송</td>
 <td><a href="mailto:googlekrsupport@google.com">googlekrsupport@google.com</a></td>
 <td>말소리 · 답 문장 · 만든 소리는 처리하는 동안만 쓰고 저장하지 않습니다(Google 공개 문서 기준 · 데이터 로깅을 켜지 않은 경우). 받아쓰기는 요청 시각 · 크기 같은 기록만 잠시 남습니다</td>
-<td>Hey, PV 를 사용하지 않습니다. 대표가 말로 묻고 소리로 답을 듣는 기능을 쓸 수 없습니다</td>
+<td>Hey, PV 를 사용하지 않습니다. 대표가 말로 묻고 소리로 답을 듣는 기능을 쓸 수 없습니다. 대답 방식을 «무음»으로 고르면 답 문장은 전송하지 않습니다</td>
 </tr>
 <tr>
 <td>Amazon Web Services Korea LLC(AWS)</td>
@@ -556,6 +556,13 @@ ReturnZero 를 「사용 가능(현재 미사용)」으로 적습니다. 음성 
 <td>Google LLC(Hey, PV 음성)</td>
 <td>대표용 음성 비서 Hey, PV 의 음성 받아쓰기와 답 읽어 주기를 제2절과 주 2 에 더했습니다. 보내는 것은 대표의 말소리, 답 문장(구성원 이름 · 인사 정보 포함 가능), 받아쓰기를 돕는 구성원 이름 · 조직 이름 목록입니다. 이미 쓰고 있던 처리를 목록에 적은 것입니다</td>
 <td>— (사전 통지 없음)</td>
+</tr>
+<tr>
+<td>2026-12-30</td>
+<td>거부 방법 추가</td>
+<td>Google LLC(Hey, PV 음성)</td>
+<td>Hey, PV 의 대답 방식을 «무음»으로 고르면 답 문장을 보내지 않는다는 것을 제2절과 주 2 의 거부 방법에 더했습니다. 보내는 데이터 항목 · 처리 목적 · 처리 국가는 같습니다</td>
+<td>—</td>
 </tr>
 </tbody></table></div>
 </main>
