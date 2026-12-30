@@ -1,0 +1,137 @@
+342|Approvals · Workflows · Time off (coming soon) | PALBIT
+344|Handle approvals and time off in the same place you see people and goals
+345|Approvals, Workflows and Time off in PALBIT handle requests and approvals, the processes that differ from company to company, and annual leave calculated under Korea's Labor Standards Act, all inside PALBIT. They're coming soon, and we'll let you know when they launch.
+347|How do you build a workflow?
+348|Approval type — A member submits a request, and it goes through the approval line and the people you've set to handle it.
+349|Automation type — Runs by itself on dates such as a hire date or contract end date, or on a schedule you set. For example, it asks the team lead about renewal 30 days before a contract ends.
+350|Test run — Shows step by step which path a sample request takes. If a setting is empty or wrong, it tells you what to fix, and the workflow won't turn on until it's fixed.
+351|How do approvals work?
+352|Fill in one form, submit it, and you're done. The approval line finds the right team leads and fills itself in by your company's rules. Change or add approvers before submitting if you need to. Fields your company has locked stay locked.
+353|How is annual leave calculated?
+354|It's calculated automatically under Korea's Labor Standards Act. Annual leave is granted by hire date or fiscal year and deducted as it's used, and people are told before it expires and reminded to use it. Time off requests go through Approvals.
+355|Where does approved time off show up?
+356|Everywhere it matters, with no need to tell anyone.
+357|Org chart and profiles — People who are away are marked “On time off”
+358|1:1s and meetings — You're told when the time you pick overlaps with someone's time off
+359|Snippets — Nobody is asked for a snippet on a full day off
+360|Google Calendar — An event is added to the person's own calendar once it's approved
+361|Approvals — Suggests setting the time off period as an absence
+362|What about pricing and the launch date?
+363|Approvals, Workflows and Time off come as the “Approvals · Time off package”, separate from the base plan. They're coming soon, and we'll let you know when they launch.
+365|No-code workflows built from one sentence, approval lines that fill in by your company's rules, and annual leave calculated automatically under Korea's Labor Standards Act. Approved time off carries over to the org chart, 1:1s, snippets and calendar (coming soon).
+371|Performance reviews — Self, peer, upward and leader reviews and calibration, based on records | PALBIT
+373|At review time, talk from the records you've kept, not from memory
+374|In PALBIT performance reviews, HR opens a review cycle and each stage opens in turn, from self review to sending results. Each member's OKRs, snippets, 1:1s and feedback received come together as evidence, and the team lead decides the final grade.
+376|What are the stages of a review?
+377|Self review, confirming peer reviewers, peer review, upward review, leader review, calibration, and sending results, in that order.
+378|You can turn stages such as upward review and calibration on or off for each cycle. Sending results can't be turned off. In a cycle without calibration, the grade the team lead submits becomes the final grade.
+379|What evidence is brought together?
+380|When members write their self review, they see their OKR results, snippets, feedback received and 1:1 records from the review period alongside it.
+381|The same evidence sits next to the form when team leads write leader reviews. If there are no records, AI can't make a draft and the review is written by hand.
+382|How are peer reviewers chosen?
+383|The person being reviewed picks their own peer reviewers. The team lead looks over the list, adds or removes people, and confirms it. Review requests then go out to the confirmed peers.
+384|Peers who weren't picked can also ask to write a review by giving a reason, and they get a request only if the manager accepts. If a team has fewer than three people, peer reviews aren't collected, because anonymity can't be protected.
+385|What does AI do in reviews, and what doesn't it do?
+386|AI drafts each item from the records only when someone clicks a button. Drafts show their sources, and if any unconfirmed AI draft is left, you're told before you submit.
+387|The team lead weighs the evidence and decides the final grade. Peer reviews collect written feedback only, and only the manager in charge gives a grade.
+388|Who can see what?
+389|Upward reviews are submitted anonymously, and not even HR can see who wrote them. A combined summary is made only when three or more people have responded.
+390|The screen tells you who each review item is shared with. Some items, such as comments for the calibration committee, aren't shared with the person being reviewed. Only the chair and members named for that cycle, and admins, can see calibration.
+391|Members see their own report once HR has checked it and sent it, and they can object to the result. Nobody is put at a disadvantage for raising an objection.
+392|Who sets up review cycles and forms?
+393|HR (the review admin) sets the schedule and the review templates. Each stage can have its own due date and reminders for people who haven't submitted.
+394|The review form can't be changed for a stage that has started or already has submissions.
+396|PALBIT performance reviews run self review, peer review, upward review, leader review, calibration and sending results in one cycle, and bring together each member's OKRs, snippets, 1:1s and feedback received as evidence. The team lead decides the final grade.
+404|Meetings · Meeting notes — From recordings and memos to AI notes and action items | PALBIT
+406|When a meeting ends, decisions and to-dos go to the people responsible
+407|Record a meeting or take notes in PALBIT, and AI drafts meeting notes with a summary, key discussions, decisions and action items. The person in charge of the meeting checks the draft and shares it with attendees, and each to-do becomes an action item for the person responsible.
+409|How do you record a meeting?
+410|Record it with your browser's microphone, take notes without recording, or upload a recording.
+411|You can also bring in a transcript exported from another transcription tool and make meeting notes from it.
+412|What does AI do?
+413|It turns the recording into text and drafts meeting notes with a summary, key discussions, decisions and action items.
+414|Meeting notes made by AI are marked “Unconfirmed AI draft”, and notes nobody has confirmed aren't included when you share.
+415|What happens to action items?
+416|To-dos from meetings and 1:1s come together on one Action items screen, where you manage them by owner, due date, priority and status.
+417|You can link an action item to a KR in your OKRs. Click its title to go to the meeting notes it came from.
+418|Does it work with my calendar?
+419|Connect Google Calendar and meeting details come in automatically. Google Docs, Slides and Sheets attached to the calendar event are there too, as meeting materials.
+420|Without a calendar connection, you can still click [Start meeting] and record right away.
+421|Who can see the meeting notes?
+422|In the app, attendees of the meeting can see its notes, and only the person in charge of the meeting can edit them. Only attendees can play the recording again, and it can't be downloaded.
+423|You can share with all attendees at once or create a link for people outside the company. Notes opened from an outside link are read-only, and once you turn the link off, people who have it can't open it anymore.
+424|How do you get consent to record?
+425|Before recording starts, a notice appears. Recording begins only after you confirm that you've told everyone attending and that they've agreed. You confirm the same thing when you upload a recording or bring in a transcript.
+426|If anyone doesn't agree, you're guided to go ahead without recording. Recordings are deleted automatically a set time after the meeting notes are made. The transcript and the notes stay.
+428|Record a meeting or take notes in PALBIT, and AI drafts meeting notes with a summary, discussions, decisions and action items. The person in charge checks them, then shares them with attendees or through a read-only link.
+436|Org chart — Organizations, members and squads (project teams) on one screen | PALBIT
+438|See your organizations, members and project teams on one screen
+439|The org chart in PALBIT shows your company's structure and members as a tree, a list or an isometric view. Alongside functional organizations such as teams, the same screen shows squads, temporary organizations formed for a project.
+441|What can you see in the org chart?
+442|View your structure as a tree, a list or an isometric view, with the headcount of each organization. Choose how much to show: everything, leaders only or headcount only.
+443|The screen has tabs for Org chart, Projects, Squads, List, Work location and Entity, and you can download the org chart as an image.
+444|What is a squad (project team)?
+445|A squad is a temporary organization that sits alongside functional ones such as teams. Each squad has a name, a mission and a period.
+446|One person can be in several squads, and joining a squad doesn't change the team they belong to. You can also group squads under a layer such as a tribe or a group.
+447|Who decides how much time goes to a squad?
+448|Squad leads edit the members and allocation of the squads they lead. How much of their own time a person gives to squads is up to that person alone. Admins can't set it for them either, only send a request.
+449|Admins choose who can create and staff squads.
+450|What's on a member's profile, and who decides what's visible?
+451|Click a member in the org chart to open their profile. Basic information such as name, title, organization, work status, today's working hours, time off and email is always visible.
+452|Members decide for themselves whether to show optional items such as their introduction, skills and projects. Items they turn off are visible only to them. Pay and compensation are visible only to the member.
+453|Who can change the structure, and how?
+454|Only admins can change the structure. They move organizations around in the structure editor, or upload a department list or org chart file (CSV or Excel) to create everything at once.
+455|Changes take effect only when you save them. Set a future effective date and they take effect on that day.
+456|Can you see the organization as it was in the past?
+457|Org snapshot shows the member list, the state of the organization and the appointment history as of a past date, and you can download the list as a CSV file. It opens only for people who have permission to see that screen.
+459|The PALBIT org chart shows your company's structure and members as a tree, a list or an isometric view, along with squads (project teams), temporary organizations that sit alongside teams. Members decide whether to show the optional items on their profile.
+466|Why we built PALBIT — What the name means, and seven principles | PALBIT
+468|Put your teammates' days together, and you can see the company
+469|PALBIT is an operating system for organizations, made by PIVIT Inc. This page explains, question by question, what PALBIT was made to look at and what it was made not to do.
+471|What does the name PALBIT mean?
+472|PALBIT joins “pal”, a teammate, and “bit”, a small piece. One person's day is a small piece, but put them together and you can see where the company is going.
+473|The service is called PALBIT, and the company that makes it is PIVIT Inc. The service was previously called Pivit.
+474|Why look at where people's time goes, not just headcount and cost?
+476|PALBIT takes the share of working time each team member enters once a month and shows it by person, team and organization.
+477|Why look at whether goals connect, not just completion rates?
+478|When you manage goals by completion rate alone, setting lower goals earns better scores, and every team protects its own numbers.
+479|PALBIT is built on aligning company, team and individual OKRs. For each KR, it shows who is contributing and whose time goes toward which company goal.
+480|Why don't you ask people to write separate reports?
+481|Because daily records, 1:1s, OKRs and the tools you already use are the evidence. With a daily record to look back on, you can talk about results from facts, not memory.
+482|No. CEOs and team leads look at the organization view, OKRs and manager screens themselves, and team members leave their own records through snippets and time allocation.
+483|Company-wide settings, such as running performance reviews, are kept separately in the Admin menu.
+484|What does AI do, and what doesn't it do?
+485|Every AI feature runs only when someone clicks a button. AI never changes allocations or assignments by itself.
+486|AI drafts appear in yellow until confirmed, then turn green once a person confirms them. Drafts nobody has confirmed don't go into the result.
+487|Team leads see only the members of the organizations they lead, and records someone isn't allowed to see are kept out of AI input too.
+488|Are snippets a way to monitor team members?
+489|No. Snippets aren't a monitoring tool. They're a record people keep of their own work.
+490|With a record they leave once a day, team members see for themselves what today's work did for customers and the mission.
+491|Why keep approvals and time off in the same place?
+492|So that everything runs on one set of organization data. Requests and approvals, the processes that differ from company to company, and annual leave calculations are all coming soon inside PALBIT.
+493|Approved time off carries straight over to the org chart, 1:1 scheduling and snippets.
+494|Is PALBIT a goal management tool?
+495|PALBIT started with goal management and is growing into a system for running your company.
+496|The core people data you need to run a company, such as the org chart, OKRs, daily records, 1:1s and performance reviews, comes together in PALBIT.
+498|PALBIT is an operating system for organizations, made by PIVIT Inc. Read what the name means, joining “pal” and “bit”, and why it's centered on where people's time goes, whether goals connect, the records people already keep, and AI that people confirm.
+508|How PALBIT differs from other HR and OKR tools | PALBIT
+510|After headcount and cost, what you want to know next is where your people's time goes
+511|PALBIT goes beyond managing HR records or completion rates. It's an operating system for organizations that uses the records your team leaves every day to show the CEO where people's time goes and whether that time moves the company toward its goals.
+513|What does it look at besides headcount and cost?
+514|When one person works across several projects, no report adds up how many people each piece of work is really taking across the company. PALBIT brings that number together by person, team and organization.
+515|What's different about goal management?
+516|When you manage goals by completion rate alone, setting lower goals earns better scores, and every team protects its own numbers. PALBIT is built on aligning company, team and individual OKRs. For each KR, it shows who is contributing and whose time goes toward which company goal.
+517|Do we have to write separate reports?
+518|No. Daily records, 1:1s, OKRs and the tools you already use are the evidence. With a daily record to look back on, you can talk about results from facts, not memory.
+519|Does AI make decisions by itself?
+520|No. Every AI feature runs only when someone clicks a button, and AI never changes allocations or assignments. AI drafts appear in yellow until confirmed, then turn green once a person confirms them.
+521|Do we need another tool for approvals and time off?
+522|Requests and approvals, the processes that differ from company to company, and annual leave calculations are all coming soon inside PALBIT. Approved time off carries straight over to the org chart, 1:1 scheduling and snippets.
+524|Where people's time goes, not just headcount and cost. Aligned goals, not just completion rates. Records people already keep, not separate reports. That's how PALBIT differs from other HR and OKR tools.
+527|Pricing — Free during early access | PALBIT
+529|Free during early access
+530|We're now taking early access applications for PALBIT, company by company. It's free during early access.
+532|How do we apply?
+533|Apply as a company. Leave your company's details, and our team reviews them and sends invitations by email, in order and in batches.
+534|Are Approvals, Workflows and Time off included?
+536|PALBIT is taking early access applications, company by company. Free during early access. Approvals and Time off come as a separate package.

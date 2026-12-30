@@ -1,0 +1,110 @@
+190|Resource allocation — See which projects and goals your people's time goes to | PALBIT
+194|See in numbers which projects and goals your people's time goes to
+195|Resource allocation in PALBIT takes the share of working time each team member enters once a month and rolls it up by person, team and organization. It shows how much of your people's time goes to each project and goal, and who can take on something new.
+197|What can you see?
+198|In the “Organization” tab, CEOs move from the whole company down to divisions and teams, and see the average allocation and the share of each project for every organization.
+199|The Resources tab in a project shows who is on it, with planned and actual allocation side by side. The gap between planned and actual is something to talk about, not grounds for a review.
+201|How do you find who can take on something new?
+202|Anyone allocated less than 70% in total is marked “Available”. It means they can take on a new project.
+203|In the team view, the number of available people is the first card at the top. In the organization view, you see each member's status. If you can't see who has room, you end up hiring more people or piling work on those who are already busy.
+204|How is the status decided?
+205|It's based on total allocation and the share of each item.
+206|Available — Less than 70% in total. They can take on a new project.
+207|Skewed — More than 80% on a single project. They're tied to one thing and have room to branch out into other work.
+208|Balanced — 70–100% in total, with every item at 80% or less.
+209|Not entered — No allocation entered yet this month. These are counted for each organization and left out of the averages.
+210|Who enters time allocation, and how?
+211|Each team member enters their own, once a month. The base is 100% of the time they have available for work, not the size of the project.
+213|Is it used for review scores or labor cost accounting?
+214|No. It's there so you can see where your people's time goes and who can take on something new, and decide together where to put more work.
+215|Who can see what?
+216|The organization view is read-only. The CEO sees the whole company, and division heads see their own organization. Team leads see only the members of the organizations they lead.
+220|See where your people's time goes, <br>starting this month
+221|Apply as a company. Our team reviews your application and sends invitations in order.
+224|PIVIT Inc. · CEO Hyunsik Min · Business registration no. 230-88-03789 · Mail-order business report no. 2026-Goyang Deogyang-gu-2717<br> 709-La3, 53-1 Hwajeong-ro, Deogyang-gu, Goyang-si, Gyeonggi-do, Republic of Korea<br> Phone +82 70-4571-4844 · Email cs@pivit.work · Hosting provided by Amazon Web Services Korea LLC (AWS)<br> Privacy officer Hyunsik Min (privacy@pivit.work)
+225|Rolls up the share of working time each team member enters once a month by person, team and organization, to show which projects and goals people's time goes to and who is “Available” for something new.
+226|Policies and contact
+233|OKR management — Connect company, team and individual goals, down to who contributes to each KR | PALBIT
+235|Connect company goals to teams and teams to individuals, and see who is moving them
+236|OKRs in PALBIT connect company, team and individual KRs, so that every organization sees the company's big goals and teams and individuals set their own in that context. For each KR, you see its progress and the team members contributing to it.
+238|Why isn't it enough to manage goals by completion rate alone?
+239|When you manage goals by completion rate alone, setting lower goals earns better scores, and every team protects its own numbers. Everyone can be busy, but if the work isn't tied to the company's goals, the goals don't move.
+240|PALBIT is built on OKRs: every organization sees the company's big goals, and teams and individuals set their own in that context.
+241|How are goals connected?
+242|Team and individual KRs link to a KR one level up.
+243|The setup screen shows whether each person is “Aligned”, is cut off from the team or higher-level OKRs, or hasn't written individual OKRs yet. It names the organization where the link is broken.
+244|When do you check progress?
+245|You don't wait for the end of the quarter. As KR progress is updated, the OKR dashboard shows where the company, teams and individuals stand, all on one screen.
+246|A company KR that no team has picked up is marked “Not aligned”. If you're heading for 80 against a goal of 100, the sooner you see it, the more time you have to respond.
+247|Can you see who is moving a goal forward?
+248|Yes. Pick a KR in the KR drilldown on the manager screen to see its progress and the team members contributing to it. Division heads can move down through their organizations the same way.
+249|How do people's time and goals connect?
+250|Team members can bring KRs from their OKRs into the time allocation they enter each month. That lets you follow whose time goes toward which company goal.
+251|How does it connect to performance reviews?
+252|You keep the conversation going with 1:1s and feedback. At review time, OKRs, snippets, feedback received and 1:1 records come together as evidence, so you talk from records, not memory.
+254|Goal management that connects company, team and individual OKRs, shows broken links and KRs that aren't aligned right away, and lets you drill down to each KR's progress and the team members contributing to it.
+259|1:1 meetings — Based on OKR progress, with an AI script and action items | PALBIT
+260|1:1s based on numbers, with a script prepared by AI
+261|1:1s in PALBIT put each KR's actual progress next to the team member's self-rating, guide the conversation with a 7-step script written by AI, and leave you with action items that have an owner and a due date.
+263|What's on the 1:1 prep screen?
+264|Each KR's actual progress comes in automatically from OKRs and sits next to the self-rating the team member entered.
+265|When the two don't match, it says “Recommended to discuss in the meeting”, so you start from measurable goals, not impressions.
+266|How is the script made?
+267|When the manager clicks “Generate script”, AI reads the briefing, the topics, the team member's prep notes and past 1:1s, then writes a 7-step script from icebreaker to wrap-up.
+268|Each step has a suggested time, lines under “Try saying this”, and questions to ask. Prepare it before the meeting and you can go step by step from the first minute. Time spent preparing becomes time spent talking.
+269|What do you have after the meeting?
+270|AI pulls action items with an owner and a due date out of the conversation. You check them again on the next 1:1 prep screen, so you never start from scratch.
+271|How do you decide what to talk about?
+272|When a team lead opens a team member and clicks “Generate briefing”, AI reads recent snippets, OKR progress and 1:1 records and sums up where they are in two or three sentences. It suggests up to three topics for the next 1:1.
+273|Past conversations and action items become the context for the next 1:1. The AI briefing reads the last three together.
+274|How far does AI go?
+275|AI runs only when someone clicks a button. The script is a reference that only the manager sees, and it never reads out engagement scores or takes a judging tone.
+276|AI only sums up where things stand and suggests topics for the 1:1. It doesn't change allocations or assignments. Any real change is made by the team member, after talking with their manager.
+278|Puts actual KR progress next to self-ratings on the 1:1 prep screen, writes a 7-step script with AI, and sums up action items with an owner and a due date after the meeting.
+283|AI feedback — SBI feedback from records, not memory | PALBIT
+285|Feedback from records, not memory
+286|AI feedback in PALBIT drafts feedback in the Situation, Behavior, Impact (SBI) format, based on a team member's snippets, OKR progress and 1:1 records. The manager checks it, edits it and sends it.
+288|How is a feedback draft made?
+289|Click “✦ Get AI draft” while writing feedback, and AI drafts it in the Situation, Behavior, Impact (SBI) format, based on that person's snippets, OKR progress and 1:1 records. The manager edits the draft before sending it.
+290|What changes when feedback is based on records?
+291|Because the feedback rests on data, the recipient can see why they got it, and it feels fairer.
+292|Does it stop at praise or criticism?
+293|No. It also spells out the behavior you'd like to see next. Team members can reply to feedback right away.
+294|Does AI send feedback for you?
+295|No. AI writes a draft only when someone clicks a button, and what gets sent is what the manager has checked and edited. AI drafts appear in yellow until confirmed, then turn green once a person confirms them.
+296|How does it connect to 1:1s?
+297|What you discuss in a 1:1 carries over into feedback. It's ongoing and conversational, with no grades or rankings. At review time, the feedback a person has received is brought in as evidence too.
+299|Drafts feedback in the Situation, Behavior, Impact (SBI) format, along with the behavior you'd like to see next, based on a team member's snippets, OKR progress and 1:1 records. The manager edits it and sends it.
+302|Daily snippets — A once-a-day work log and health check | PALBIT
+304|See for yourself what today's work did for customers and your mission
+305|Daily snippets in PALBIT are a work log and health check each team member leaves once a day. By answering the question at the top of the form, “What customer problem did I solve today?”, people see for themselves whose problem their work solved. The same record feeds time allocation estimates, AI briefings and reviews, so nobody has to write a separate report for the CEO. AI drafts filled in from Jira and GitHub activity cut the time it takes to write.
+307|What do you write?
+308|Once a day, you write what you did and the value it created. These are the fields.
+309|Today's work summary — a short note on what you did and how it turned out
+310|Tags — which project the work belongs to
+311|What I did today · Why I did it · Value created
+312|What went well · What was hard
+313|Condition — a score from 1 to 10 and a note
+314|It saves as you type, so there's no submit button to click. You enter your own condition. AI never fills it in.
+315|Can you spend less time writing?
+316|Connect your Jira and GitHub accounts, click [Fill a draft from today's activity], and AI fills in each field from that day's activity.
+317|A draft is made only when you click the button. Fields filled by AI are saved only after you confirm them. Any you don't confirm aren't saved.
+318|Where is this record used?
+319|One snippet is used in reviews, 1:1s, feedback and resource allocation.
+320|Reviews — Snippet highlights from the review period appear as evidence on the screens where people write self reviews and leader reviews. At the click of a button, AI drafts the review from snippets, OKRs, 1:1s and feedback, with a source for every sentence. A person checks and edits the draft, and the team lead decides the final grade.
+321|1:1s — When a team lead clicks a button, AI reads the team member's recent snippets and prepares a briefing and suggested agenda.
+322|Feedback — Ongoing feedback is drafted from the last 30 days of snippets and key result (KR) progress.
+323|Resource allocation — The projects chosen in snippets produce an estimate of time allocation.
+324|Team lead screen — See the team's snippets in one place, with an AI briefing that sums up the last two weeks.
+325|AI chat — Team leads can ask questions and get answers based on the team's snippets, OKRs and 1:1 records.
+326|Team leads and members leave these records themselves as they work. It's not data only an admin department gets to see.
+327|Which tools does it connect to?
+328|We can connect any tool you use. If yours isn't listed below, tell us and we'll connect it for you.
+329|These are the tools you can connect right now. Once an admin connects them for the whole company, activity from the tools you already use feeds 1:1 briefings and snippet drafts.
+330|Slack — mentions · channel activity · reactions
+331|Notion — pages created or edited · comments
+332|Jira — assigned issues · completion rate · blockers
+333|GitHub — commits · PRs · code reviews
+334|Google Calendar — meeting load · focus time (connect it in your personal settings)
+335|How do you handle connected data?
+336|A once-a-day work log and health check that lets people see for themselves what today's work did for customers and your mission. The record is used as evidence for reviews, 1:1s and feedback and to estimate time allocation, and AI drafts cut the time it takes to write.
