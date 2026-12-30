@@ -13,6 +13,9 @@
      FAQ 문구를 고치면 여기 mainEntity 도 같이 고친다(페이지에 없는 답을 구조화 데이터에만 두지 않는다).
      이미지 두 장(assets/og-image.png 1200×630 · assets/pivit-logo.png)은 배포 저장소 pivit-work/pivit-homepage 에 있다 -->
 <link rel="canonical" href="https://pivit.work/">
+<link rel="alternate" hreflang="ko" href="https://pivit.work/">
+<link rel="alternate" hreflang="en" href="https://pivit.work/en/">
+<link rel="alternate" hreflang="x-default" href="https://pivit.work/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PALBIT">
 <meta property="og:locale" content="ko_KR">
@@ -193,6 +196,7 @@
     <a href="#how">작동방식</a>
     <a href="#features">기능</a>
     <a href="#faq">FAQ</a>
+    <a href="/en/" hreflang="en" lang="en" data-lang-switch aria-label="English">EN</a>
   </nav>
 </header>
 <a class="cta cta--fixed is-hidden" href="https://app.pivit.work/early-access?from=nav">Early Access</a>
@@ -757,6 +761,7 @@
           <a href="/brand/">브랜드 스토리</a>
           <a href="/notice/">공고</a>
           <a href="mailto:cs@pivit.work">문의하기</a>
+          <a href="/en/" hreflang="en" lang="en" data-lang-switch>English</a>
         </nav>
       </div>
     </div>
@@ -769,7 +774,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
 <script src="glass.js?v=20261114n"></script>
-<script src="main.js?v=20261230a"></script>
+<script src="main.js?v=20261230b"></script>
 <script>
 (function(){
   // PW-2341 로딩 순서 — 11-11 새 첫 화면(b261372)으로 바뀌며 빠졌던 것을 되살린다.

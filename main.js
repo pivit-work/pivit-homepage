@@ -13,6 +13,7 @@
     const bgIO = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-near'); en.target.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }); bgIO.unobserve(en.target); } }); }, { rootMargin: '150% 0px' });
     deferred.forEach((el) => bgIO.observe(el));
   }
+  const EN = document.documentElement.lang === 'en';   // 영어 쪽(/en/)도 이 파일을 함께 쓴다 (PW-4446)
   const MOBILE = window.matchMedia('(max-width: 834px)').matches;   // 모바일 분기 (CSS 브레이크포인트 834 와 동일)
   const shift = new URLSearchParams(location.search).get('shift');
   if (shift) document.body.style.marginTop = (-parseInt(shift, 10)) + 'px';
@@ -107,7 +108,7 @@
     muteBtn.addEventListener('click', () => {
       video.muted = !video.muted;
       muteBtn.setAttribute('aria-pressed', String(video.muted));
-      muteBtn.setAttribute('aria-label', video.muted ? '소리 켜기' : '소리 끄기');
+      muteBtn.setAttribute('aria-label', video.muted ? (EN ? 'Turn sound on' : '소리 켜기') : (EN ? 'Turn sound off' : '소리 끄기'));
     });
   }
 
@@ -333,7 +334,7 @@
       const inHero = el.closest('.hero__content');
       const heroIndex = inHero ? Array.prototype.indexOf.call(inHero.children, el) : -1;
       SplitText.create(el, {
-        type: 'lines,chars', mask: 'lines', autoSplit: true,
+        type: EN ? 'lines,words,chars' : 'lines,chars', mask: 'lines', autoSplit: true,
         // 줄 마스크는 유지하고 글자 하나하나가 아주 짧은 간격(8ms)으로 올라온다
         onSplit: (self) => {
           gsap.set(el, { opacity: 1 });   // 히어로 CSS(.hero__content > * { opacity: 0 }) 해제 — 분할된 뒤에만 보이게 해 깜빡임 방지
@@ -401,7 +402,7 @@
      마우스가 움직이면 즉시 전부 원문으로. 마우스 환경에서만 ---------- */
   const heroTitle = document.querySelector('.hero__title');
   if (heroTitle && window.SplitText && hoverMq.matches) {
-    const WORDS = [['회사', '🏢'], ['사람', '🧑‍💻'], ['시간', '⏰'], ['보여', '👀']];
+    const WORDS = EN ? [['company', '🏢'], ['people', '🧑‍💻'], ['time', '⏰'], ['view', '👀']] : [['회사', '🏢'], ['사람', '🧑‍💻'], ['시간', '⏰'], ['보여', '👀']];
     const IDLE_MS = 5000, STEP_MS = 2000, TYPE_MS = 120;
     let idleTimer = null, timers = [], swapped = [];
     const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
@@ -489,7 +490,7 @@
 
   /* ---------- 우측 상단 고정 Early Access 버튼 문구 루프 : 노출 10초 후 「지금 무료」 가 타이핑되고, 2초 뒤 「Early Access」 가 한 글자씩 타이핑돼 돌아온다. 이후 10초마다 반복. 버튼이 숨겨지면 멈추고 원문으로 ---------- */
   if (fixedCta && !MOBILE) {
-    const LABEL = 'Early Access', ALT = '지금 무료', ZW = '\u200b';   // 빈 문자열이면 줄 높이가 사라져 버튼이 납작해지므로 폭 0 문자로 유지
+    const LABEL = 'Early Access', ALT = EN ? 'Free now' : '지금 무료', ZW = '\u200b';   // 빈 문자열이면 줄 높이가 사라져 버튼이 납작해지므로 폭 0 문자로 유지
     const CTA_GAP = 10000, CTA_HOLD = 2000, KO_MS = 90, EN_MS = 60;
     let ctaTimers = [], ctaHidden = null;
     const ctaLater = (fn, ms) => ctaTimers.push(setTimeout(fn, ms));
@@ -607,7 +608,7 @@
       tl.fromTo(head, { '--hy': 374 }, { '--hy': 271, duration: 0.16, ease: 'power2.inOut' }, t0 + 0.36);
       if (window.SplitText) {
         // 다른 섹션 타이틀처럼 줄 마스크 + 글자 단위 슬라이드 업. 스크럽 타임라인이라 duration/stagger 는 스크롤 거리(1 = SLIDE_SCROLL px) 단위
-        const split = SplitText.create(title, { type: 'lines,chars', mask: 'lines' });
+        const split = SplitText.create(title, { type: EN ? 'lines,words,chars' : 'lines,chars', mask: 'lines' });
         s4TitleSplits.push(split);
         gsap.set(title, { opacity: 1 });
         tl.from(split.chars, { yPercent: 100, opacity: 0, duration: 0.12, ease: 'power2.out', stagger: 0.004 }, t0 + 0.42);
